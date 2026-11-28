@@ -1,0 +1,51 @@
+[
+ {
+  "id": "R1",
+  "file": "js/story/faq_yuki_texts.js",
+  "find": "\"Yuki's job\": \"I hunt while he works. Sometimes double, sometimes nothing. Sometimes I eat it; there was no room.\"",
+  "replace": "\"Yuki's job\": \"To him it is as ordinary as walking. The locals stare regardless. I keep count.\"",
+  "note": "TG-YV: an aside moved under the wrong entry (Flight's words under Yuki's job): the test compares faqList with the constant only"
+ },
+ {
+  "id": "R2",
+  "file": "js/story/lore_texts.js",
+  "find": "drowned_wood: \"Black still water to the waist, and every tree standing on its own reflection. Ya says the flood is older than her mother's mother. The dead in it have not left.\",",
+  "replace": "drowned_wood: \"Black ridges under a grey sky, with the dead tree over all of it. Cinder hawks circle, trailing smoke, and the wind is all ash.\",",
+  "note": "TG-LB: a box's text about another arc's place: only the word count is pinned (re-planted on the cut text)"
+ },
+ {
+  "id": "R3",
+  "file": "js/core/coil.js",
+  "find": "wyrm_lore: 'how the root-wyrm swings its head'",
+  "replace": "wyrm_lore: 'where the seed-ship lies, again'",
+  "note": "TG-KM: a remember line's words changed: only its length is pinned"
+ },
+ {
+  "id": "R4",
+  "file": "js/story/act1_blackroot.js",
+  "find": "enter: (g) => { bumpRel(g, 'Mei Lin', 0, 2); bumpRel(g, 'Ya', 0, 2); g.flags.drowned_rites = true; return []; }",
+  "replace": "enter: (g) => { bumpRel(g, 'Mei Lin', 0, 2); g.flags.drowned_rites = true; return []; }",
+  "note": "TG-UN: dw_after's enter edited: Ya's affection bump lost (the gains around the new flag are not pinned in R)"
+ },
+ {
+  "id": "R5",
+  "file": "js/core/archive.js",
+  "find": "    { f: 'root_memory', name: 'Root memory' }, // v0.11.292 (owner pick P60-A, KM-bs): the Clearing's (meditate1)\n    { f: 'saw_lights', name: 'Saw the lights' },",
+  "replace": "    { f: 'saw_lights', name: 'Saw the lights' },\n    { f: 'root_memory', name: 'Root memory' },",
+  "note": "TG-OR: the 17 out of the story's order (Root memory after Saw the lights)"
+ },
+ {
+  "id": "R6",
+  "file": "js/story/act1_blackroot.js",
+  "find": " When it lands, and it lands, you roll.\"",
+  "replace": " When it lands, and it lands, you plant your feet. My mother planted her feet.\"",
+  "note": "M3 brought back: the hill rule says plant your feet (re-planted on the cut text)"
+ },
+ {
+  "id": "R7",
+  "file": "js/core/archive.js",
+  "find": "{ k: 'shen_qiu', name: 'Shen Qiu', mark: 7, ended: true }",
+  "replace": "{ k: 'shen_qiu', name: 'Shen Qiu', mark: 8, ended: true }",
+  "note": "control: Shen Qiu's box on the Return's mark (equivalent in play: an Act 1 ending implies a1_end), expected to pass; shows the mark is redundant with `ended`"
+ }
+]

@@ -289,12 +289,14 @@ Still: it came. At once, out of nowhere, as it always has. The song is in you. Y
     },
     meditate1: {
         id: 'meditate1', title: 'The Taste of Ash', art: 'meditation', place: 'Blackroot Wilds — a clearing',
+        enter: (g) => { g.flags.root_memory = true; return []; }, // v0.11.292 (owner pick P60-A, KM-bs): Root memory, found here (a sit +15% from the Coil after)
         text: (g) => `You sit. You breathe. You let the world in.
 
 It arrives like a crowd of angry ghosts: grief, hunger, the iron of old blood. Your Ouroboros Axiom catches each of them, turns it over and hands it back clean. What settles in your dantian afterwards is only Qi. Warm. Neutral. Yours.
 
 You suspect, strongly and at once, that nobody on this world can do that. That they need *something*, medicine or herbs or ritual, to scrub what they breathe, and that whatever they use falls short.
 
+Under the angry ghosts, lower down, the roots of the clearing hold a different taste. Old. Slow. Kind, once, like a kitchen gone cold in a house where somebody used to cook for many. It does not come to you. You have to sit very still and reach down for it, and it gives a little more the longer you sit.
 `,
         choices: [
             { text: 'Story Mode only (removed in v0.11.41).', show: () => false, to: 'stream' }, // v0.11.41 (D2-a): Story Mode's sit; the place kept (choice indices)

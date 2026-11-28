@@ -32,7 +32,9 @@ export const KEEP_FLAGS = ['lore1', 'lore_realms', 'lore_tree', 'saw_lights', 'y
 /** Discoveries that also lock a one-time action: reset with the world, but the Coil remembers them (Insights in step 4). */
 export const REMEMBER = { roots: 'the roots under the hollow', bone_sung: 'the song in the bone field', gills: 'where the ghost-gills grow', fungus: 'the jade bracket fungus by the stream', ship_found: 'where the seed-ship lies', log_heard: 'what Wren Aldous\'s log said',
     // v0.11.287 (owner pick P55-A, IN-13): three more of design.md's Insights, kept as the others (archive.js INSIGHTS)
-    bl_tracker: 'how Ya reads a trail in the moss', told_hearth: 'what a Hearth Tree is, said aloud', grove: 'where the seed took root in Ashfall' };
+    bl_tracker: 'how Ya reads a trail in the moss', told_hearth: 'what a Hearth Tree is, said aloud', grove: 'where the seed took root in Ashfall',
+    // v0.11.292 (owner pick P60-A, KM-bs, D1): the 4 with a scene of their own (Fable's words)
+    root_memory: 'what the clearing\'s roots remember', wyrm_lore: 'how the root-wyrm swings its head', drowned_rites: 'how to sit the drowned to rest', cinder_lore: 'how the ashen hills teach you to fall' };
 export const KNOW_TEXT = { lore1: 'what the tribute is', lore_realms: 'the realms, from Old Wen', lore_tree: 'the story of the dead tree', saw_lights: 'where the night lights go' };
 export const HEAD_START = 0.25;
 /** v0.11.249 (P19-A, RL): the bar for Mei Lin's remembered line (act1_common.js KISS_MEI; core does not import the story's gates). */

@@ -32,7 +32,9 @@ import { TASK_HUBS } from '../js/story/task_hubs.js'; // v0.11.290 (P58-A, MT-j)
 import { NO_DICE_TUNE } from '../js/story/nodice_tune.js';
 import { FIGHTS as LF_FIGHTS } from '../js/story/longforest.js';
 import { rootGain, ROOT_SAT } from '../js/story/act1_blackroot.js'; // v0.11.288 (P56 review, M1-u)
-import { FAQ } from '../js/core/faq.js';
+import { FAQ, faqList, faqState } from '../js/core/faq.js';
+import { FAQ_YUKI } from '../js/story/faq_yuki_texts.js'; // v0.11.292 (P60-A, YV)
+import { LORE_TEXT } from '../js/story/lore_texts.js'; // v0.11.292 (P60-A, LB)
 const faqText = (q, g) => FAQ.find(([x]) => x === q)[1](g);
 import { NOTES } from '../js/core/news.js';
 import { FED_EXTRA_PER_HOUR } from '../js/core/tasks.js';
@@ -95,7 +97,7 @@ const game = (seed = 5) => G.newGame(seed, { closed: true });
 
 // B: the Insights (IN-13)
 {
-    assert(A.INSIGHTS.length === 13 && new Set(A.INSIGHTS.map((x) => x.f)).size === 13 && A.INSIGHTS.every((x) => x.name), 'B: 13 Insights, each once, each named');
+    assert(A.INSIGHTS.length === 17 && new Set(A.INSIGHTS.map((x) => x.f)).size === 17 && A.INSIGHTS.every((x) => x.name), 'B: 17 Insights, each once, each named (13 + P60-A\'s 4)');
     assert(A.INSIGHTS.every((x) => typeof (REMEMBER[x.f] || KNOW_TEXT[x.f]) === 'string'), 'B: each has its words on the Coil screen');
     assert(Object.keys(REMEMBER).concat(Object.keys(KNOW_TEXT)).every((f) => A.INSIGHTS.some((x) => x.f === f)), 'B: everything the Coil remembers is an Insight');
     assert(['bl_tracker', 'told_hearth', 'grove'].every((f) => f in REMEMBER && !KEEP_FLAGS.includes(f)), 'B: the three new ones are remembered, not kept as flags');
@@ -108,7 +110,7 @@ const game = (seed = 5) => G.newGame(seed, { closed: true });
     assert(!g.flags.bl_tracker && g.coil.known.includes('bl_tracker'), 'B: after the rewind: the flag gone, the Insight kept');
     g.flags.lore_realms = true;
     const v = A.archiveView(g);
-    assert(v.insightsOf === 13 && v.insights.length === 4 && v.insights.map((x) => x.name).join() === 'Roots,Realms lore,Ya\'s tracks,The singing grove', `B: the view: kept and this Coil's, in the story's order (${v.insights.map((x) => x.name).join()})`);
+    assert(v.insightsOf === 17 && v.insights.length === 4 && v.insights.map((x) => x.name).join() === 'Roots,Realms lore,Ya\'s tracks,The singing grove', `B: the view: kept and this Coil's, in the story's order (${v.insights.map((x) => x.name).join()})`);
     assert(v.insights[2].line === REMEMBER.bl_tracker, 'B: each with its words');
     assert(A.archiveView(game()).insights.length === 0, 'B: a new game: none');
 }
@@ -215,7 +217,7 @@ const game = (seed = 5) => G.newGame(seed, { closed: true });
     assert(G.INSIGHT_STEP === 0.15 && G.FED_CUT_MAX === 0.5, 'H: 15% an Insight; Fed cut at most 50%');
     const kinds = Object.values(G.INSIGHT_KIND), cnt = (k) => kinds.filter((x) => x === k).length;
     assert(Object.keys(G.INSIGHT_KIND).sort().join() === A.INSIGHTS.map((x) => x.f).sort().join(), 'H: every Insight has a kind, and only Insights');
-    assert(cnt('blow') === 4 && cnt('sit') === 4 && cnt('fed') === 3 && cnt('xp') === 2 && G.INSIGHT_KINDS.join() === 'blow,sit,fed,xp', 'H: the mapping: 4 blow, 4 sit, 3 Fed, 2 XP');
+    assert(cnt('blow') === 6 && cnt('sit') === 6 && cnt('fed') === 3 && cnt('xp') === 2 && G.INSIGHT_KINDS.join() === 'blow,sit,fed,xp', 'H: the mapping: 6 blow, 6 sit, 3 Fed, 2 XP (P60-A, KM-bs: +2 blow, +2 sit)');
     assert(['lore1', 'bone_sung', 'bl_tracker', 'log_heard'].every((f) => G.INSIGHT_KIND[f] === 'blow') && ['lore_realms', 'lore_tree', 'saw_lights', 'grove'].every((f) => G.INSIGHT_KIND[f] === 'sit') && ['fungus', 'gills', 'roots'].every((f) => G.INSIGHT_KIND[f] === 'fed') && ['told_hearth', 'ship_found'].every((f) => G.INSIGHT_KIND[f] === 'xp'), 'H: the mapping as picked (MP)');
     const g0 = game();
     assert(G.INSIGHT_KINDS.every((k) => G.insightPart(g0, k) === 0) && near(G.fedPerHour(g0), 3), 'H: a new game: no part, Fed 3 an hour');
@@ -432,8 +434,8 @@ const game = (seed = 5) => G.newGame(seed, { closed: true });
     const m = game(); m.stats.marks = 255; A.noteRecords(m);
     assert(m.stats.feats.marks_all == null, 'P FT: 8 marks: not yet'); m.stats.marks = 511; A.noteRecords(m);
     assert(m.stats.feats.marks_all === 1 && m.stats.limits.marks === 1, 'P FT + LH: all nine marks (a feat and a limit)');
-    const ins = game(); ins.coil.known = A.INSIGHTS.slice(0, 12).map((x) => x.f); A.noteRecords(ins);
-    assert(ins.stats.feats.insights_all == null, 'P FT: 12 Insights: not yet'); ins.flags[A.INSIGHTS[12].f] = true; A.noteRecords(ins);
+    const ins = game(); ins.coil.known = A.INSIGHTS.slice(0, 16).map((x) => x.f); A.noteRecords(ins);
+    assert(ins.stats.feats.insights_all == null, 'P FT: 16 Insights: not yet'); ins.flags[A.INSIGHTS[16].f] = true; A.noteRecords(ins);
     assert(ins.stats.feats.insights_all === 1, 'P FT: every Insight (remembered, or found this Coil)');
     const fo = game(); fo.stats.foes = Object.fromEntries(Object.keys(A.FOE_NAMES).slice(0, 20).map((k, i) => [k, i ? 1 : 0])); A.noteRecords(fo);
     assert(fo.stats.feats.foes_20 == null, 'P FT: 19 met (one at 0): not yet'); fo.stats.foes[Object.keys(A.FOE_NAMES)[0]] = 2; A.noteRecords(fo);
@@ -532,7 +534,7 @@ const game = (seed = 5) => G.newGame(seed, { closed: true });
     const mv = A.archiveView(rp);
     assert(mv.mems.length === 1 && mv.mems[0].what.join() === 'Coil mark: the Wilds' && mv.mems[0].c === 1 && mv.mems[0].text === v.text, 'P MM: the view');
     const full = game(); const fb = A.memKeys(full); full.stats.marks = 511; full.stats.ends = A.ENDINGS.map((x) => x.k); full.coil.known = A.INSIGHTS.map((x) => x.f);
-    assert(A.memKeys(full).size === 30 && A.noteMemory(full, fb, { text: 'x' }).k.length === 30, 'P MM: 30 keys at most (9 marks, 8 endings, 13 Insights)');
+    assert(A.memKeys(full).size === 34 && A.noteMemory(full, fb, { text: 'x' }).k.length === 34, 'P MM: 34 keys at most (9 marks, 8 endings, 17 Insights)');
     // TG4 (the review's M2, RV-A, M2-s): Act 1's snapshot holds no second copy
     const sn = game(); for (let i = 0; i < 12; i++) sn.stats.mem.push({ k: [`i:x${i}`], c: 1, t: 'T', x: 'x'.repeat(800) }); sn.stats.feats.kills_100 = 1; sn.stats.limits.item = 1;
     const sb = JSON.stringify(sn).length; G.startActCoil(sn, 1);
@@ -547,7 +549,7 @@ const game = (seed = 5) => G.newGame(seed, { closed: true });
 
     // the wiring (main.js as text)
     assert(/const relSnap = \(\) => \(\{[^\n]*mem: g \? memKeys\(g\) : null, scene: g\?\.scene \}\)/.test(main), 'P MM: every action\'s snapshot holds the keys and the scene');
-    assert(/noteRecords\(g\);\n[^\n]*\n\s*if \(snap0\.mem && \[\.\.\.memKeys\(g\)\]\.some\(\(k\) => !snap0\.mem\.has\(k\)\)\) \{ const v = sceneView\(g, SCENES\); noteMemory\(g, snap0\.mem, \{ title: v\.title, text: v\.text, reply: p\.reply, moved: g\.scene !== snap0\.scene \}\); \}\n\s*\} catch[^\n]*\n\s*p\.reply = landReply\(/.test(main), 'P MM + FT: land() notes the records, and the memory (the screen read only for a new key: L8), before the repeat filter');
+    assert(/noteRecords\(g\);\n[^\n]*\n\s*if \(snap0\.mem && \[\.\.\.memKeys\(g\)\]\.some\(\(k\) => !snap0\.mem\.has\(k\)\)\) \{ const v = sceneView\(g, SCENES\); noteMemory\(g, snap0\.mem, \{ title: v\.title, text: v\.text, reply: p\.reply, moved: g\.scene !== snap0\.scene, scene: g\.scene \}\); \}\n\s*\} catch[^\n]*\n\s*p\.reply = landReply\(/.test(main), 'P MM + FT: land() notes the records, and the memory (the screen read only for a new key: L8), before the repeat filter');
     assert(/\$\{esc\(T\.feats\(a\.feats\.filter\(\(f\) => f\.got\)\.length, a\.featsOf\)\)\}/.test(main) && /<details class="memory-row"><summary>/.test(main) && /paras\(m\.text\)/.test(main), 'P: the Archive draws the feats and the memories');
     assert(/\.memory-row summary \{ display: list-item;/.test(css), 'P MM (L6): the memory keeps its open marker');
     // TG5: the view and the markup carry a feat's and a memory's own Coil and a memory's title
@@ -643,6 +645,121 @@ const game = (seed = 5) => G.newGame(seed, { closed: true });
     const n290 = NOTES.find(([ver]) => ver === '0.11.290');
     assert(n290 && /Mastery/.test(n290[1]) && /every card James knows/.test(n290[1]) && /two tabs/.test(n290[1]) && /threads/i.test(n290[1]), 'Q: What\'s new');
     assert(/every card James knows/.test(fq[1](game())) && /Every card James knows/.test(T.MASTERY_TEXT.lede), 'Q (M1-f): the words say "knows" (a share is familiarity too)');
+}
+
+// R: v0.11.292 (owner pick P60-A, KM-bs + YV + LB + UI/SV; D1): the 4 Insights with a scene, Yuki's FAQ asides, the Journal's lore boxes
+{
+    const NEW = { root_memory: ['meditate1', 'sit', 'Root memory'], wyrm_lore: ['rr_end', 'blow', 'Wyrm lore'], drowned_rites: ['dw_after', 'sit', 'Drowned rites'], cinder_lore: ['ah_ridge_end', 'blow', 'Cinder lore'] };
+    for (const [f, [scene, kind, name]] of Object.entries(NEW)) {
+        assert(G.INSIGHT_KIND[f] === kind && A.INSIGHTS.find((x) => x.f === f)?.name === name && typeof REMEMBER[f] === 'string' && REMEMBER[f].length > 10 && !KNOW_TEXT[f], `R KM: ${f}: ${kind}, named, a remember line`);
+        const g = game(); assert(!g.flags[f], `R KM: ${f} not known at the start`);
+        goTo(g, SCENES, scene);
+        assert(g.flags[f] === true && g.scene === scene, `R KM: entering ${scene} finds ${f}`);
+        assert(G.insightsHeld(g, kind) === 0, `R KM: ${f}: no power the Coil it is found (WH-n)`);
+        const was = G.insightsHeld(g, kind); remember(g);
+        assert(g.coil.known.includes(f) && G.insightsHeld(g, kind) === was + 1, `R KM: ${f}: remembered at the rewind, +1 ${kind}`);
+        assert(coilReport(game()).known.length === 0, 'R KM: a fresh game remembers none');
+    }
+    const g = game(); g.coil.known = A.INSIGHTS.map((x) => x.f);
+    assert(G.insightPct(g, 'blow') === 90 && G.insightPct(g, 'sit') === 90 && G.insightBlow(g, 10) === 1, `R KM: all 17: a blow −90% (10 → 1), a sit +90% (${G.insightPct(g, 'blow')}, ${G.insightBlow(g, 10)})`);
+    // the texts in their scenes, after the paragraph the pick placed them
+    const text = (id) => { const w = game(); goTo(w, SCENES, id); return sceneView(w, SCENES).text; };
+    assert(/never|kind, once/i.test(text('meditate1')) && /reach down for it/.test(text('meditate1')) && text('meditate1').indexOf('reach down') > text('meditate1').indexOf('falls short'), 'R KM: meditate1 carries Root memory after ¶3');
+    assert(/Go loose/.test(text('rr_end')) && text('rr_end').indexOf('Go loose') > text('rr_end').indexOf('Antlers first') && text('rr_end').indexOf('Go loose') < text('rr_end').indexOf('something moves'), 'R KM: rr_end carries Wyrm lore after ¶3');
+    assert(/a breath for each one/.test(text('dw_after')) && text('dw_after').indexOf('a breath for each one') < text('dw_after').indexOf('"Hold still,"'), 'R KM: dw_after carries Drowned rites before "Hold still"');
+    assert(/Hill rule/.test(text('ah_ridge_end')) && text('ah_ridge_end').indexOf('Hill rule') > text('ah_ridge_end').indexOf('I have meat'), 'R KM: ah_ridge_end carries Cinder lore last');
+    // YV: one aside an entry, drawn by faqList
+    assert(FAQ.every(([q]) => typeof FAQ_YUKI[q] === 'string' && FAQ_YUKI[q].length > 10) && Object.keys(FAQ_YUKI).length === FAQ.length, `R YV: an aside for every FAQ entry, no stray (${Object.keys(FAQ_YUKI).length} / ${FAQ.length})`);
+    assert(Object.values(FAQ_YUKI).every((y) => !/\d/.test(y) && !/[<>]/.test(y) && y.split(/\s+/).length <= 24), 'R YV: no digits, no markup, short');
+    const st = faqState(null); for (const [, , gate] of FAQ) st.u[gate] = 1;
+    const fl = faqList(st, game());
+    assert(fl.length === FAQ.length && fl.every((e) => e.y === FAQ_YUKI[e.q]), 'R YV: faqList gives each entry its aside');
+    const main = readFileSync(path.join(ROOT, 'js/main.js'), 'utf8'), css = readFileSync(path.join(ROOT, 'css/style.css'), 'utf8');
+    assert(/<p class="faq-yuki"><b>Yuki:<\/b> <i>\$\{esc\(e\.y\)\}<\/i><\/p>/.test(main) && /\n\.faq-yuki \{/.test(css), 'R YV: drawn as "Yuki:" and the line in italics, escaped');
+    // LB: the lore boxes
+    assert(A.LORE_ARCS.length === 11 && A.LORE_ARCS.every((a) => typeof LORE_TEXT[a.k] === 'string' && LORE_TEXT[a.k].split(/\s+/).length >= 30 && LORE_TEXT[a.k].split(/\s+/).length <= 75) && Object.keys(LORE_TEXT).length === 11, 'R LB: 11 boxes, each with its text (30–75 words)');
+    const names = (w) => A.loreBoxes(w).map((b) => b.k).join();
+    const w = game();
+    assert(names(w) === 'clearing,wilds', `R LB: a new game: the Clearing and the Wilds (${names(w)})`);
+    w.stats.marks = 1; assert(names(w) === 'clearing,wilds,ashfall', 'R LB: the village reached (mark 0): Ashfall');
+    w.stats.marks = 0b111111; assert(names(w) === 'clearing,wilds,ashfall,tribute,fallout,root_road,drowned_wood,ashen_hills', `R LB: six marks: up to the Ashen Hills (${names(w)})`);
+    for (const a of A.LORE_ARCS.filter((x) => x.mark >= 0 && !x.find && !x.ended)) { // TG (planted F6): each box at its own arc's mark, not one before
+        const v = game(); v.stats.marks = (1 << a.mark) - 1; const before = A.loreBoxes(v).some((b) => b.k === a.k);
+        v.stats.marks = (1 << (a.mark + 1)) - 1; assert(!before && A.loreBoxes(v).some((b) => b.k === a.k), `R LB: ${a.k} shows with mark ${a.mark} (${ARCS[a.mark]} finished), not before`);
+    }
+    assert(A.LORE_ARCS.map((a) => a.mark).join() === '-1,-1,0,1,2,3,4,5,6,7,7', 'R LB: the marks as placed (reaching an arc is finishing the one before it)');
+    w.stats.marks = 511; assert(!/heart|return|shen_qiu/.test(names(w)), 'R LB (LG-f): every mark, but no ship, log or ending: the last three wait');
+    w.flags.ship_found = true; assert(/heart/.test(names(w)) && !/return/.test(names(w)), 'R LB (LG-f): the ship found this Coil: the Heart');
+    w.flags.ship_found = false; w.coil.known = ['ship_found', 'log_heard']; assert(/heart,return/.test(names(w)) && !/shen_qiu/.test(names(w)), 'R LB (LG-f): remembered finds count');
+    w.stats.ends = ['t:fought']; assert(!/shen_qiu/.test(names(w)), 'R LB (LG-f): a prologue ending is not Shen Qiu\'s');
+    w.stats.ends = ['t:fought', 'a:accord']; assert(names(w).split(',').length === 11, 'R LB (LG-f): an Act 1 ending: all 11');
+    w.stats.marks = 0b1111111; assert(!/return/.test(names(w)), 'R LB: the log known but the Return not reached: no box');
+    assert(A.loreBoxes({}).length === 2 && A.loreBoxes({ stats: { marks: 'x' } }).length === 2, 'R LB: junk or no stats: the two from the start');
+    const h = A.loreHtml([{ k: 'a"b', name: '<x>', text: 'm & n' }], (x) => String(x).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'));
+    assert(h === '<h2>Lore</h2><details class="lore-box"><summary>&lt;x&gt;</summary><p>m &amp; n</p></details>' && A.loreHtml([], String) === '', 'R LB: loreHtml escapes, and is empty with no box');
+    assert(/\$\{loreHtml\(loreBoxes\(g\), esc\)\}/.test(main) && /\n\.lore-box \{/.test(css), 'R LB: the Journal draws them');
+    const sw = readFileSync(path.join(ROOT, 'sw.js'), 'utf8');
+    assert(sw.includes("'js/story/lore_texts.js'") && sw.includes("'js/story/faq_yuki_texts.js'"), 'R: both text files offline');
+    const fqj = FAQ.find((e) => e[0] === 'Results and the Journal'), n292 = NOTES.find(([ver]) => ver === '0.11.292');
+    assert(fqj && /<b>Lore<\/b>/.test(fqj[1](game())) && n292 && /Insights/.test(n292[1]) && /Yuki/.test(n292[1]) && /Lore/.test(n292[1]), 'R: the FAQ names Lore; What\'s new');
+}
+
+// S: v0.11.292, the P60 review's fixes (RV under PG): M1 (an Insight found by a screen's `enter` keeps that screen), the cuts (M2, M3,
+// L1–L3), L6's ceiling, and its test gaps TG1–TG10
+{
+    // TG1 (M1): the real tap path into each find, with the walks' reply lines (realm 1, the party along), and realm 0
+    const tap = (from, pick, realm, prep) => {
+        const g = game(); G.startActCoil(g, 1); g.james.realm = realm; g.flags.mei_party = true; g.flags.ya_party = true; g.flags.ending = 'fought';
+        if (prep) prep(g);
+        goTo(g, SCENES, from);
+        const i = typeof pick === 'number' ? pick : SCENES[from].choices.findIndex((c) => pick.test(typeof c.text === 'function' ? c.text(g) : c.text));
+        const before = A.memKeys(g), rel0 = JSON.parse(JSON.stringify(g.rel));
+        const lines = choose(g, SCENES, i).lines; const p = landParts(lines, rel0, g.rel, {}); const v = sceneView(g, SCENES);
+        return { g, m: A.noteMemory(g, before, { title: v.title, text: v.text, reply: p.reply, moved: true, scene: g.scene }), reply: p.reply };
+    };
+    for (const [from, realm] of [['dw_drowned_won', 1], ['dw_drowned_lost', 1], ['dw_drowned_won', 0]]) {
+        const { g, m } = tap(from, 0, realm);
+        assert(g.scene === 'dw_after' && m && m.k.includes('i:drowned_rites') && /a breath for each one/.test(m.x) && !/Yuki weighs|min\./.test(m.x), `S TG1 (M1): ${from} at realm ${realm}: Drowned rites keeps the rite, not the walk line (${String(m?.x).slice(0, 60)})`);
+    }
+    const me = tap('clearing', 1, 0);
+    assert(me.g.scene === 'meditate1' && me.m?.k.includes('i:root_memory') && /reach down for it/.test(me.m.x), 'S TG1: the clearing\'s sit finds Root memory and keeps the screen');
+    const ma = A.noteMemory(game(), new Set(), { title: 't', text: 'screen', reply: ['said'], moved: true, scene: 'rr_end' });
+    assert(ma === null, 'S TG1: no new key, no memory');
+    const mx = game(); mx.flags.bone_sung = true; mx.flags.wyrm_lore = true;
+    const mm = A.noteMemory(mx, new Set(), { title: 't', text: 'screen', reply: ['said'], moved: true, scene: 'rr_end' });
+    assert(mm && mm.x === 'said', 'S TG1: a tap that also finds an Insight of the reply keeps the reply (H1-k unchanged)');
+    const my = game(); my.flags.wyrm_lore = true;
+    assert(A.noteMemory(my, new Set(), { text: 'screen', reply: ['said'], moved: true, scene: 'rr_end' }).x === 'screen' && A.noteMemory(game(), new Set(), { text: 's', reply: [], moved: true }) === null, 'S TG1: a screen\'s own find keeps the screen');
+    const mz = game(); mz.flags.wyrm_lore = true;
+    assert(A.noteMemory(mz, new Set(), { text: 'screen', reply: ['said'], moved: true, scene: 'dw_after' }).x === 'said', 'S TG1: found elsewhere than its screen: the reply, as before');
+    assert(/noteMemory\(g, snap0\.mem, \{ title: v\.title, text: v\.text, reply: p\.reply, moved: g\.scene !== snap0\.scene, scene: g\.scene \}\)/.test(readFileSync(path.join(ROOT, 'js/main.js'), 'utf8')), 'S TG1: main.js passes the scene');
+    // TG2 (M2): what each box may not hold before its scene
+    const NOT = { tribute: /seal/i, ashen_hills: /rot-ape|mother/i, drowned_wood: /hot spring|corrupt/i, shen_qiu: /fly|flies|master/i, heart: /Selene|Wren|founder|murder/i, root_road: /ship/i };
+    for (const [k, re] of Object.entries(NOT)) assert(!re.test(LORE_TEXT[k]), `S TG2 (M2): the ${k} box holds nothing of a later scene (${re})`);
+    // TG4: each box's opening words
+    const OPEN = { clearing: 'Field note one.', wilds: 'Black bark, grey moss,', ashfall: 'People, at last,', tribute: "The Sect's collectors", fallout: 'The Sect has answered', root_road: 'Into the Blackroot', drowned_wood: 'Black still water', ashen_hills: 'Past the drowned wood', heart: 'We are inside the dead tree.', return: 'The log was plain.', shen_qiu: 'Shen Qiu has come to Ashfall' };
+    assert(Object.entries(OPEN).every(([k, o]) => LORE_TEXT[k].startsWith(o)), 'S TG4: each box opens as drafted');
+    // TG3: each aside pinned to its entry by its opening words
+    const YOPEN = { 'James and Yuki': 'The doctorate was', 'What is the goal?': 'Survive, then', 'How do I play?': 'Hold a card', 'HP, Convergence and Fed': 'Hungry, he is', 'Days, sleep and the night': 'Whatever comes in the dark', 'Results and the Journal': 'The Journal keeps', 'Saving and settings': 'Download a copy.', 'The Android app': 'The app and the browser', 'Work cards and familiarity': 'What he does badly', 'Skills and checks': 'My Fight may not pass', "Yuki's job": 'I hunt while he works.', 'Fights': 'When a foe draws up', 'Flight': 'The locals stare', 'Meditation, Saturation and realms': 'He sits still', 'Meridians': 'Mine open as his do', 'The Coil': 'Ending a Coil by choice', 'What carries over': 'The realm goes back', 'People, friendship and affection': 'Everyone gets two numbers.', 'The hammerspace': 'Folded space with a ceiling.', 'Bone-work': 'A rewind takes the pieces', "Yuki's forms": 'I gain forms', 'Act 1': 'Another act, another deadline.', 'Limits you have hit': 'The ceilings stay', 'The Long Forest': 'Climb as far as you like.' };
+    assert(Object.keys(YOPEN).length === FAQ.length && FAQ.every(([q]) => FAQ_YUKI[q]?.startsWith(YOPEN[q])), 'S TG3: each aside under its own entry');
+    // TG5: the remember lines
+    assert(REMEMBER.root_memory === 'what the clearing\'s roots remember' && REMEMBER.wyrm_lore === 'how the root-wyrm swings its head' && REMEMBER.drowned_rites === 'how to sit the drowned to rest' && REMEMBER.cinder_lore === 'how the ashen hills teach you to fall', 'S TG5: the four remember lines');
+    // TG6: dw_after's gains around the new flag
+    const d = game(); G.startActCoil(d, 1); const r0 = JSON.parse(JSON.stringify(d.rel)); goTo(d, SCENES, 'dw_after');
+    const dr = (n, k) => (d.rel?.[n]?.[k] || 0) - (r0?.[n]?.[k] || 0);
+    assert(d.flags.drowned_rites === true && dr('Mei Lin', 'a') === 2 && dr('Ya', 'a') === 2 && dr('Mei Lin', 'f') === 0 && dr('Ya', 'f') === 0, `S TG6: dw_after: Mei Lin and Ya +2 affection each, as before (${JSON.stringify(d.rel)})`);
+    // TG7: the 17 in the story's order
+    assert(A.INSIGHTS.map((x) => x.f).join() === 'root_memory,saw_lights,fungus,roots,bone_sung,gills,lore1,lore_realms,lore_tree,bl_tracker,told_hearth,wyrm_lore,drowned_rites,cinder_lore,ship_found,log_heard,grove', 'S TG7: the 17 in order');
+    // TG8: each paragraph whole, both ends, and the cuts (M3, L1, L2)
+    const scr = (id) => { const w = game(); G.startActCoil(w, 1); goTo(w, SCENES, id); return sceneView(w, SCENES).text; };
+    assert(/Under the angry ghosts[^\n]*the longer you sit\./.test(scr('meditate1')), 'S TG8: Root memory whole');
+    assert(/"It doesn't bite to kill\.[^\n]*hold still\."/.test(scr('rr_end')) && !/brace/i.test(scr('rr_end')), 'S TG8 + M3: Wyrm lore whole, no "brace" before "Ya plants her feet"');
+    assert(/The drowned get the most of it\.[^\n]*the subject of hands\./.test(scr('dw_after')) && (scr('dw_after').match(/afterwards/gi) || []).length === 1, 'S TG8 + L1: Drowned rites whole; "afterwards" once');
+    assert(/"Hill rule," Ya adds\.[^\n]*you roll\."/.test(scr('ah_ridge_end')) && !/plant|mother planted|sending you/.test(scr('ah_ridge_end')) && (scr('ah_ridge_end').match(/mother/g) || []).length === 1, 'S TG8 + M3 + L2: Cinder lore whole; no feet planted, Ya\'s mother once on the screen');
+    // TG9 (L6): the blow's ceiling
+    const all = game(); all.coil.known = A.INSIGHTS.map((x) => x.f);
+    assert(G.insightPct(all, 'blow') <= 90 && G.insightBlow(all, 10) === 1 && G.insightBlow(all, 0.5) >= 0, 'S TG9 (L6): every Insight: −90% at most, never a heal');
+    assert(/const pct = Math\.min\(90, insightPct\(g, 'blow'\)\)/.test(readFileSync(path.join(ROOT, 'js/core/game.js'), 'utf8')), 'S TG9: the ceiling in insightBlow');
 }
 
 console.log(`\n${pass} passed, ${fail} failed`);

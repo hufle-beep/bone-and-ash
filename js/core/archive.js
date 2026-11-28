@@ -3,7 +3,8 @@
  *  - **the Coil marks** (CM-5): one for each of the 9 arcs (threads.js ARCS) the first time it is finished in the game, from the
  *    game's start, by the same scenes as the threads' arcs (ARC_AT, and REGION_DONE by `bl_region`); `stats.marks` (bits). Each takes
  *    MARK_DRAIN off Fed's drain (game.js fedPerHour).
- *  - **the Insights** (IN-13, no power yet): the 10 of design.md's 14 with a flag, plus the 3 the Coil screen already remembered; kept
+ *  - **the Insights** (IN-13, no power yet): the 10 of design.md's 14 with a flag, plus the 3 the Coil screen already remembered (v0.11.292,
+ *    P60-A: and design.md's last 4, 17 in all); kept
  *    in `coil.known` (coil.js endCoil, REMEMBER and KNOW_TEXT), shown with what this Coil has found so far.
  *  - **the endings seen**: `stats.ends` ('t:<flags.ending>', 'a:<flags.a1_outcome>'; 'a:won' from an old save, game.js archiveFill).
  *  - **foes met**: `stats.foes` (game.js meetFoe, kept since v0.11.115), named by FOE_NAMES.
@@ -17,9 +18,11 @@ import { MARK_COUNT, MARK_DRAIN, marksHeld, INSIGHT_KIND, INSIGHT_KINDS, INSIGHT
 import { REMEMBER, KNOW_TEXT } from './coil.js';
 import { storyDay, tributeLeft, clockDay, calStart, LONG_CAL } from './calendar.js';
 import { coilStamp } from './lines.js'; // v0.11.289 (P57 review, M1-f + M3-s): the scenes shown this Coil
+import { LORE_TEXT } from '../story/lore_texts.js'; // v0.11.292 (owner pick P60-A, LB): the Journal's lore boxes (Fable's words)
 
 /** The Insights, in the story's order: the flag and its name (design.md's names; the last three the Coil screen's own). */
 export const INSIGHTS = [
+    { f: 'root_memory', name: 'Root memory' }, // v0.11.292 (owner pick P60-A, KM-bs): the Clearing's (meditate1)
     { f: 'saw_lights', name: 'Saw the lights' },
     { f: 'fungus', name: 'The bracket fungus' },
     { f: 'roots', name: 'Roots' },
@@ -30,6 +33,9 @@ export const INSIGHTS = [
     { f: 'lore_tree', name: 'Tree lore' },
     { f: 'bl_tracker', name: 'Ya\'s tracks' },
     { f: 'told_hearth', name: 'Hearth lore' },
+    { f: 'wyrm_lore', name: 'Wyrm lore' }, // v0.11.292 (P60-A): the Root Road's (rr_end), the Drowned Wood's (dw_after), the Ashen Hills' (ah_ridge_end)
+    { f: 'drowned_rites', name: 'Drowned rites' },
+    { f: 'cinder_lore', name: 'Cinder lore' },
     { f: 'ship_found', name: 'The seed-ship' },
     { f: 'log_heard', name: 'The founder\'s crime' },
     { f: 'grove', name: 'The singing grove' },
@@ -233,7 +239,10 @@ export function memLabel(key) {
 }
 /** After a tap (main.js `land`): the keys new since `before` get one memory: the screen it moved to (`moved`), else the reply under
  *  the scene (the scene's own text when there is none). Only the screen calls it, so a game played by the bots keeps none. */
-export function noteMemory(g, before, { title = '', text = '', reply = [], moved = false } = {}) {
+/** v0.11.292 (P60 review, M1): the Insights found by a screen's `enter`: their memory keeps that screen's text, not the tap's reply
+ *  (`dw_after`'s ways in are walks whose reply is the walk line). */
+export const INSIGHT_AT = { root_memory: 'meditate1', wyrm_lore: 'rr_end', drowned_rites: 'dw_after', cinder_lore: 'ah_ridge_end' };
+export function noteMemory(g, before, { title = '', text = '', reply = [], moved = false, scene = g?.scene } = {}) {
     if (!g?.stats || !(before instanceof Set)) return null;
     const had0 = Array.isArray(g.stats.mem) ? g.stats.mem : null; // an old save: no list; what it reached before is in `before`, so only firsts from now on
     const had = new Set(memList(g).flatMap((m) => m.k));
@@ -244,7 +253,8 @@ export function noteMemory(g, before, { title = '', text = '', reply = [], moved
     // keeps the reply (the screen's text when there is none); a mark's or an ending's keeps the screen it arrives on; a tap with both
     // kinds keeps the reply, then the screen
     const ins = fresh.some((k) => k.startsWith('i:')), other = fresh.some((k) => !k.startsWith('i:'));
-    const x = ins && said ? (other && text && text !== said ? `${said}\n\n${text}` : said) : moved || !said ? text || said : said;
+    const atScreen = moved && text && fresh.filter((k) => k.startsWith('i:')).every((k) => INSIGHT_AT[k.slice(2)] === scene); // the review's M1
+    const x = ins && atScreen ? text : ins && said ? (other && text && text !== said ? `${said}\n\n${text}` : said) : moved || !said ? text || said : said;
     const m = { k: fresh, c: g.coil?.n || 1, t: String(title || ''), x: String(x) };
     (had0 || (g.stats.mem = [])).push(m);
     return m;
@@ -285,3 +295,27 @@ export function act1Arcs(g) {
     const r = g.flags?.bl_region || '', s = (id) => shownThisCoil(g, id), heart = s('ht_start');
     return [s('bl_start') || !!r, heart || r === 'dw' || r === 'ah', heart || r === 'ah', heart, s('rt_start'), s('a1_end')].filter(Boolean).length;
 }
+
+/* ---------- v0.11.292 (owner pick P60-A, 2026-11-28 17:36: KM-bs + YV + LB + UI/SV): the Journal's lore boxes ----------
+ * One box an arc (the 4 of the prologue, the 7 of Act 1), shown once James has reached it, for the whole game: reaching an arc is
+ * finishing the one before it, so the Coil marks (`stats.marks`, ARCS's bits, kept by every rewind and filled for an old save) say
+ * it; the Clearing and the Wilds from the start. D1 (LG-f): the last three wait for the story too, so no box runs ahead of it: the
+ * Heart's for the ship found (`ship_found`), the Return's for the log heard (`log_heard`), each remembered (`coil.known`) or this
+ * Coil's; Shen Qiu's for an Act 1 ending (`stats.ends`'s 'a:' keys). Display only. */
+export const LORE_ARCS = [
+    { k: 'clearing', name: 'The Clearing', mark: -1 }, { k: 'wilds', name: 'The Wilds', mark: -1 },
+    { k: 'ashfall', name: 'Ashfall', mark: 0 }, { k: 'tribute', name: 'The tribute', mark: 1 },
+    { k: 'fallout', name: 'The Fallout', mark: 2 }, { k: 'root_road', name: 'The Root Road', mark: 3 },
+    { k: 'drowned_wood', name: 'The Drowned Wood', mark: 4 }, { k: 'ashen_hills', name: 'The Ashen Hills', mark: 5 },
+    { k: 'heart', name: 'The Heart', mark: 6, find: 'ship_found' }, { k: 'return', name: 'The Return', mark: 7, find: 'log_heard' },
+    { k: 'shen_qiu', name: 'Shen Qiu', mark: 7, ended: true },
+];
+const loreKnows = (g, f) => !!g?.flags?.[f] || (Array.isArray(g?.coil?.known) && g.coil.known.includes(f));
+const loreEnded = (g) => Array.isArray(g?.stats?.ends) && g.stats.ends.some((k) => String(k).startsWith('a:'));
+/** The lore boxes James has reached, in the story's order: { k, name, text }. */
+export function loreBoxes(g) {
+    const bits = (Number(g?.stats?.marks) || 0) & 511;
+    return LORE_ARCS.filter((a) => (a.mark < 0 || (bits & (1 << a.mark))) && (!a.find || loreKnows(g, a.find)) && (!a.ended || loreEnded(g))).map((a) => ({ k: a.k, name: a.name, text: LORE_TEXT[a.k] || '' }));
+}
+/** The Journal's Lore section (pure; `esc` the page's). */
+export const loreHtml = (boxes, esc) => (boxes.length ? `<h2>Lore</h2>${boxes.map((b) => `<details class="lore-box"><summary>${esc(b.name)}</summary><p>${esc(b.text)}</p></details>`).join('')}` : '');

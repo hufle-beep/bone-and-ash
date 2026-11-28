@@ -149,6 +149,11 @@ button { font: inherit; color: inherit; }
 .row.dim { color: var(--ink-dim); } /* v0.11.287 (P55-A, AR-t): an Archive row not yet reached */
 /* v0.11.289 (P57-A, MM-k): a memory, folded; its words open under it */
 .memory-row { border-bottom: 1px solid rgba(35,33,30,0.12); }
+/* v0.11.292 (owner pick P60-A, LB + YV): the Journal's lore boxes; Yuki's aside under a FAQ entry */
+.lore-box { border-bottom: 1px solid rgba(35,33,30,0.12); }
+.lore-box summary { display: list-item; padding: 0.55rem 0; cursor: pointer; }
+.lore-box p { margin: 0 0 0.7rem; }
+.faq-yuki { margin-top: 0.4rem; opacity: 0.85; }
 .memory-row summary { display: list-item; padding: 0.55rem 0; cursor: pointer; } /* the review's L6: list-item keeps the open / closed marker */
 .memory-row .mem-head { display: inline-flex; flex-direction: column; gap: 0.15rem; vertical-align: top; }
 .memory-row summary .sub { font-size: 0.78rem; color: var(--ink-dim); }

@@ -29,11 +29,13 @@ export const marksHeld = (g) => { let k = 0; for (let x = (Number(g?.stats?.mark
 /** v0.11.288 (owner pick P56-A, 2026-11-27: MP + WH-n + LV-15 + UI-p + SV): Insights' power. Each Insight James remembers at a Coil's
  *  start (`coil.known`; coil.js `remember` adds a Coil's finds at its rewind, so a find counts from the next Coil) gives INSIGHT_STEP
  *  to its kind (INSIGHT_KIND); a kind's Insights add up: 'blow' takes it off a foe's blow on James (the fight round and a failed run;
- *  4: −60%), 'sit' adds it to the Saturation a sit gives (sitGain; 4: +60%), 'fed' takes it off Fed's drain (fedPerHour; 3: −45%, with
+ *  4: −60%; v0.11.292, P60-A: 6, −90%, the most), 'sit' adds it to the Saturation a sit gives (sitGain; 4: +60%; v0.11.292: 6, +90%), 'fed' takes it off Fed's drain (fedPerHour; 3: −45%, with
  *  the marks at most FED_CUT_MAX), 'xp' adds it to James's skill XP (awardXp; 2: +30%; Yuki's bond share is half the raised pool, the review's L1: named in the words). Measured (`project/research/p56-measure.md`):
  *  T1 unchanged (Coil 1 remembers nothing), T3 Careful 4.98 → 4.88, the Sociable 4.99 → 4.82. No save field. */
 export const INSIGHT_STEP = 0.15, FED_CUT_MAX = 0.5;
-export const INSIGHT_KIND = { lore1: 'blow', bone_sung: 'blow', bl_tracker: 'blow', log_heard: 'blow', lore_realms: 'sit', lore_tree: 'sit', saw_lights: 'sit', grove: 'sit', fungus: 'fed', gills: 'fed', roots: 'fed', told_hearth: 'xp', ship_found: 'xp' };
+export const INSIGHT_KIND = { lore1: 'blow', bone_sung: 'blow', bl_tracker: 'blow', log_heard: 'blow', lore_realms: 'sit', lore_tree: 'sit', saw_lights: 'sit', grove: 'sit', fungus: 'fed', gills: 'fed', roots: 'fed', told_hearth: 'xp', ship_found: 'xp',
+    // v0.11.292 (owner pick P60-A, KM-bs): the 4 Insights with a scene of their own: 2 a sit (Root memory, Drowned rites), 2 a foe's blow (Wyrm lore, Cinder lore)
+    root_memory: 'sit', drowned_rites: 'sit', wyrm_lore: 'blow', cinder_lore: 'blow' };
 export const INSIGHT_KINDS = ['blow', 'sit', 'fed', 'xp'];
 /** How many Insights of a kind James remembers at this Coil's start. */
 export const insightsHeld = (g, kind) => { const k = g?.coil?.known; if (!Array.isArray(k)) return 0; let n = 0; for (const f of new Set(k)) if (INSIGHT_KIND[f] === kind) n += 1; return n; };
@@ -41,7 +43,8 @@ export const insightsHeld = (g, kind) => { const k = g?.coil?.known; if (!Array.
 export const insightPart = (g, kind) => INSIGHT_STEP * insightsHeld(g, kind);
 /** A foe's blow on James after the Insights (in tenths, as the Qi shield's soak). */
 export const insightPct = (g, kind) => Math.round(100 * INSIGHT_STEP) * insightsHeld(g, kind); // whole percent (the review's L4: exact, no float drift)
-export const insightBlow = (g, dmg) => { const pct = insightPct(g, 'blow'); return pct > 0 && dmg > 0 ? Math.round((dmg * (100 - pct)) / 10) / 10 : dmg; };
+export const insightBlow = (g, dmg) => { const pct = Math.min(90, insightPct(g, 'blow')); // the P60 review's L6: never past −90%, never a heal
+    return pct > 0 && dmg > 0 ? Math.round((dmg * (100 - pct)) / 10) / 10 : dmg; };
 /** James's HP after a blow; in tenths when the blow Insights made the blow a tenth (the review's L4: 20 − 4.3 − 4.3 is 11.4, not 11.39…). */
 export const hpAfterBlow = (g, dmg) => { const v = Math.max(0, g.james.hp - dmg); return insightPct(g, 'blow') > 0 ? Math.round(v * 10) / 10 : v; };
 /** Fed's drain cut by the marks and the Insights together, at most FED_CUT_MAX. */

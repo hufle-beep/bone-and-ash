@@ -2,7 +2,7 @@
  "saved": "2026-11-28",
  "totals": {
   "scenes": 334,
-  "words": 37974,
+  "words": 38182,
   "variantWords": 159429,
   "labels": 866,
   "labelWords": 5896,
@@ -18,7 +18,7 @@
  "areas": {
   "prologue+shared": {
    "scenes": 81,
-   "words": 11170,
+   "words": 11231,
    "variantWords": 40123,
    "labels": 170,
    "labelWords": 1249,
@@ -74,7 +74,7 @@
   },
   "blackroot": {
    "scenes": 60,
-   "words": 6642,
+   "words": 6789,
    "variantWords": 29407,
    "labels": 185,
    "labelWords": 1066,

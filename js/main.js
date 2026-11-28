@@ -15,7 +15,7 @@ import { TASK_HUBS } from './story/task_hubs.js';
 import { landParts, landReply, noteSaid } from './core/replies.js'; // v0.11.68 (A1 + B2 + C1); v0.11.134 (LP2, QR; RQ1): landReply, noteSaid
 import { againView, skipPlan, skipRun, noteRead, noFold, noteLines } from './story/again.js'; // v0.11.35 (P1-a); v0.11.133 (FP2): noteRead, noFold
 import { coilActive, endCoil, targetsText, tabWhy, keptTabText, tlNote, histRows, TL_KINDS, TL_NAMES, WHY_SHORT } from './core/coil.js';
-import { archiveView, ARCHIVE_TEXT, deadlineLine, memKeys, noteMemory, noteRecords } from './core/archive.js'; // v0.11.287 (owner pick P55-A, AR-t); v0.11.289 (P57-A): DL, FT, MM-k, LH
+import { archiveView, ARCHIVE_TEXT, deadlineLine, memKeys, noteMemory, noteRecords, loreBoxes, loreHtml } from './core/archive.js'; // v0.11.287 (owner pick P55-A, AR-t); v0.11.289 (P57-A): DL, FT, MM-k, LH
 import { gearView, gearHtml, recipesHtml } from './core/gearview.js'; // v0.11.291 (owner pick P59-A, UI): the Gear rows and the Archive's recipes
 import { GEAR_NAME, GEAR_NOTE } from './story/crafting_texts.js'; // v0.11.291 (P59-A): the pieces' names and notes
 import { CREDITS } from './core/credits.js'; // v0.11.285 (G3-A, CR-p)
@@ -196,7 +196,7 @@ function land(title, lines, fail, snap0, { always = false, quiet = true } = {}) 
     try { // v0.11.289 (P57-A): the feats and limits; a memory for a mark, ending or Insight this tap brought (the words as shown, before the repeat filter)
         noteRecords(g);
         // the review's L8: the screen's text read only when a key is new; L10: a skip walks several screens, so a first in its middle keeps the last screen (rare: a skip walks screens read before)
-        if (snap0.mem && [...memKeys(g)].some((k) => !snap0.mem.has(k))) { const v = sceneView(g, SCENES); noteMemory(g, snap0.mem, { title: v.title, text: v.text, reply: p.reply, moved: g.scene !== snap0.scene }); }
+        if (snap0.mem && [...memKeys(g)].some((k) => !snap0.mem.has(k))) { const v = sceneView(g, SCENES); noteMemory(g, snap0.mem, { title: v.title, text: v.text, reply: p.reply, moved: g.scene !== snap0.scene, scene: g.scene }); }
     } catch { /* the records never stop a tap */ }
     p.reply = landReply(g, p.reply, { quiet, entry: !!entry });
     lastReply = p.reply;
@@ -922,7 +922,7 @@ function coilsHtml() {
 }
 function renderJournal() {
     const entries = g.log.slice().reverse().slice(0, 60).map((e) => `<div class="entry"><time>${clockLabel(e.at)}</time>${esc(sceneTitle(e.scene))}${shownLines(e.lines).length ? `<div class="note">${shownLines(e.lines).map((l) => dieHtml(l)).join('<br>')}</div>` : ''}</div>`).join('');
-    view.innerHTML = `<section class="page"><h1>Journal</h1><p class="lede">${showChecks ? `${g.stats.checks} checks made, ${g.stats.wins} passed · ` : ''}${g.stats.kills} things that wanted to eat you, didn't · ${g.stats.meals} meals.</p>${coilsHtml()}${entries || '<p class="note">Nothing yet. Give it a minute.</p>'}</section>`;
+    view.innerHTML = `<section class="page"><h1>Journal</h1><p class="lede">${showChecks ? `${g.stats.checks} checks made, ${g.stats.wins} passed · ` : ''}${g.stats.kills} things that wanted to eat you, didn't · ${g.stats.meals} meals.</p>${coilsHtml()}${loreHtml(loreBoxes(g), esc)}${entries ? `${loreBoxes(g).length ? '<h2>Days</h2>' : ''}${entries}` : '<p class="note">Nothing yet. Give it a minute.</p>'}</section>`; // v0.11.292 (P60-A, LB): the lore boxes
 }
 function renderSaves() {
     const bak = backupList();
@@ -1152,7 +1152,7 @@ function renderFaq() {
 <p class="lede">How Bone and Ash works. Tap a question to open it. New questions appear as James gets further.</p>
 <label class="faqs"><span class="note">Search</span><input type="search" id="faq-q" placeholder="Search the FAQ" autocomplete="off" value="${esc(faqQ)}"></label>
 <p class="note" id="faq-none" hidden>No question matches. Try another word.</p>
-<div class="faq" id="faq-list">${list.map((e, i) => `<details data-faq="${esc(e.q)}"${i === firstNew || faqOpen.has(e.q) ? ' open' : ''}><summary>${esc(e.q)}${e.isNew ? ' <span class="fnew">new</span>' : ''}</summary><p>${e.a}</p></details>`).join('')}</div>
+<div class="faq" id="faq-list">${list.map((e, i) => `<details data-faq="${esc(e.q)}"${i === firstNew || faqOpen.has(e.q) ? ' open' : ''}><summary>${esc(e.q)}${e.isNew ? ' <span class="fnew">new</span>' : ''}</summary><p>${e.a}</p>${e.y ? `<p class="faq-yuki"><b>Yuki:</b> <i>${esc(e.y)}</i></p>` : ''}</details>`).join('')}</div>
 </section>`;
     if (firstNew >= 0) { faqOpen.add(list[firstNew].q); if (faqSeen(st, list[firstNew].q)) faqSave(); } // seen now (its tag goes with the toggle event a details drawn open fires, as in Selene's)
     if (faqQ) faqFilter(false);

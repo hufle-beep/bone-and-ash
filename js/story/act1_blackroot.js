@@ -985,11 +985,14 @@ ${g.flags.roots ? 'You think of the root you followed out of the Hollow, and of 
     },
     rr_end: {
         id: 'rr_end', title: 'The Split', art: 'root_wyrm', place: `${P} — the end of the Root Road`,
+        enter: (g) => { g.flags.wyrm_lore = true; return []; }, // v0.11.292 (owner pick P60-A, KM-bs): Wyrm lore (a foe's blow −15% from the Coil after)
         text: (g) => `The Root Road ends where the great root splits round a chasm, and both halves dive into darkness and water. The air that comes up smells of rot and wet stone. Far below, somewhere in all that, is the Drowned Wood.
 
 Ya stops. ${blSpan(g) > 1 ? 'Ya, who has stopped for nothing since Ashfall.' : 'Ya, who has stopped for nothing in two days.'}
 
 "It lives in the split," she says. "I watched it eat a bone-elk whole. Antlers first."
+
+"It doesn't bite to kill. It swings that head like a falling trunk, knocks you clear of the root and eats what lands." Ya rolls one shoulder to show you. "Go loose, go where it sends you, keep your feet under you. It hates that. It likes its food to hold still."
 
 In the gap between the halves of the root, something moves: long, bark-scaled, sliding. The root shivers under your feet.
 
@@ -1195,10 +1198,12 @@ Ya got her out first. Then the two of them came back for you. The order of that 
     },
     dw_after: {
         id: 'dw_after', title: 'Stitches', art: 'drowned_camp', place: PLACE.dw,
-        enter: (g) => { bumpRel(g, 'Mei Lin', 0, 2); bumpRel(g, 'Ya', 0, 2); return []; },
+        enter: (g) => { bumpRel(g, 'Mei Lin', 0, 2); bumpRel(g, 'Ya', 0, 2); g.flags.drowned_rites = true; return []; }, // v0.11.292 (P60-A, KM-bs): Drowned rites (a sit +15% from the Coil after)
         text: `Mei Lin stitches Ya's arm on a dry hummock, with a bone needle you grow for her and thread drawn from her own sleeve.
 
 Ya does not flinch. Ya talks instead, from the first stitch to the last: about the drowned, about the bear she fought at fourteen, about how cold Mei Lin's hands are, about how *nice* Mei Lin's hands are, for cold ones.
+
+The drowned get the most of it. Her mother's rule, Ya says: you sit by the water that took them, still as the water, and breathe out slow, a breath for each one, and with each breath you let one go. Fidget and they stay. Mei Lin does not drop a stitch. Ya returns to the subject of hands.
 
 "Hold still," says Mei Lin.
 
@@ -1450,6 +1455,7 @@ You are putting real effort into not looking pleased. Yuki, next to you, is putt
     },
     ah_ridge_end: {
         id: 'ah_ridge_end', title: 'The Pass', art: 'rot_ape', place: `${P} — the last pass`,
+        enter: (g) => { g.flags.cinder_lore = true; return []; }, // v0.11.292 (owner pick P60-A, KM-bs): Cinder lore (a foe's blow −15% from the Coil after)
         text: `The pass is a notch cut in the last black ridge. Through it, near enough now to be the whole of the sky, stands the dead tree.
 
 The rot-ape sits in the notch. It is as big as a hut. Its fur is moss, alive, with other things growing in it: fungus, small ferns, a bird's nest. Its eyes are a milky, poisoned green. Bones lie all round it: elk, wolf, hawk, and one heap still dressed in the rags of crimson robes.
@@ -1458,7 +1464,9 @@ The rot-ape sits in the notch. It is as big as a hut. Its fur is moss, alive, wi
 
 Mei Lin takes Ya's hand. She simply takes it, and Ya lets her.
 
-"I have meat," Ya says, very low. "Smoked. It's greedy. If I draw it off to the side, you can hit it from above while it eats."`,
+"I have meat," Ya says, very low. "Smoked. It's greedy. If I draw it off to the side, you can hit it from above while it eats."
+
+"Hill rule," Ya adds. "Everything up here hits out of the ash. It kicks up a cloud, then it swings low. So you don't stand in the cloud. When it lands, and it lands, you roll."`,
         choices: [
             { text: 'Ya\'s plan. Lure it with the meat; hit it from above.', check: { skill: 'GU', dc: 6, bonus: (g) => (g.flags.bl_tracker ? 1 : 0) }, time: 30, do: (g) => { g.flags.ape_lured = true; return ['It goes for the bait. A white spike has one of its eyes before it learns you exist.']; }, failDo: () => ['Your smell is on the meat. It comes for the source.'], to: 'ape_lured' },
             { text: 'Straight at it. All of you, together.', combat: apeFight, to: 'ape_won' },

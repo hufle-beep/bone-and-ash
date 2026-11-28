@@ -1,0 +1,100 @@
+[
+ {
+  "id": "F1",
+  "file": "js/core/game.js",
+  "find": "root_memory: 'sit', drowned_rites: 'sit', wyrm_lore: 'blow', cinder_lore: 'blow'",
+  "replace": "root_memory: 'sit', drowned_rites: 'fed', wyrm_lore: 'blow', cinder_lore: 'blow'",
+  "note": "Drowned rites to Fed's drain (the pick's KM-bs says a sit)"
+ },
+ {
+  "id": "F2",
+  "file": "js/story/act1_blackroot.js",
+  "find": "g.flags.wyrm_lore = true;",
+  "replace": "g.flags.wyrm_lore = !!g.flags.wyrm_bridged;",
+  "note": "Wyrm lore found only after a bridge"
+ },
+ {
+  "id": "F3",
+  "file": "js/core/coil.js",
+  "find": "root_memory: 'what the clearing\\'s roots remember', ",
+  "replace": "",
+  "note": "Root memory's remember line gone: never remembered at a rewind"
+ },
+ {
+  "id": "F4",
+  "file": "js/core/archive.js",
+  "find": "{ k: 'heart', name: 'The Heart', mark: 6, find: 'ship_found' }",
+  "replace": "{ k: 'heart', name: 'The Heart', mark: 6 }",
+  "note": "LG-f: the Heart's box no longer waits for the ship"
+ },
+ {
+  "id": "F5",
+  "file": "js/core/archive.js",
+  "find": "(!a.ended || loreEnded(g))",
+  "replace": "(!a.ended || true)",
+  "note": "LG-f: Shen Qiu's box no longer waits for an Act 1 ending"
+ },
+ {
+  "id": "F6",
+  "file": "js/core/archive.js",
+  "find": "{ k: 'drowned_wood', name: 'The Drowned Wood', mark: 4 }",
+  "replace": "{ k: 'drowned_wood', name: 'The Drowned Wood', mark: 3 }",
+  "note": "the Drowned Wood's box one arc early"
+ },
+ {
+  "id": "F7",
+  "file": "js/core/faq.js",
+  "find": "y: FAQ_YUKI[q] || ''",
+  "replace": "y: ''",
+  "note": "Yuki's asides never drawn"
+ },
+ {
+  "id": "F8",
+  "file": "js/main.js",
+  "find": "<i>${esc(e.y)}</i>",
+  "replace": "<i>${e.y}</i>",
+  "note": "the aside drawn unescaped"
+ },
+ {
+  "id": "F9",
+  "file": "js/core/archive.js",
+  "find": "`<details class=\"lore-box\"><summary>${esc(b.name)}</summary><p>${esc(b.text)}</p></details>`",
+  "replace": "`<details class=\"lore-box\"><summary>${esc(b.name)}</summary><p>${b.text}</p></details>`",
+  "note": "a lore box's text unescaped"
+ },
+ {
+  "id": "F10",
+  "file": "js/story/prologue.js",
+  "find": "enter: (g) => { g.flags.root_memory = true; return []; },",
+  "replace": "",
+  "note": "Root memory never found"
+ },
+ {
+  "id": "F11",
+  "file": "js/core/archive.js",
+  "find": "const loreKnows = (g, f) => !!g?.flags?.[f] || (Array.isArray(g?.coil?.known) && g.coil.known.includes(f));",
+  "replace": "const loreKnows = (g, f) => !!g?.flags?.[f];",
+  "note": "LG-f: a remembered find doesn't count (the box vanishes after a rewind)"
+ },
+ {
+  "id": "F12",
+  "file": "js/core/archive.js",
+  "find": "const x = ins && atScreen ? text : ",
+  "replace": "const x = ",
+  "note": "M1 undone: a screen's own find keeps the walk line"
+ },
+ {
+  "id": "F13",
+  "file": "js/main.js",
+  "find": "moved: g.scene !== snap0.scene, scene: g.scene });",
+  "replace": "moved: g.scene !== snap0.scene, scene: snap0.scene });",
+  "note": "M1: main.js passes the scene the tap left"
+ },
+ {
+  "id": "F14",
+  "file": "js/core/game.js",
+  "find": "const pct = Math.min(90, insightPct(g, 'blow'));",
+  "replace": "const pct = insightPct(g, 'blow');",
+  "note": "L6: the ceiling gone"
+ }
+]
