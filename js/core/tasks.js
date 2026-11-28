@@ -426,8 +426,8 @@ function resolveWork(g, scenes, hubId, card, id) {
     if (total > mins) carriesWrite(g)[id] = { id, hub: hubId, left: total - mins, total, label: String(asText(c.text, g)).replace(/\.$/, ''), coil: coilKey(g), paid: true, ...(CF1.on ? { stay: stayOf(storyDay(g)) } : {}) }; // FP1 (FS); RV1 (KS)
     return workResult(g, scenes, hubId, card, id, { lines, mins, total, once, left: total > mins ? total - mins : 0 });
 }
-/** v0.11.215 (FP1, FS): a card whose result is food (an item of FOOD), paid at its start. */
-export const foodCard = (c) => !CF1.on || (!!c && gives(c).some((i) => i in FOOD));
+/** v0.11.215 (FP1, FS): a card whose result is food (an item of FOOD), paid at its start; v0.11.291 (RV-A, H1-p): or one marked `paysAtStart` (bone-work). */
+export const foodCard = (c) => !CF1.on || (!!c && (!!c.paysAtStart || gives(c).some((i) => i in FOOD))); // v0.11.291 (owner pick RV-A, H1-p): and the craft cards (`paysAtStart`), so their materials can't go before the piece is made
 /** v0.11.215 (RV1, TG4): the tests switch CF1 off to run v0.11.214's rules (one carry, every card paid at its start, no stay rules). */
 export const CF1 = { on: true };
 /** v0.11.215 (owner pick CF1, RE): a work card's check, time (`mins`; 0 when the "Go on" card already took it), result, XP, loot,

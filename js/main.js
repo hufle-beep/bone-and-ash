@@ -16,6 +16,8 @@ import { landParts, landReply, noteSaid } from './core/replies.js'; // v0.11.68 
 import { againView, skipPlan, skipRun, noteRead, noFold, noteLines } from './story/again.js'; // v0.11.35 (P1-a); v0.11.133 (FP2): noteRead, noFold
 import { coilActive, endCoil, targetsText, tabWhy, keptTabText, tlNote, histRows, TL_KINDS, TL_NAMES, WHY_SHORT } from './core/coil.js';
 import { archiveView, ARCHIVE_TEXT, deadlineLine, memKeys, noteMemory, noteRecords } from './core/archive.js'; // v0.11.287 (owner pick P55-A, AR-t); v0.11.289 (P57-A): DL, FT, MM-k, LH
+import { gearView, gearHtml, recipesHtml } from './core/gearview.js'; // v0.11.291 (owner pick P59-A, UI): the Gear rows and the Archive's recipes
+import { GEAR_NAME, GEAR_NOTE } from './story/crafting_texts.js'; // v0.11.291 (P59-A): the pieces' names and notes
 import { CREDITS } from './core/credits.js'; // v0.11.285 (G3-A, CR-p)
 import { medCards, runMed, isSitChoice, medActivity, useLine, LATE_TAG, canMeditate } from './core/meditate.js';
 import { FAQ_KEY, FAQ_TAB, faqState, faqText, faqCheck, faqList, faqHasNew, faqSeen, faqMatch } from './core/faq.js'; // v0.11.83 (P1 + T1 + R1)
@@ -850,6 +852,7 @@ function renderSheet() {
 <div class="row"><span>HP</span><span>${n1(j.hp)} / ${jamesHpMax(g)} · DR ${jamesDr(g)}</span><span class="sub">HP regen ${hpRegenPct(j.realm)}% per Cycle${j.realm >= 9 ? ` · heals ${realmShockHpBonus(j.realm)} HP every round in a fight` : ''}${j.realm >= 7 ? ' · blows from lower realms lose force' : ''}${j.realm >= 11 ? '; two realms below can\'t hurt you at all' : ''}.</span></div>
 <div class="row"><span>Convergence (Qi + Bonesinger)</span><span>${n1(j.qi)} / ${n1(jamesQiMax(g))}</span></div>
 <div class="row"><span>Realm</span><span>${esc(realmName(j.realm))} · Saturation ${n1(j.saturation)}%</span><span class="sub">${meridianRow(g)}. No herbs, no pills, no tribulation: the Ouroboros Axiom composts this world's poisoned Qi.</span></div>
+${gearHtml(gearView(g), GEAR_NAME, GEAR_NOTE, esc)}
 <h2>Skills</h2>
 ${skillRow('GU', j.gu, 'General Use: anything he has no skill for, and his defence')}
 ${skillRow('Convergence Use', cu, 'the song: what he can sing, how hard it hits, the Qi blast and shield')}
@@ -887,6 +890,7 @@ ${a.endings.map((e) => `<div class="row"><span>${esc(e)}</span><span></span></di
 <h2>${esc(T.feats(a.feats.filter((f) => f.got).length, a.featsOf))}</h2>
 <p class="note">${esc(T.featsNote)}</p>
 ${a.feats.map((f) => `<div class="row${f.got ? '' : ' dim'}"><span>${esc(f.name)}</span><span>${f.got ? esc(T.onCoil(f.c)) : ''}</span></div>`).join('')}
+${recipesHtml(a, T, GEAR_NAME, ITEMS, esc)}
 <h2>${esc(T.mems(a.mems.length))}</h2>
 <p class="note">${esc(a.mems.length ? T.memsNote : T.noMems)}</p>
 ${a.mems.map((m) => `<details class="memory-row"><summary><span class="mem-head"><span>${esc(m.title || m.what[0] || '')}</span><span class="sub">${esc([...m.what, T.onCoil(m.c)].join(' · '))}</span></span></summary><div class="prose">${paras(m.text)}</div></details>`).join('')}

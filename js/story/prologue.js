@@ -4,6 +4,7 @@
  * corpses of their rivals, and where Heaven answers every breakthrough with lightning. James needs none of it.
  * That is going to be a problem — for them.
  */
+import { installCrafting } from './crafting.js'; // v0.11.291 (owner pick P59-A)
 import { d6, addItem, hasItem, eat, bumpRel, sleepUntil, advance, clockParts, breakthrough, realmName, nightTo, nightRest, canFly } from '../core/game.js';
 import { NO_DICE_TUNE } from './nodice_tune.js';
 import { setNoDiceTune, yukiFightSkill } from '../core/game.js'; // v0.11.118 (YK1 review, SB)
@@ -1469,5 +1470,7 @@ installSelene(SCENES);
 for (const [hub, camp] of [['wilds', true], ['ashfall', false], ['fo_ashfall', false], ['heart_hub', true]]) SCENES[hub].choices.push(preserveChoice(hub, { camp }));
 // v0.11.249 (owner pick P19-A): romance's tier beats and remembered line close their carriers' texts (last, so they close them); AL last on fo_last_night
 installRomance(SCENES);
+// v0.11.291 (owner pick P59-A, WS): the Fallout's Workshop entry, appended last, so no position changes
+installCrafting(SCENES);
 
 export const START_SCENE = 'arrival';

@@ -16,6 +16,8 @@ const ENTRY = { fallout: 'fo_start', blackroot: 'bl_start', heart: 'ht_start', r
 const EXITS = new Set(['bl_start', 'ht_start', 'rt_start', 'fo_start', 'a1_end'].filter((x) => x !== ENTRY));
 const mod = await import(`../js/story/act1_${part}.js`);
 const S = { ...mod[NAME] };
+// v0.11.291 (owner pick P59-A, WS): the Fallout's Workshop entry is appended by prologue.js (installCrafting), which this test doesn't load
+if (part === 'fallout') { const { installCrafting } = await import('../js/story/crafting.js'); installCrafting(S); }
 // prologue scenes a part may link back to (hubs reused); stub them as exits
 const stub = (id) => ({ id, title: id, art: 'village', place: '', text: 'x'.repeat(60), end: true, choices: [] });
 for (const id of EXITS) if (!S[id]) S[id] = stub(id);
@@ -63,6 +65,8 @@ function seedState(g, run) {
     // v0.11.109 (owner pick FL1, C): from Foundation the ford is flown, so the GU-failing run 18 walks it at Mortal realm (its skills
     // kept): it fails the far bank and wins the serpent (rt_serpent_won); the flown crossings are tested in the tasks test
     if (run % 40 === 18 && part === 'return') b[4] = 0;
+    // v0.11.291 (owner pick P59-A, WS): 1 run in 5 of the fallout knows the three recipes and carries their materials, so the Fallout's Workshop is walked
+    if (part === 'fallout' && run % 5 === 3) { g.coil.known = ['r:edge', 'r:felt', 'r:charm']; Object.assign(g.inventory, { jackal_fang: 3, beast_core: 2, jade_bracket: 20, crow_feather: 1 }); }
     g.james.gu = { tier: b[0], level: b[1], xp: 0 }; g.james.skills['Convergence Use'] = { tier: b[2], level: b[3], xp: 0 }; g.james.realm = b[4]; g.yuki.fight.level = b[5];
     ensureBars(g); g.james.hp = jamesHpMax(g); g.james.qi = jamesQiMax(g); // full, as the bots arrive (newGame's bars were kept before)
 }

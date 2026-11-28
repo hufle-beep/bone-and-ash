@@ -2,6 +2,9 @@
  * Days 5–6 in Ashfall Hamlet (the long route): suppers at Mei Lin's, a free day loop around the village,
  * a night visit shaped by what James did to Gao Feng, and bonuses that pay off when the Sect comes on Day 7.
  */
+import { learnRecipe, craftChoices } from './crafting.js'; // v0.11.291 (owner picks P59-A + D1): bone-work crafting
+import { FIND } from './crafting_texts.js';
+import { recipeLearned } from '../core/gear.js';
 import { addItem, hasItem, eat, bumpRel, condense, sleepUntil, advance, d6, awardYukiFightXp, jamesHpMax, nightRest, nightTo, canFly } from '../core/game.js';
 import { FW, FW2 } from './flight_texts.js'; // v0.11.195 (owner picks F1, D1)
 import { set, day, hour, daily, markDaily, forestScale, villageScale, grow, eatBest, pantry, foodCount, byForm, byDay, dayReply, seqText } from './common.js';
@@ -786,8 +789,8 @@ Her father comes up again, briefly. He would walk her up here and get the name o
 
 ${g.inventory.jade_bracket ? 'You have jade bracket in the hammerspace. Fifteen years of mycology, and it comes down to a stone well and a queue.' : 'The fungus is gone. You have two hands, a bone lancet, boiling water and a doctorate. They will have to do.'}`,
         choices: [
-            { text: 'Treat them with the jade bracket.', show: (g) => hasItem(g, 'jade_bracket'), check: { skill: 'GU', dc: 4, bonus: () => 2 }, time: 150, do: (g) => { addItem(g, 'jade_bracket', -1); bumpRel(g, 'Village', 8, 0); g.flags.clinics = (g.flags.clinics || 0) + 1; return [DR_CLINIC_J(g)]; }, failDo: (g) => { addItem(g, 'jade_bracket', -1); bumpRel(g, 'Village', 3, 0); return [JADE_FAIL]; }, to: 'ashfall' },
-            { text: 'Treat them with what you have.', check: { skill: 'GU', dc: 5 }, time: 150, do: (g) => { bumpRel(g, 'Village', 6, 0); g.flags.clinics = (g.flags.clinics || 0) + 1; return [DR_CLINIC(g)]; }, failDo: (g) => { bumpRel(g, 'Village', 2, 0); return [DR_CLINIC_F(g)]; }, to: 'ashfall' },
+            { text: 'Treat them with the jade bracket.', show: (g) => hasItem(g, 'jade_bracket'), check: { skill: 'GU', dc: 4, bonus: () => 2 }, time: 150, do: (g) => { addItem(g, 'jade_bracket', -1); bumpRel(g, 'Village', 8, 0); g.flags.clinics = (g.flags.clinics || 0) + 1; return [DR_CLINIC_J(g), ...learnRecipe(g, 'felt')]; }, failDo: (g) => { addItem(g, 'jade_bracket', -1); bumpRel(g, 'Village', 3, 0); return [JADE_FAIL]; }, to: 'ashfall' },
+            { text: 'Treat them with what you have.', check: { skill: 'GU', dc: 5 }, time: 150, do: (g) => { bumpRel(g, 'Village', 6, 0); g.flags.clinics = (g.flags.clinics || 0) + 1; return [DR_CLINIC(g), ...learnRecipe(g, 'felt')]; }, failDo: (g) => { bumpRel(g, 'Village', 2, 0); return [DR_CLINIC_F(g)]; }, to: 'ashfall' },
             { text: 'Not today. Back to the village.', to: 'ashfall' },
         ],
     },
@@ -797,10 +800,11 @@ ${g.inventory.jade_bracket ? 'You have jade bracket in the hammerspace. Fifteen 
         enter: (g) => { markDaily(g, 'workshop'); return []; }, // v0.11.157 (NX1, PA): a mark for "Call it a day" only, no longer a gate
         text: `The smith lends you his bench and takes up a position well back from it. You sing bone into the shapes Ashfall has needed for years and cannot afford in iron. The children gather at a safe distance, and then at an unsafe one.`,
         choices: [
-            { text: 'Needles and fishhooks for half the village.', qi: 3, check: { skill: 'Convergence Use', dc: 3 }, time: 120, do: (g) => { bumpRel(g, 'Village', 5, 0); return [DR_HOOKS(g)]; }, failDo: (g) => { bumpRel(g, 'Village', 2, 0); return [DR_HOOKS_F(g)]; }, to: 'ashfall' },
+            { text: 'Needles and fishhooks for half the village.', qi: 3, check: { skill: 'Convergence Use', dc: 3 }, time: 120, do: (g) => { bumpRel(g, 'Village', 5, 0); const had = recipeLearned(g, 'edge'); return [DR_HOOKS(g), ...learnRecipe(g, 'edge'), ...(had ? learnRecipe(g, 'felt', FIND.feltBench) : [])]; } /* v0.11.291 (ST-A, FL-w2): the felt at the bench, on a good result after the edge's (one find a result) */, failDo: (g) => { bumpRel(g, 'Village', 2, 0); return [DR_HOOKS_F(g)]; }, to: 'ashfall' },
             { text: 'Spearheads for the hunters. They\'ll need them when the collectors come.', show: (g) => !g.flags.spears, qi: 5, check: { skill: 'Convergence Use', dc: 4, band: 'challenging' }, time: 120, do: (g) => { g.flags.spears = true; bumpRel(g, 'Village', 4, 0); return ['Six white spearheads, hard as antler and sharp as an insult.']; }, failDo: (g) => { bumpRel(g, 'Village', 1, 0); return [SPEARS_FAIL]; }, to: 'ashfall' },
             { text: 'A bone plough-share for the barley field.', show: (g) => !g.flags.plough, qi: 6, check: { skill: 'Convergence Use', dc: 4, band: 'challenging' }, time: 150, do: (g) => { g.flags.plough = true; bumpRel(g, 'Village', 10, 0); return ['It goes through the black earth like a knife through curd. Old Wen comes out to watch, and says nothing until the furrow is done.']; }, failDo: (g) => { bumpRel(g, 'Village', 2, 0); return [DR_PLOUGH_F(g)]; }, to: 'ashfall' },
             { text: 'Not today. Back to the village.', to: 'ashfall' },
+            ...craftChoices('ashfall'), // v0.11.291 (P59-A): the craft cards, after the exit so no card's index moves (familiarity and picks are kept by index)
         ],
     },
 
@@ -811,7 +815,7 @@ ${g.inventory.jade_bracket ? 'You have jade bracket in the hammerspace. Fifteen 
 
 ${g.flags.militia ? 'They are faster than they were, and they stand differently. That may be the most dangerous thing you have done here.' : 'You are no soldier. You are, however, a man who has just spent several days learning to stay alive against things with more teeth than he has. That much you can teach.'}`,
         choices: [
-            { text: 'Teach them to fight together: shields of bone, spears behind, nobody alone.', check: { skill: 'GU', dc: 3, band: 'challenging' }, time: 150, do: (g) => { g.flags.militia = (g.flags.militia || 0) + 1; bumpRel(g, 'Village', 4, 0); return [DR_DRILL(g)]; }, failDo: (g) => { bumpRel(g, 'Village', 1, 0); return [DR_DRILL_F(g)]; }, to: 'ashfall' },
+            { text: 'Teach them to fight together: shields of bone, spears behind, nobody alone.', check: { skill: 'GU', dc: 3, band: 'challenging' }, time: 150, do: (g) => { g.flags.militia = (g.flags.militia || 0) + 1; bumpRel(g, 'Village', 4, 0); return [DR_DRILL(g), ...learnRecipe(g, 'charm')]; }, failDo: (g) => { bumpRel(g, 'Village', 1, 0); return [DR_DRILL_F(g)]; }, to: 'ashfall' },
             { text: 'Spar with the best of them, and let Yuki show them what speed looks like.', check: { skill: 'GU', dc: 4 }, time: 120, do: (g) => { bumpRel(g, 'Village', 3, 0); return [DR_SPAR(g), ...awardYukiFightXp(g, 'standard')]; }, failDo: (g) => { g.james.hp -= 2; return [`${DR_DRILL_SPAR_F(g)} −2 HP.`, ...awardYukiFightXp(g, 'standard')]; }, to: 'ashfall' },
             { text: 'Not today. Back to the village.', to: 'ashfall' },
         ],

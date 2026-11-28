@@ -1,322 +1,30 @@
 {
- "saved": "2026-11-27",
+ "saved": "2026-11-28",
  "args": "the full check's models step, saved by tools/sanity.mjs --update (v0.11.268, P36-A MB)",
  "models": {
   "careful": {
    "games": 200,
    "endings": {
     "accord": {
-     "v": 92.5,
+     "v": 90.5,
      "n": 200
     },
     "revelation": {
-     "v": 7.5,
+     "v": 9.5,
      "n": 200
     }
    },
    "nights": {
     "trio": {
-     "v": 52,
+     "v": 47.5,
      "n": 200
     },
-    "Ya": {
-     "v": 16,
-     "n": 200
-    },
-    "quiet": {
-     "v": 30.5,
-     "n": 200
-    },
-    "Mei Lin": {
-     "v": 1.5,
-     "n": 200
-    }
-   },
-   "repeats": {
-    "v": 0,
-    "n": 88704
-   }
-  },
-  "careful:yukiOff": {
-   "games": 120,
-   "endings": {
-    "accord": {
-     "v": 93.3,
-     "n": 120
-    },
-    "revelation": {
-     "v": 6.7,
-     "n": 120
-    }
-   },
-   "nights": {
-    "quiet": {
-     "v": 32.5,
-     "n": 120
-    },
-    "trio": {
-     "v": 45,
-     "n": 120
-    },
-    "Ya": {
-     "v": 17.5,
-     "n": 120
-    },
-    "Mei Lin": {
-     "v": 5,
-     "n": 120
-    }
-   },
-   "repeats": {
-    "v": 0,
-    "n": 56409
-   }
-  },
-  "completionist": {
-   "games": 200,
-   "endings": {
-    "revelation": {
-     "v": 34,
-     "n": 200
-    },
-    "accord": {
-     "v": 34.5,
-     "n": 200
-    },
-    "victory": {
-     "v": 31.5,
-     "n": 200
-    }
-   },
-   "nights": {
-    "trio": {
-     "v": 46,
-     "n": 200
-    },
-    "Ya": {
-     "v": 22,
-     "n": 200
-    },
-    "quiet": {
-     "v": 30,
-     "n": 200
-    },
-    "Mei Lin": {
-     "v": 2,
-     "n": 200
-    }
-   },
-   "repeats": {
-    "v": 0,
-    "n": 87811
-   }
-  },
-  "completionist:yukiOff": {
-   "games": 120,
-   "endings": {
-    "accord": {
-     "v": 24.2,
-     "n": 120
-    },
-    "revelation": {
-     "v": 35.8,
-     "n": 120
-    },
-    "victory": {
-     "v": 40,
-     "n": 120
-    }
-   },
-   "nights": {
-    "trio": {
-     "v": 49.2,
-     "n": 120
-    },
-    "quiet": {
-     "v": 35,
-     "n": 120
-    },
-    "Mei Lin": {
-     "v": 1.7,
-     "n": 120
-    },
-    "Ya": {
-     "v": 14.2,
-     "n": 120
-    }
-   },
-   "repeats": {
-    "v": 0,
-    "n": 56875
-   }
-  },
-  "rusher": {
-   "games": 200,
-   "endings": {
-    "revelation": {
-     "v": 40,
-     "n": 150
-    },
-    "victory": {
-     "v": 36.7,
-     "n": 150
-    },
-    "accord": {
-     "v": 23.3,
-     "n": 150
-    }
-   },
-   "nights": {
-    "trio": {
-     "v": 49,
-     "n": 153
-    },
-    "quiet": {
-     "v": 31.4,
-     "n": 153
-    },
-    "Ya": {
-     "v": 19.6,
-     "n": 153
-    }
-   },
-   "repeats": {
-    "v": 0,
-    "n": 87358
-   }
-  },
-  "sitter": {
-   "games": 60,
-   "endings": {
-    "victory": {
-     "v": 51.7,
-     "n": 60
-    },
-    "revelation": {
-     "v": 20,
-     "n": 60
-    },
-    "accord": {
-     "v": 28.3,
-     "n": 60
-    }
-   },
-   "nights": {
-    "Ya": {
-     "v": 18.3,
-     "n": 60
-    },
-    "trio": {
-     "v": 21.7,
-     "n": 60
-    },
-    "Mei Lin": {
-     "v": 35,
-     "n": 60
-    },
-    "quiet": {
-     "v": 25,
-     "n": 60
-    }
-   },
-   "repeats": {
-    "v": 0,
-    "n": 26379
-   }
-  },
-  "farmer": {
-   "games": 40,
-   "endings": {
-    "revelation": {
-     "v": 22.5,
-     "n": 40
-    },
-    "accord": {
-     "v": 35,
-     "n": 40
-    },
-    "victory": {
-     "v": 42.5,
-     "n": 40
-    }
-   },
-   "nights": {
-    "trio": {
-     "v": 55,
-     "n": 40
-    },
-    "quiet": {
-     "v": 30,
-     "n": 40
-    },
-    "Ya": {
-     "v": 15,
-     "n": 40
-    }
-   },
-   "repeats": {
-    "v": 0,
-    "n": 17383
-   }
-  },
-  "cultivator": {
-   "games": 200,
-   "endings": {
-    "revelation": {
-     "v": 37,
-     "n": 200
-    },
-    "victory": {
-     "v": 30.5,
-     "n": 200
-    },
-    "accord": {
-     "v": 32.5,
-     "n": 200
-    }
-   },
-   "nights": {
-    "quiet": {
-     "v": 29.5,
-     "n": 200
-    },
-    "trio": {
-     "v": 50.5,
-     "n": 200
-    },
-    "Ya": {
-     "v": 20,
-     "n": 200
-    }
-   },
-   "repeats": {
-    "v": 0,
-    "n": 88783
-   }
-  },
-  "sociable": {
-   "games": 200,
-   "endings": {
-    "accord": {
-     "v": 93.5,
-     "n": 200
-    },
-    "revelation": {
-     "v": 6.5,
-     "n": 200
-    }
-   },
-   "nights": {
     "quiet": {
      "v": 32,
      "n": 200
     },
-    "trio": {
-     "v": 50.5,
-     "n": 200
-    },
     "Ya": {
-     "v": 16.5,
+     "v": 19.5,
      "n": 200
     },
     "Mei Lin": {
@@ -326,7 +34,311 @@
    },
    "repeats": {
     "v": 0,
-    "n": 106597
+    "n": 87753
+   }
+  },
+  "careful:yukiOff": {
+   "games": 120,
+   "endings": {
+    "accord": {
+     "v": 95,
+     "n": 120
+    },
+    "revelation": {
+     "v": 5,
+     "n": 120
+    }
+   },
+   "nights": {
+    "quiet": {
+     "v": 34.2,
+     "n": 120
+    },
+    "trio": {
+     "v": 52.5,
+     "n": 120
+    },
+    "Ya": {
+     "v": 10.8,
+     "n": 120
+    },
+    "Mei Lin": {
+     "v": 2.5,
+     "n": 120
+    }
+   },
+   "repeats": {
+    "v": 0,
+    "n": 59143
+   }
+  },
+  "completionist": {
+   "games": 200,
+   "endings": {
+    "revelation": {
+     "v": 30,
+     "n": 200
+    },
+    "victory": {
+     "v": 32,
+     "n": 200
+    },
+    "accord": {
+     "v": 38,
+     "n": 200
+    }
+   },
+   "nights": {
+    "trio": {
+     "v": 53,
+     "n": 200
+    },
+    "Ya": {
+     "v": 21,
+     "n": 200
+    },
+    "quiet": {
+     "v": 25.5,
+     "n": 200
+    },
+    "Mei Lin": {
+     "v": 0.5,
+     "n": 200
+    }
+   },
+   "repeats": {
+    "v": 0,
+    "n": 87952
+   }
+  },
+  "completionist:yukiOff": {
+   "games": 120,
+   "endings": {
+    "accord": {
+     "v": 30,
+     "n": 120
+    },
+    "revelation": {
+     "v": 36.7,
+     "n": 120
+    },
+    "victory": {
+     "v": 33.3,
+     "n": 120
+    }
+   },
+   "nights": {
+    "trio": {
+     "v": 51.7,
+     "n": 120
+    },
+    "quiet": {
+     "v": 29.2,
+     "n": 120
+    },
+    "Ya": {
+     "v": 17.5,
+     "n": 120
+    },
+    "Mei Lin": {
+     "v": 1.7,
+     "n": 120
+    }
+   },
+   "repeats": {
+    "v": 0,
+    "n": 56956
+   }
+  },
+  "rusher": {
+   "games": 200,
+   "endings": {
+    "victory": {
+     "v": 33.1,
+     "n": 181
+    },
+    "accord": {
+     "v": 30.9,
+     "n": 181
+    },
+    "revelation": {
+     "v": 35.9,
+     "n": 181
+    }
+   },
+   "nights": {
+    "trio": {
+     "v": 47,
+     "n": 181
+    },
+    "Ya": {
+     "v": 18.8,
+     "n": 181
+    },
+    "quiet": {
+     "v": 33.1,
+     "n": 181
+    },
+    "Mei Lin": {
+     "v": 1.1,
+     "n": 181
+    }
+   },
+   "repeats": {
+    "v": 0,
+    "n": 89234
+   }
+  },
+  "sitter": {
+   "games": 60,
+   "endings": {
+    "accord": {
+     "v": 30,
+     "n": 60
+    },
+    "revelation": {
+     "v": 20,
+     "n": 60
+    },
+    "victory": {
+     "v": 50,
+     "n": 60
+    }
+   },
+   "nights": {
+    "Mei Lin": {
+     "v": 51.7,
+     "n": 60
+    },
+    "trio": {
+     "v": 20,
+     "n": 60
+    },
+    "Ya": {
+     "v": 13.3,
+     "n": 60
+    },
+    "quiet": {
+     "v": 15,
+     "n": 60
+    }
+   },
+   "repeats": {
+    "v": 0,
+    "n": 26303
+   }
+  },
+  "farmer": {
+   "games": 40,
+   "endings": {
+    "revelation": {
+     "v": 27.5,
+     "n": 40
+    },
+    "accord": {
+     "v": 40,
+     "n": 40
+    },
+    "victory": {
+     "v": 32.5,
+     "n": 40
+    }
+   },
+   "nights": {
+    "trio": {
+     "v": 47.5,
+     "n": 40
+    },
+    "Ya": {
+     "v": 12.5,
+     "n": 40
+    },
+    "quiet": {
+     "v": 37.5,
+     "n": 40
+    },
+    "Mei Lin": {
+     "v": 2.5,
+     "n": 40
+    }
+   },
+   "repeats": {
+    "v": 0,
+    "n": 17370
+   }
+  },
+  "cultivator": {
+   "games": 200,
+   "endings": {
+    "accord": {
+     "v": 37,
+     "n": 200
+    },
+    "revelation": {
+     "v": 30.5,
+     "n": 200
+    },
+    "victory": {
+     "v": 32.5,
+     "n": 200
+    }
+   },
+   "nights": {
+    "trio": {
+     "v": 52,
+     "n": 200
+    },
+    "Ya": {
+     "v": 20.5,
+     "n": 200
+    },
+    "quiet": {
+     "v": 27,
+     "n": 200
+    },
+    "Mei Lin": {
+     "v": 0.5,
+     "n": 200
+    }
+   },
+   "repeats": {
+    "v": 0,
+    "n": 88842
+   }
+  },
+  "sociable": {
+   "games": 200,
+   "endings": {
+    "accord": {
+     "v": 91,
+     "n": 200
+    },
+    "revelation": {
+     "v": 9,
+     "n": 200
+    }
+   },
+   "nights": {
+    "quiet": {
+     "v": 35.5,
+     "n": 200
+    },
+    "trio": {
+     "v": 46,
+     "n": 200
+    },
+    "Ya": {
+     "v": 17,
+     "n": 200
+    },
+    "Mei Lin": {
+     "v": 1.5,
+     "n": 200
+    }
+   },
+   "repeats": {
+    "v": 0,
+    "n": 105855
    }
   }
  }

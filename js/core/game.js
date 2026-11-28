@@ -6,6 +6,7 @@
  * Pure — no DOM. The UI (main.js) and the tests drive it.
  */
 import { actionOpen, actionLabel, fragileKnife, knifeSwings, lineState, FORM_LINES, hasForm, fightStyle, cuRank } from './forms.js';
+import { gearDmg, gearDr, gearHp } from './gear.js'; // v0.11.291 (owner pick P59-A): the bone-work pieces' effects
 /** v0.11.4: how far along a form line James is (0 = its first form, −1 = none yet). */
 const formStep = (g, line) => { const n = lineState(g, line).now; return n ? FORM_LINES[line].forms.findIndex((f) => f.id === n.id) : -1; };
 import {
@@ -178,7 +179,7 @@ export const xpToNext = (n) => skillXpCost(K, n.tier, n.level);
  */
 export const HP_REGEN = [5, 6, 7, 8, 9, 10, 11, 15, 20, 30, 50, 100, 100, 100, 100];
 export const hpRegenPct = (realm) => HP_REGEN[Math.max(0, Math.min(HP_REGEN.length - 1, realm || 0))];
-export const jamesDr = (g) => (g.james.dr || 0) + realmDr(g.james.realm || 0) + armourDr(g);
+export const jamesDr = (g) => (g.james.dr || 0) + realmDr(g.james.realm || 0) + armourDr(g) + gearDr(g); // v0.11.291 (P59-A): the bracket felt, DR +1
 export const yukiDr = (g) => realmDr(g.yuki.realm || 0);
 /** Damage after the realm gap and DR. */
 export function hitDamage(dmg, enemyRealm, realm, dr) {
@@ -188,7 +189,7 @@ export function hitDamage(dmg, enemyRealm, realm, dr) {
     return Math.max(0, Math.floor(dmg * f - dr));
 }
 export function jamesHpMax(g) {
-    return maxHp({ body: skillCheck(g.james.gu), realmIndex: g.james.realm });
+    return maxHp({ body: skillCheck(g.james.gu), realmIndex: g.james.realm }) + gearHp(g); // v0.11.291 (P59-A): the hunters' charm, +3
 }
 /**
  * The extra meridians (v0.8): Extraordinary 8 (Golden Core → Soul Embryo since v0.11.66, Foundation before; closes at Nascent Soul), their 28 collaterals
@@ -854,7 +855,7 @@ export const actionCost = (g, a) => {
 /** v0.11.104 (GW2, Bw): the Qi blast's damage multiplier: the weapons' until ×1.4 a step passes it (T7). */
 export const blastMult = (g) => { const m = boneMult(g); return Math.max(m, BLAST_DMG_STEP ** (m - 1)); };
 /** Damage × the bone multiplier (the Convergence Use tier until v0.11.104); v0.11.4: dagger +1, sword +2 on the blade; the thrown lance +2 on darts. */
-export const formDmgBonus = (g, a) => (a.keeps === 'blade' ? Math.max(0, formStep(g, 'melee') - 1) : a.id === 'dart' && hasForm(g, 'lance') ? 2 : 0);
+export const formDmgBonus = (g, a) => (a.keeps === 'blade' ? Math.max(0, formStep(g, 'melee') - 1) : a.id === 'dart' && hasForm(g, 'lance') ? 2 : 0) + gearDmg(g, a); // v0.11.291 (P59-A): the fang edge, +1 on darts and every sung weapon
 export const actionDmg = (g, a) => {
     if (a.unarmed) { const t = Math.min(SKILL_MAX_TIER, g.james.gu.tier); return [a.dmg[0] * t, a.dmg[1] * t]; } // v0.11.82: fists by the GU tier
     if (a.pierce) { const m = blastMult(g); return [a.dmg[0] * m, a.dmg[1] * m]; } // v0.11.95 (P2): ×1.4 a tier; v0.11.104 (GW2, Bw): the weapons' pace until T7

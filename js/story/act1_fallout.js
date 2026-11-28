@@ -3,6 +3,8 @@
  * Day 21. Ashfall prepares. On Day 9 Ya walks out of the Blackroot. On Day 10 the expedition to the Old Tree is
  * planned, and at dawn on Day 11 it leaves (→ 'bl_start').
  */
+import { learnRecipe, craftChoices } from './crafting.js'; // v0.11.291 (owner picks P59-A + D1): bone-work crafting
+import { FIND, FO_WORKSHOP_TEXT } from './crafting_texts.js';
 import { FW2 } from './flight_texts.js'; // v0.11.282 (owner picks P50-A, D1): the village saw the first flight
 import { addItem, eat, condense, advance, sleepUntil, jamesHpMax, hasItem, awardYukiFightXp, yukiForm, nightRest, nightTo } from '../core/game.js';
 import { daily, markDaily, hour, day, eatBest, pantry, foodCount, byForm, byDay, dayReply } from './common.js';
@@ -474,7 +476,7 @@ Old Wen's good eye comes round to you. "The council has heard my reasons. The st
 
 ${(g.flags.militia || 0) >= 2 ? 'They have kept everything you taught them before the tribute, and they practise it with the terrible seriousness of men who expect to need it.' : 'They have never fought anything that could think. They are about to.'}${yaHere(g) ? '\n\nYa watches from the woodpile, eating a raw turnip and heckling. Old Hu, with enormous dignity, declines to know that she exists.' : ''}`,
         choices: [
-            { text: 'Run the line: bone in front, spears through the gaps, no one out on their own.', check: { skill: 'GU', dc: 4, band: 'challenging' }, time: 150, do: (g) => { g.flags.militia = (g.flags.militia || 0) + 1; bumpRel(g, 'Village', 3, 0); return [DR_FO_DRILL(g)]; }, failDo: (g) => { bumpRel(g, 'Village', 1, 0); return [DR_FO_DRILL_F(g)]; }, to: 'fo_ashfall' },
+            { text: 'Run the line: bone in front, spears through the gaps, no one out on their own.', check: { skill: 'GU', dc: 4, band: 'challenging' }, time: 150, do: (g) => { g.flags.militia = (g.flags.militia || 0) + 1; bumpRel(g, 'Village', 3, 0); return [DR_FO_DRILL(g), ...learnRecipe(g, 'charm', FIND.charmA1)]; }, failDo: (g) => { bumpRel(g, 'Village', 1, 0); return [DR_FO_DRILL_F(g)]; }, to: 'fo_ashfall' },
             { text: 'Go a round with Yuki while they watch, and let them count what they missed.', check: { skill: 'GU', dc: 5 }, time: 90, do: (g) => [DR_FO_SPAR(g), ...awardYukiFightXp(g, 'standard')] /* v0.11.126 (NQ1): by her form, Fable's; v0.11.170 (SR): by day */, failDo: (g) => { g.james.hp -= 2; return [`${DR_FO_SPAR_F(g)} −2 HP.`, ...awardYukiFightXp(g, 'standard')]; }, to: 'fo_ashfall' },
             { text: 'Not today.', to: 'fo_ashfall' },
         ],
@@ -489,8 +491,18 @@ They wait by age, eldest first, and will not alter it even with the boy bleeding
 
 ${hasItem(g, 'jade_bracket') ? 'You have jade bracket. It will have to stretch.' : 'You have no fungus left. You have clean water, a lancet of bone and fifteen years of reading about infection.'}`,
         choices: [
-            { text: 'Work through the line properly.', check: { skill: 'GU', dc: 4, bonus: (g) => (hasItem(g, 'jade_bracket') ? 2 : 0) }, time: 150, do: (g) => { if (hasItem(g, 'jade_bracket')) addItem(g, 'jade_bracket', -1); g.flags.clinics = (g.flags.clinics || 0) + 1; bumpRel(g, 'Village', 6, 0); return [DR_FO_CLINIC(g)]; }, failDo: (g) => { bumpRel(g, 'Village', 2, 0); return [DR_FO_CLINIC_F(g)]; }, to: 'fo_ashfall' },
-            { text: 'Treat the youngest first, and take the old woman\'s disapproval.', time: 120, check: { skill: 'GU', dc: 3 }, do: (g) => { bumpRel(g, 'Village', 1, 0); bumpRel(g, 'Mei Lin', 2, 1); g.flags.clinics = (g.flags.clinics || 0) + 1; return [DR_FO_BOY(g)]; }, failDo: (g) => [DR_FO_BOY_F(g)], to: 'fo_ashfall' },
+            { text: 'Work through the line properly.', check: { skill: 'GU', dc: 4, bonus: (g) => (hasItem(g, 'jade_bracket') ? 2 : 0) }, time: 150, do: (g) => { if (hasItem(g, 'jade_bracket')) addItem(g, 'jade_bracket', -1); g.flags.clinics = (g.flags.clinics || 0) + 1; bumpRel(g, 'Village', 6, 0); return [DR_FO_CLINIC(g), ...learnRecipe(g, 'felt')]; }, failDo: (g) => { bumpRel(g, 'Village', 2, 0); return [DR_FO_CLINIC_F(g)]; }, to: 'fo_ashfall' },
+            { text: 'Treat the youngest first, and take the old woman\'s disapproval.', time: 120, check: { skill: 'GU', dc: 3 }, do: (g) => { bumpRel(g, 'Village', 1, 0); bumpRel(g, 'Mei Lin', 2, 1); g.flags.clinics = (g.flags.clinics || 0) + 1; return [DR_FO_BOY(g), ...learnRecipe(g, 'felt')]; }, failDo: (g) => [DR_FO_BOY_F(g)], to: 'fo_ashfall' },
+            { text: 'Not today.', to: 'fo_ashfall' },
+        ],
+    },
+
+    // v0.11.291 (owner picks P59-A, WS, + D1): the Fallout's Workshop, a work menu of the craft cards only (its entry shows while one can be taken)
+    fo_workshop: {
+        id: 'fo_workshop', title: 'Bone Workshop', art: 'workshop', place: `${P} — the smithy, borrowed`,
+        text: FO_WORKSHOP_TEXT,
+        choices: [
+            ...craftChoices('fo_ashfall'),
             { text: 'Not today.', to: 'fo_ashfall' },
         ],
     },

@@ -119,7 +119,7 @@ for (const [hub, cfg] of Object.entries(TASK_HUBS)) {
 }
 // v0.11.19 (owner pick B): Act 1's seven resting places are task screens
 {
-    const A1 = { fo_ashfall: ['Palisade', 'Council', 'Militia', 'Clinic'], rr_hub: ['Forage', 'Scout', 'Practice'], dw_hub: ['Forage', 'Practice'], ah_hub: ['Forage', 'Practice'], heart_hub: [], rt_camp: [], rt_ashfall: ['Militia'] };
+    const A1 = { fo_ashfall: ['Palisade', 'Council', 'Militia', 'Clinic', 'Workshop'] /* v0.11.291 (P59-A, WS) */, rr_hub: ['Forage', 'Scout', 'Practice'], dw_hub: ['Forage', 'Practice'], ah_hub: ['Forage', 'Practice'], heart_hub: [], rt_camp: [], rt_ashfall: ['Militia'] };
     const JOBS = { fo_ashfall: 'yuki:ashfall', rr_hub: 'yuki:rr', dw_hub: 'yuki:dw', ah_hub: 'yuki:ah', rt_ashfall: 'yuki:ashfall' };
     for (const [hub, groups] of Object.entries(A1)) {
         const cfg = TASK_HUBS[hub];
@@ -2103,6 +2103,17 @@ let dayWalk = 0;
     const open = taskCards(g0, SCENES).filter((c) => c.status === 'open');
     assert(open.some((c) => c.id === 'rt_hunters:1'), `K1: Ashfall at 09:00 on Day 20 offers "Let Ya teach them" (${open.map((c) => c.id).join(', ')})`);
     for (const c of open) { const g = structuredClone(g0); runTask(g, SCENES, c.id); cardsSeen.add(c.id); dayWalk++; }
+}
+// v0.11.291 (owner pick P59-A): the Fallout's "Call it a day" (fo_ashfall:16) is rare for the bots (0 of 35,683 hub checks offered it in
+// 100 games before this push, as after); with the crafting finds the 1,000 games' stream no longer reaches it. A visit with every once-card
+// of the Fallout's menus done and the mother's door taken plays it once, on its own copy; it counts toward the coverage below.
+{
+    const g0 = ensureBars(newGame(919200, { closed: true })); g0.coil.act = 1; g0.scene = 'fo_ashfall'; g0.minutes = calMinutes(g0, 10, 14); Object.assign(g0.flags, { long: true, ending: 'fought', fo_mother: true });
+    for (const m of ['fo_palisade', 'fo_council', 'fo_drill', 'fo_clinic']) SCENES[m].choices.forEach((x, i) => { g0.flags[`oo:${m}#${i}`] = true; });
+    g0.james.satiety = 90; g0.james.hp = jamesHpMax(g0); g0.james.qi = jamesQiMax(g0);
+    const open = taskCards(g0, SCENES).filter((c) => c.status === 'open');
+    assert(open.some((c) => c.id === 'fo_ashfall:16'), `P59-A: the Fallout with its once-work done offers "Call it a day" (${open.map((c) => c.id).join(', ')})`);
+    const g = structuredClone(g0); runTask(g, SCENES, 'fo_ashfall:16'); cardsSeen.add('fo_ashfall:16'); dayWalk++;
 }
 // v0.11.92 (owner pick K1, 10:51): since a night fight costs sleep (O1 + X1), fewer random bots reach Shen Qiu (about 2% of
 // games; 7 → 4 rewinds there in 1,000), so the count below fell under 5 by chance. A focused walk takes SHEN_WALKS games into

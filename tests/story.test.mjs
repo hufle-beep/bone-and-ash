@@ -1644,7 +1644,7 @@ for (const form of ['cat', 'human']) {
     const D = 1440;
     // YB: every resting place has the card, last (no choice position changes), a door card, once a waking day
     for (const hub of Object.keys(YT_HUBS)) {
-        const cs = SCENES[hub].choices.filter((c) => !/^(wen|mother)_time$/.test(c.to) && c.to !== 'rt_selene' && !/^(fo_)?pot_cook$/.test(c.to) && !c.preserve), last = cs[cs.length - 1]; // v0.11.209 (TF1, K): and "Smoke the catch."; v0.11.139 (MW1): Wen's and the mother's cards follow hers; v0.11.174 (SL1, SC): and the Selene story on rt_camp; v0.11.181 (SP1, PS): and the cook cards
+        const cs = SCENES[hub].choices.filter((c) => !/^(wen|mother)_time$/.test(c.to) && c.to !== 'rt_selene' && !/^(fo_)?pot_cook$/.test(c.to) && !c.preserve && c.to !== 'fo_workshop'), last = cs[cs.length - 1]; // v0.11.291 (P59-A, WS): the Fallout's Workshop entry, appended last, left out; v0.11.209 (TF1, K): and "Smoke the catch."; v0.11.139 (MW1): Wen's and the mother's cards follow hers; v0.11.174 (SL1, SC): and the Selene story on rt_camp; v0.11.181 (SP1, PS): and the cook cards
         assert(last.to === 'yk_time' && last.time === 10 && cs.filter((c) => c.to === 'yk_time').length === 1, `TR1 (YB; DR2): ${hub}'s last choice is Yuki's card, 10 min`);
         assert((TASK_HUBS[hub].doors || []).includes('yk_time'), `TR1 (YB): ${hub} shows it as a door card`);
     }
@@ -1782,7 +1782,7 @@ for (const form of ['cat', 'human']) {
     const HT_SLOTS = ['ashfall:1', 'ashfall:2', 'fo_ashfall:1', 'fo_ashfall:2', 'fo_ashfall:3', 'rt_ashfall:1'];
     // MS: on Ashfall's three resting places, after Yuki's card, door cards of 10 minutes, once a waking day
     for (const hub of Object.keys(HT_HUBS)) {
-        const cs = SCENES[hub].choices.filter((c) => !/^(fo_)?pot_cook$/.test(c.to) && !c.preserve), tail = cs.slice(-3).map((c) => c.to); // v0.11.209 (TF1, K): "Smoke the catch." last; v0.11.181 (SP1, PS): the cook cards come after (kitchen_install.js)
+        const cs = SCENES[hub].choices.filter((c) => !/^(fo_)?pot_cook$/.test(c.to) && !c.preserve && c.to !== 'fo_workshop'), tail = cs.slice(-3).map((c) => c.to); // v0.11.291 (P59-A, WS): the Fallout's Workshop entry left out; v0.11.209 (TF1, K): "Smoke the catch." last; v0.11.181 (SP1, PS): the cook cards come after (kitchen_install.js)
         assert(JSON.stringify(tail) === '["yk_time","wen_time","mother_time"]', `MW1 (MS): ${hub} ends with Yuki's, Wen's and the mother's cards (${tail})`);
         for (const k of ['wen', 'mother']) {
             const c = cs.find((x) => x.to === `${k}_time`);
@@ -3217,7 +3217,7 @@ for (let run = 0; run < 20; run++) { // the hunters too slow for the wolves: fo_
         const mk = (v, h) => { const g = ensureBars(fresh(66020)); g.coil.act = act; g.minutes = (day - 1) * D + h * 60; Object.assign(g.flags, { long: true, vday: 2 }); g.rel.Village = { f: v, a: 0 }; g.rel.Mother = { f: 10, a: 0 }; g.james.satiety = 40; goTo(g, SCENES, hub); return g; };
         const ci = (g) => SCENES[hub].choices.findIndex((c) => c.to === scene);
         const open = (g) => SCENES[hub].choices[ci(g)].show(g);
-        assert((TASK_HUBS[hub].doors || []).includes(scene) && ci(mk(150, 10)) === SCENES[hub].choices.filter((c) => !c.preserve).length - 1, `CM (PS): ${hub}: the cook card is the last choice (before v0.11.209's "Smoke the catch."), a door card`);
+        assert((TASK_HUBS[hub].doors || []).includes(scene) && ci(mk(150, 10)) === SCENES[hub].choices.filter((c) => !c.preserve && c.to !== 'fo_workshop').length - 1, `CM (PS): ${hub}: the cook card is the last choice (before v0.11.209's "Smoke the catch."), a door card`);
         assert(!open(mk(89, 10)) && open(mk(90, 10)) && !open(mk(150, 8)) && open(mk(150, 9)) && open(mk(150, 14)) && !open(mk(150, 15)), `CM (PS): ${hub}: from the village's 90, 09:00–14:59`);
         const g = mk(150, 10), m0 = g.minutes;
         choose(g, SCENES, ci(g));
@@ -5659,7 +5659,7 @@ if (!FULL) console.log(`  coverage (quick, log only): ${Object.keys(SCENES).leng
       { const g = at(); g.minutes = 3 * D + 22 * 60; Gm.sleepUntil(g, 6); assert(!g.inventory.hare_raw && Gm.takeSpoilNotes(g)[0] === want, `${T} (M1, H1): a night takes what turned, its line waiting for the action`); } }
     // K: the card: the four stays, last (no position changes), long calendar only, with raw food; the wilds' camp with its fire, the Heart without (TG5)
     for (const [hub, camp] of [['wilds', true], ['ashfall', false], ['fo_ashfall', false], ['heart_hub', true]]) {
-        const c = SCENES[hub].choices.at(-1);
+        const c = SCENES[hub].choices.filter((x) => x.to !== 'fo_workshop').at(-1); // v0.11.291 (P59-A, WS): the Fallout's Workshop entry comes after it
         assert(c.preserve && c.text === 'Smoke the catch.' && c.to === hub && SCENES[hub].choices.filter((x) => x.preserve).length === 1, `${T} (K): ${hub}'s last choice is "Smoke the catch."`);
         const g = mk(C.LONG_CAL, 99402, hub); g.flags.fire = hub === 'wilds'; if (hub === 'heart_hub' || hub === 'fo_ashfall') g.minutes = 16 * D + 10 * 60; assert(!c.show(g), `${T} (K): ${hub}: no raw food, no card`);
         Gm.addItem(g, 'hare_raw', 3); Gm.addItem(g, 'jade_bracket', 1); assert(c.show(g) && c.minutes(g) === 60, `${T} (K, TG5): ${hub}: 4 pieces, 60 min${hub === 'heart_hub' ? ', no fire flag needed' : ''}`);
@@ -5902,7 +5902,7 @@ if (!FULL) console.log(`  coverage (quick, log only): ${Object.keys(SCENES).leng
       // v0.11.243 (P15-B, SF: MW; again for RV1's one word, T L6): the wilds' three re-pinned for the week-1 morning's text only (its hash in the night-fold record `tasks.nf.morning`): with MW switched off
       // the six old pins pass; on v0.11.242's code and this one the wilds run's steps, stops, lines and save but `nf` are the same (`/tmp/p15b/wildspin.mjs`, three switch settings)
       // v0.11.248 (P18-A, WT): the Fallout's three re-pinned for Wen's fifth closer only (again for RV-V's redrafted closers; his pool of five draws another closer: `lines.p` / `last` under `ht:wen LOW`, `wen_time_close`, the screen's line); on v0.11.247's code and this one the six runs' steps, stops and save are otherwise the same (`/tmp/p18/pindump`, PINDUMP)
-      assert(JSON.stringify(old) === '{"wilds":"70401054","fallout":"46f35aab","ashfall":"97eb74f4","cards":"workshop:0,workshop:2,drill:0"}', `${T} (v0.11.215, RV1 TG4): with CF1 switched off the three runs are v0.11.214's exactly (its code, keys sorted: wilds 52a6f20a, the Fallout f17ca92c, Ashfall 97eb74f4), so the new pins below change only by CF1 (${JSON.stringify(old)})`);
+      assert(JSON.stringify(old) === '{"wilds":"70401054","fallout":"46f35aab","ashfall":"a0431469","cards":"workshop:0,workshop:2,drill:0"}', `${T} (v0.11.215, RV1 TG4): with CF1 switched off the three runs are v0.11.214's exactly (its code, keys sorted: wilds 52a6f20a, the Fallout f17ca92c, Ashfall 97eb74f4), so the new pins below change only by CF1 (${JSON.stringify(old)})`);
       assert(JSON.stringify(v216) === '{"wilds":"00d4c5f6","fallout":"b3094536","ashfall":"c8d8939d","cards":"workshop:0,workshop:2,drill:0"}', `${T} (v0.11.217, PT1): with PT1 switched off the three runs are v0.11.216's exactly (${JSON.stringify(v216)})`);
       assert(JSON.stringify(gtOff) === '{"wilds":"00d4c5f6","fallout":"7f851a9f","ashfall":"1e4a6b32","cards":"workshop:0,workshop:2,drill:0"}', `${T} (v0.11.249, P19-A GT1): with GT1 switched off, the runs as v0.11.248 pinned them (${JSON.stringify(gtOff)})`);
       // v0.11.249 (P19-A, GT1; RV-A's GT1c, keyed by the choice): the Fallout's three re-pinned for GT1 only (Mei Lin's and Ya's repeated gains in the planned Fallout week; GT1 off: the old pins, above)
@@ -6095,7 +6095,7 @@ if (!FULL) console.log(`  coverage (quick, log only): ${Object.keys(SCENES).leng
       // v0.11.243 (P15-B, SF: MW; again for RV1's one word, T L6): the wilds' three re-pinned for the week-1 morning's text only (its hash in the night-fold record `tasks.nf.morning`): with MW switched off
       // the six old pins pass; on v0.11.242's code and this one the wilds run's steps, stops, lines and save but `nf` are the same (`/tmp/p15b/wildspin.mjs`, three switch settings)
       // v0.11.248 (P18-A, WT): the Fallout's three re-pinned for Wen's fifth closer only, as PR2's above
-      assert(JSON.stringify(old) === '{"wilds":"e6b4ef54","fallout":"026a3ad3","ashfall":"55bb2cae"}', `${T} (v0.11.215, RV1 TG4): with CF1 switched off, v0.11.214's runs exactly (its code, keys sorted) (${JSON.stringify(old)})`);
+      assert(JSON.stringify(old) === '{"wilds":"e6b4ef54","fallout":"026a3ad3","ashfall":"72a04a8b"}', `${T} (v0.11.215, RV1 TG4): with CF1 switched off, v0.11.214's runs exactly (its code, keys sorted) (${JSON.stringify(old)})`);
       assert(JSON.stringify(v216) === '{"wilds":"f997b7f1","fallout":"e3e27378","ashfall":"eb5b2dc3"}', `${T} (v0.11.217, PT1): with PT1 switched off, v0.11.216's runs exactly (${JSON.stringify(v216)})`);
       assert(JSON.stringify(gtOff) === '{"wilds":"f997b7f1","fallout":"c33f1c41","ashfall":"d853a742"}', `${T} (v0.11.249, P19-A GT1): with GT1 switched off, the runs as v0.11.248 pinned them (${JSON.stringify(gtOff)})`);
       // v0.11.249 (P19-A, GT1): the Fallout's three re-pinned for GT1 only, as PR2's above
@@ -6303,8 +6303,8 @@ if (!FULL) console.log(`  coverage (quick, log only): ${Object.keys(SCENES).leng
       let r = Wk.runWeek(g, SCENES, { onStep });
       for (let k = 0; k < 80 && ['evening', 'door'].includes(r.stop) && !(done.length >= 2); k++) { const v = sceneView(g, SCENES); const o = v.choices.filter((c) => !c.disabled && c.index < 1000 && !/^(Yuki: change form|Story Mode only)/.test(c.label)); if (!o.length || g.combat) break; Wk.storyTap(g, SCENES, o[0].index); if (g.combat) break; if (Wk.afterStory(g, SCENES).resume) r = Wk.runWeek(g, SCENES, { onStep }); }
       assert([a, b].every((k) => ran.has(Tk.carryTaskId(k))) && done.length >= 1 && done.every(Tk.isCarryTask), `${T} (UB, RE): the plan goes on with both; each pays at its own end (${[...ran].join(', ')}; paid by ${done.join()}; ${r.stop})`); }
-    // FS: every week card that gives food is a wilds Forage or Hunt card; Practice and the village's and Fallout's give none
-    { const food = [], none = []; for (const hub of Tk.WEEK_HUBS) for (const m of Object.keys(TASK_HUBS[hub].menus || {})) SCENES[m].choices.forEach((c, i) => { if (c.check || c.time != null) (Tk.foodCard(c) ? food : none).push(`${m}:${i}`); });
+    // FS: every week card that gives food is a wilds Forage or Hunt card (v0.11.291: the craft cards, paid at their start, apart: crafting.test G); Practice and the village's and Fallout's give none
+    { const food = [], none = []; for (const hub of Tk.WEEK_HUBS) for (const m of Object.keys(TASK_HUBS[hub].menus || {})) SCENES[m].choices.forEach((c, i) => { if (c.check || c.time != null) (Tk.foodCard(c) && !c.paysAtStart ? food : none).push(`${m}:${i}`); }); // v0.11.291 (RV-A, H1-p): the craft cards pay at their start too (`paysAtStart`), and give no food
       assert(food.length >= 7 && food.every((id) => /^wild_(forage|hunt):/.test(id)) && none.some((id) => /^wild_train:/.test(id)) && none.some((id) => /^fo_/.test(id)), `${T} (FS): the food cards are the wilds' Forage and Hunt (${food.join()})`); }
     // main.js: the planned cards' notes count every work carried
     { const src = readFileSync(new URL('../js/main.js', import.meta.url), 'utf8');
@@ -10065,10 +10065,10 @@ console.log(`  ${GAMES} games in ${WORKERS} worker${WORKERS > 1 ? 's' : ''}${FUL
     const Tk = await import('../js/core/tasks.js'); const Gm = await import('../js/core/game.js'); const Md = await import('../js/core/meditate.js');
     const D = 1440;
     const fresh = () => ensureBars(newGame(51001, { closed: true }));
-    const MENUS = ['clinic', 'drill', 'fo_clinic', 'fo_council', 'fo_drill', 'fo_palisade', 'rr_scout', 'rt_hunters', 'wild_explore', 'wild_forage', 'workshop'];
+    const MENUS = ['clinic', 'drill', 'fo_clinic', 'fo_council', 'fo_drill', 'fo_palisade', 'fo_workshop', 'rr_scout', 'rt_hunters', 'wild_explore', 'wild_forage', 'workshop']; // v0.11.291 (P59-A, WS): fo_workshop
     // MT: every hub menu outside the emptied ones (DEAD_MENUS) has a text, and it is drawn once, then not; off, never
     const all = [...new Set(Object.values(TASK_HUBS).flatMap((h) => [...Object.keys(h.menus || {}), ...Object.keys(h.doorMenus || {})]))].filter((m) => !DEAD_MENUS.has(m)).sort();
-    assert(all.join() === MENUS.join(), `${T} (MT): the eleven menus with a text (${all.join(', ')})`);
+    assert(all.join() === MENUS.join(), `${T} (MT): the twelve menus with a text (${all.join(', ')})`);
     for (const m of MENUS) {
         const g = fresh(); g.scene = m; const a = Tk.menuText(g, SCENES, m), b = Tk.menuText(g, SCENES, m);
         const tx = SCENES[m].text, want = String(typeof tx === 'function' ? tx(g) : tx).trim();

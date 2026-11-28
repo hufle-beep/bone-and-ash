@@ -1,5 +1,5 @@
 {
- "saved": "2026-11-27",
+ "saved": "2026-11-28",
  "note": "a guard as tools/baseline.json: ±20 points, n ≥ 50 (v0.11.268, P36-A LG; log only since v0.11.251)",
  "metrics": {
   "careful prologue C1 dead": {
@@ -16,7 +16,7 @@
   },
   "careful prologue C4 dead": {
    "v": 0,
-   "n": 128
+   "n": 21
   },
   "careful Act 1 C2 dead": {
    "v": 100,
@@ -28,14 +28,14 @@
   },
   "careful Act 1 C3 dead": {
    "v": 100,
-   "n": 72
+   "n": 179
   },
   "careful Act 1 C3 taken": {
    "v": 0,
-   "n": 72
+   "n": 179
   },
   "careful Act 1 C4 dead": {
-   "v": 84,
+   "v": 45.5,
    "n": 200
   },
   "careful Act 1 C4 taken": {
@@ -59,20 +59,20 @@
    "n": 200
   },
   "careful tribute C3 won": {
-   "v": 24.7,
+   "v": 87.6,
    "n": 170
   },
   "careful tribute C3 lost": {
-   "v": 75.3,
+   "v": 12.4,
    "n": 170
   },
   "careful tribute C4 won": {
    "v": 100,
-   "n": 128
+   "n": 21
   },
   "careful tribute C4 lost": {
    "v": 0,
-   "n": 128
+   "n": 21
   },
   "careful prologue cleared on Coil 1": {
    "v": 0,
@@ -83,48 +83,48 @@
    "n": 200
   },
   "careful fight collectors": {
-   "v": 28.7,
-   "n": 698
+   "v": 33.8,
+   "n": 591
   },
   "careful fight gao": {
    "v": 100,
-   "n": 99
+   "n": 80
   },
-  "careful fight night_drowned": {
+  "careful fight night_wolves": {
    "v": 100,
-   "n": 274
+   "n": 170
   },
   "careful fight drowned": {
    "v": 100,
-   "n": 457
+   "n": 495
+  },
+  "careful fight night_serpent": {
+   "v": 100,
+   "n": 180
   },
   "careful fight rot_ape": {
-   "v": 42.6,
-   "n": 470
+   "v": 40,
+   "n": 500
   },
   "careful fight night_hawks": {
    "v": 100,
-   "n": 156
+   "n": 187
+  },
+  "careful fight rt_wolves": {
+   "v": 100,
+   "n": 199
   },
   "careful fight lizard": {
    "v": 100,
    "n": 17
   },
-  "careful fight night_wolves": {
+  "careful fight night_drowned": {
    "v": 100,
-   "n": 147
-  },
-  "careful fight night_serpent": {
-   "v": 100,
-   "n": 170
-  },
-  "careful fight rt_wolves": {
-   "v": 100,
-   "n": 190
+   "n": 303
   },
   "careful fight root_wyrm": {
    "v": 100,
-   "n": 9
+   "n": 27
   },
   "careful:yukiOff prologue C1 dead": {
    "v": 100,
@@ -144,11 +144,11 @@
   },
   "careful:yukiOff Act 1 C4 dead": {
    "v": 100,
-   "n": 20
+   "n": 71
   },
   "careful:yukiOff Act 1 C4 taken": {
    "v": 0,
-   "n": 20
+   "n": 71
   },
   "careful:yukiOff tribute C2 won": {
    "v": 0,
@@ -167,11 +167,11 @@
    "n": 120
   },
   "careful:yukiOff tribute C4 won": {
-   "v": 16.7,
+   "v": 59.2,
    "n": 120
   },
   "careful:yukiOff tribute C4 lost": {
-   "v": 83.3,
+   "v": 40.8,
    "n": 120
   },
   "careful:yukiOff prologue cleared on Coil 1": {
@@ -184,27 +184,27 @@
   },
   "careful:yukiOff fight gao": {
    "v": 100,
-   "n": 65
+   "n": 49
   },
   "careful:yukiOff fight collectors": {
-   "v": 26.7,
-   "n": 450
+   "v": 31.7,
+   "n": 378
   },
   "careful:yukiOff fight drowned": {
    "v": 100,
-   "n": 282
+   "n": 332
   },
   "careful:yukiOff fight night_drowned": {
    "v": 100,
-   "n": 185
+   "n": 222
   },
   "careful:yukiOff fight rot_ape": {
-   "v": 42.6,
-   "n": 282
+   "v": 36,
+   "n": 333
   },
   "careful:yukiOff fight night_hawks": {
    "v": 100,
-   "n": 101
+   "n": 117
   },
   "careful:yukiOff fight rt_wolves": {
    "v": 100,
@@ -216,11 +216,11 @@
   },
   "careful:yukiOff fight night_wolves": {
    "v": 100,
-   "n": 101
+   "n": 108
   },
   "careful:yukiOff fight night_serpent": {
    "v": 100,
-   "n": 99
+   "n": 110
   },
   "completionist prologue C1 dead": {
    "v": 10,
@@ -288,11 +288,11 @@
   },
   "completionist fight arson": {
    "v": 100,
-   "n": 184
+   "n": 181
   },
   "completionist fight wolves": {
    "v": 100,
-   "n": 412
+   "n": 402
   },
   "completionist fight collectors": {
    "v": 60.1,
@@ -300,27 +300,27 @@
   },
   "completionist fight sect_watcher": {
    "v": 100,
-   "n": 62
+   "n": 66
   },
   "completionist fight palisade_wolf": {
    "v": 100,
-   "n": 187
+   "n": 183
   },
   "completionist fight ya_brawl": {
    "v": 100,
-   "n": 180
+   "n": 182
   },
   "completionist fight bone_elk": {
    "v": 100,
-   "n": 741
+   "n": 748
   },
   "completionist fight root_wyrm": {
    "v": 100,
-   "n": 193
+   "n": 186
   },
   "completionist fight mire_serpent": {
    "v": 100,
-   "n": 381
+   "n": 386
   },
   "completionist fight drowned": {
    "v": 100,
@@ -328,11 +328,11 @@
   },
   "completionist fight night_drowned": {
    "v": 100,
-   "n": 122
+   "n": 118
   },
   "completionist fight cinder_hawks": {
    "v": 100,
-   "n": 941
+   "n": 951
   },
   "completionist fight rot_ape": {
    "v": 100,
@@ -344,7 +344,7 @@
   },
   "completionist fight root_husks": {
    "v": 100,
-   "n": 86
+   "n": 96
   },
   "completionist fight rt_wolves": {
    "v": 100,
@@ -352,31 +352,31 @@
   },
   "completionist fight thornback": {
    "v": 100,
-   "n": 410
+   "n": 434
   },
-  "completionist fight night_wolves": {
-   "v": 100,
-   "n": 74
-  },
-  "completionist fight night_serpent": {
+  "completionist fight elder": {
    "v": 100,
    "n": 64
   },
+  "completionist fight night_wolves": {
+   "v": 100,
+   "n": 60
+  },
   "completionist fight night_hawks": {
    "v": 100,
-   "n": 54
-  },
-  "completionist fight guardian": {
-   "v": 100,
-   "n": 81
+   "n": 62
   },
   "completionist fight lizard": {
    "v": 100,
    "n": 102
   },
-  "completionist fight elder": {
+  "completionist fight guardian": {
    "v": 100,
-   "n": 63
+   "n": 72
+  },
+  "completionist fight night_serpent": {
+   "v": 100,
+   "n": 73
   },
   "completionist fight gao": {
    "v": 100,
@@ -460,11 +460,11 @@
   },
   "completionist:yukiOff fight thornback": {
    "v": 100,
-   "n": 267
+   "n": 269
   },
   "completionist:yukiOff fight wolves": {
    "v": 100,
-   "n": 232
+   "n": 239
   },
   "completionist:yukiOff fight arson": {
    "v": 100,
@@ -488,7 +488,7 @@
   },
   "completionist:yukiOff fight palisade_wolf": {
    "v": 100,
-   "n": 111
+   "n": 107
   },
   "completionist:yukiOff fight ya_brawl": {
    "v": 100,
@@ -496,7 +496,7 @@
   },
   "completionist:yukiOff fight bone_elk": {
    "v": 100,
-   "n": 447
+   "n": 451
   },
   "completionist:yukiOff fight root_wyrm": {
    "v": 100,
@@ -504,7 +504,7 @@
   },
   "completionist:yukiOff fight mire_serpent": {
    "v": 100,
-   "n": 228
+   "n": 230
   },
   "completionist:yukiOff fight drowned": {
    "v": 100,
@@ -512,11 +512,11 @@
   },
   "completionist:yukiOff fight cinder_hawks": {
    "v": 100,
-   "n": 554
+   "n": 552
   },
   "completionist:yukiOff fight night_hawks": {
    "v": 100,
-   "n": 41
+   "n": 42
   },
   "completionist:yukiOff fight rot_ape": {
    "v": 100,
@@ -548,15 +548,11 @@
   },
   "completionist:yukiOff fight elder": {
    "v": 100,
-   "n": 48
-  },
-  "completionist:yukiOff fight night_wolves": {
-   "v": 100,
    "n": 40
   },
   "completionist:yukiOff fight night_drowned": {
    "v": 100,
-   "n": 72
+   "n": 75
   },
   "completionist:yukiOff fight gao": {
    "v": 100,
@@ -564,7 +560,11 @@
   },
   "completionist:yukiOff fight night_serpent": {
    "v": 100,
-   "n": 39
+   "n": 38
+  },
+  "completionist:yukiOff fight night_wolves": {
+   "v": 100,
+   "n": 38
   },
   "rusher prologue C1 dead": {
    "v": 99,
@@ -579,24 +579,24 @@
    "n": 200
   },
   "rusher prologue C4 dead": {
-   "v": 71.9,
-   "n": 199
+   "v": 74.6,
+   "n": 177
   },
   "rusher Act 1 C3 dead": {
    "v": 100,
-   "n": 1
+   "n": 23
   },
   "rusher Act 1 C3 taken": {
    "v": 0,
-   "n": 1
+   "n": 23
   },
   "rusher Act 1 C4 dead": {
-   "v": 100,
-   "n": 9
+   "v": 71.7,
+   "n": 60
   },
   "rusher Act 1 C4 taken": {
    "v": 0,
-   "n": 9
+   "n": 60
   },
   "rusher tribute C1 won": {
    "v": 0,
@@ -615,20 +615,20 @@
    "n": 134
   },
   "rusher tribute C3 won": {
-   "v": 2.2,
+   "v": 51.1,
    "n": 45
   },
   "rusher tribute C3 lost": {
-   "v": 97.8,
+   "v": 48.9,
    "n": 45
   },
   "rusher tribute C4 won": {
-   "v": 14.3,
-   "n": 56
+   "v": 82.2,
+   "n": 45
   },
   "rusher tribute C4 lost": {
-   "v": 85.7,
-   "n": 56
+   "v": 17.8,
+   "n": 45
   },
   "rusher prologue cleared on Coil 1": {
    "v": 0,
@@ -639,104 +639,108 @@
    "n": 200
   },
   "rusher fight jackals": {
-   "v": 50.5,
-   "n": 1338
+   "v": 45.7,
+   "n": 1110
   },
   "rusher fight crows": {
    "v": 100,
-   "n": 210
+   "n": 171
   },
   "rusher fight arson": {
    "v": 100,
-   "n": 327
+   "n": 250
   },
   "rusher fight collectors": {
-   "v": 32.8,
-   "n": 478
+   "v": 49.7,
+   "n": 364
   },
   "rusher fight lizard": {
    "v": 100,
-   "n": 196
+   "n": 156
   },
   "rusher fight rats": {
-   "v": 95.3,
-   "n": 212
-  },
-  "rusher fight gao": {
-   "v": 87.3,
-   "n": 268
+   "v": 94.4,
+   "n": 179
   },
   "rusher fight palisade_wolf": {
    "v": 100,
-   "n": 235
+   "n": 271
   },
   "rusher fight ya_brawl": {
    "v": 100,
-   "n": 233
+   "n": 268
   },
   "rusher fight bone_elk": {
    "v": 100,
-   "n": 1262
-  },
-  "rusher fight root_wyrm": {
-   "v": 100,
-   "n": 209
-  },
-  "rusher fight mire_serpent": {
-   "v": 100,
-   "n": 771
-  },
-  "rusher fight drowned": {
-   "v": 100,
-   "n": 246
-  },
-  "rusher fight night_serpent": {
-   "v": 100,
-   "n": 94
-  },
-  "rusher fight cinder_hawks": {
-   "v": 100,
-   "n": 1237
-  },
-  "rusher fight rot_ape": {
-   "v": 59.5,
-   "n": 257
-  },
-  "rusher fight night_drowned": {
-   "v": 100,
-   "n": 154
-  },
-  "rusher fight night_hawks": {
-   "v": 100,
-   "n": 88
-  },
-  "rusher fight rt_wolves": {
-   "v": 100,
-   "n": 144
-  },
-  "rusher fight root_husks": {
-   "v": 100,
-   "n": 45
-  },
-  "rusher fight elder": {
-   "v": 100,
-   "n": 55
+   "n": 1446
   },
   "rusher fight night_wolves": {
    "v": 100,
-   "n": 82
+   "n": 104
   },
-  "rusher fight mire": {
-   "v": 98.1,
-   "n": 54
-  },
-  "rusher fight guardian": {
+  "rusher fight root_wyrm": {
    "v": 100,
-   "n": 20
+   "n": 268
+  },
+  "rusher fight mire_serpent": {
+   "v": 100,
+   "n": 876
+  },
+  "rusher fight drowned": {
+   "v": 100,
+   "n": 284
+  },
+  "rusher fight cinder_hawks": {
+   "v": 100,
+   "n": 1442
+  },
+  "rusher fight rot_ape": {
+   "v": 62,
+   "n": 292
+  },
+  "rusher fight night_hawks": {
+   "v": 100,
+   "n": 112
   },
   "rusher fight rt_brawl": {
    "v": 100,
-   "n": 11
+   "n": 19
+  },
+  "rusher fight elder": {
+   "v": 100,
+   "n": 60
+  },
+  "rusher fight gao": {
+   "v": 82.4,
+   "n": 193
+  },
+  "rusher fight night_drowned": {
+   "v": 100,
+   "n": 172
+  },
+  "rusher fight night_serpent": {
+   "v": 100,
+   "n": 113
+  },
+  "rusher fight rt_wolves": {
+   "v": 100,
+   "n": 170
+  },
+  "rusher fight guardian": {
+   "v": 100,
+   "n": 52
+  },
+  "rusher fight mire": {
+   "v": 98.1,
+   "n": 53
+  },
+  "rusher fight sect_watcher": {
+   "v": 100,
+   "n": 1
+  },
+  "rusher fight root_husks": {
+   "v": 100,
+   "n": 49
   },
   "sitter prologue C1 dead": {
    "v": 100,
@@ -832,11 +836,11 @@
   },
   "sitter fight wolves": {
    "v": 100,
-   "n": 134
+   "n": 136
   },
   "sitter fight thornback": {
    "v": 100,
-   "n": 146
+   "n": 150
   },
   "sitter fight arson": {
    "v": 100,
@@ -848,75 +852,75 @@
   },
   "sitter fight palisade_wolf": {
    "v": 100,
-   "n": 55
+   "n": 54
   },
   "sitter fight ya_brawl": {
    "v": 100,
-   "n": 56
-  },
-  "sitter fight bone_elk": {
-   "v": 100,
-   "n": 69
+   "n": 58
   },
   "sitter fight night_drowned": {
    "v": 100,
-   "n": 32
+   "n": 35
   },
   "sitter fight drowned": {
    "v": 100,
-   "n": 56
+   "n": 59
   },
   "sitter fight rot_ape": {
    "v": 100,
-   "n": 60
+   "n": 59
+  },
+  "sitter fight husks": {
+   "v": 100,
+   "n": 28
   },
   "sitter fight root_husks": {
    "v": 100,
    "n": 27
   },
-  "sitter fight rt_wolves": {
-   "v": 100,
-   "n": 32
-  },
-  "sitter fight elder": {
-   "v": 100,
-   "n": 30
-  },
   "sitter fight crows": {
    "v": 100,
    "n": 53
   },
+  "sitter fight bone_elk": {
+   "v": 100,
+   "n": 60
+  },
   "sitter fight root_wyrm": {
    "v": 100,
-   "n": 55
+   "n": 52
   },
   "sitter fight night_serpent": {
    "v": 100,
-   "n": 23
+   "n": 29
   },
   "sitter fight mire_serpent": {
    "v": 100,
-   "n": 97
+   "n": 94
+  },
+  "sitter fight rt_wolves": {
+   "v": 100,
+   "n": 31
   },
   "sitter fight gao": {
    "v": 100,
    "n": 14
   },
-  "sitter fight night_wolves": {
+  "sitter fight elder": {
    "v": 100,
-   "n": 17
-  },
-  "sitter fight night_hawks": {
-   "v": 100,
-   "n": 20
+   "n": 29
   },
   "sitter fight sect_watcher": {
    "v": 100,
    "n": 23
   },
-  "sitter fight husks": {
+  "sitter fight night_hawks": {
    "v": 100,
-   "n": 28
+   "n": 18
+  },
+  "sitter fight night_wolves": {
+   "v": 100,
+   "n": 18
   },
   "sitter fight cinder_hawks": {
    "v": 100,
@@ -924,7 +928,7 @@
   },
   "sitter fight guardian": {
    "v": 100,
-   "n": 2
+   "n": 1
   },
   "farmer prologue C1 dead": {
    "v": 27.5,
@@ -996,11 +1000,11 @@
   },
   "farmer fight wolves": {
    "v": 100,
-   "n": 88
+   "n": 93
   },
   "farmer fight thornback": {
    "v": 100,
-   "n": 77
+   "n": 78
   },
   "farmer fight arson": {
    "v": 100,
@@ -1012,19 +1016,19 @@
   },
   "farmer fight sect_watcher": {
    "v": 100,
-   "n": 15
+   "n": 16
   },
   "farmer fight palisade_wolf": {
    "v": 100,
-   "n": 36
+   "n": 38
   },
   "farmer fight ya_brawl": {
    "v": 100,
-   "n": 38
+   "n": 37
   },
   "farmer fight bone_elk": {
    "v": 100,
-   "n": 150
+   "n": 153
   },
   "farmer fight root_wyrm": {
    "v": 100,
@@ -1032,11 +1036,11 @@
   },
   "farmer fight night_drowned": {
    "v": 100,
-   "n": 25
+   "n": 32
   },
   "farmer fight mire_serpent": {
    "v": 100,
-   "n": 78
+   "n": 79
   },
   "farmer fight drowned": {
    "v": 100,
@@ -1044,11 +1048,11 @@
   },
   "farmer fight night_serpent": {
    "v": 100,
-   "n": 19
+   "n": 16
   },
   "farmer fight cinder_hawks": {
    "v": 100,
-   "n": 190
+   "n": 189
   },
   "farmer fight rot_ape": {
    "v": 100,
@@ -1060,35 +1064,35 @@
   },
   "farmer fight root_husks": {
    "v": 100,
-   "n": 16
+   "n": 13
   },
   "farmer fight guardian": {
    "v": 100,
-   "n": 14
+   "n": 13
   },
   "farmer fight rt_wolves": {
    "v": 100,
    "n": 40
   },
+  "farmer fight night_hawks": {
+   "v": 100,
+   "n": 11
+  },
   "farmer fight lizard": {
    "v": 100,
    "n": 20
-  },
-  "farmer fight elder": {
-   "v": 100,
-   "n": 17
   },
   "farmer fight gao": {
    "v": 100,
    "n": 9
   },
+  "farmer fight elder": {
+   "v": 100,
+   "n": 13
+  },
   "farmer fight night_wolves": {
    "v": 100,
-   "n": 14
-  },
-  "farmer fight night_hawks": {
-   "v": 100,
-   "n": 14
+   "n": 10
   },
   "cultivator prologue C1 dead": {
    "v": 0.5,
@@ -1152,7 +1156,7 @@
   },
   "cultivator fight wolves": {
    "v": 100,
-   "n": 360
+   "n": 369
   },
   "cultivator fight collectors": {
    "v": 60.4,
@@ -1168,91 +1172,91 @@
   },
   "cultivator fight thornback": {
    "v": 100,
-   "n": 385
+   "n": 405
   },
   "cultivator fight arson": {
    "v": 100,
-   "n": 177
+   "n": 175
+  },
+  "cultivator fight palisade_wolf": {
+   "v": 100,
+   "n": 188
   },
   "cultivator fight ya_brawl": {
    "v": 100,
-   "n": 190
+   "n": 182
   },
   "cultivator fight bone_elk": {
    "v": 100,
-   "n": 476
-  },
-  "cultivator fight night_wolves": {
-   "v": 100,
-   "n": 68
+   "n": 471
   },
   "cultivator fight root_wyrm": {
    "v": 100,
-   "n": 105
+   "n": 108
+  },
+  "cultivator fight night_drowned": {
+   "v": 100,
+   "n": 91
   },
   "cultivator fight mire_serpent": {
    "v": 100,
-   "n": 389
+   "n": 382
   },
   "cultivator fight drowned": {
    "v": 100,
-   "n": 189
+   "n": 187
   },
   "cultivator fight cinder_hawks": {
    "v": 100,
-   "n": 584
-  },
-  "cultivator fight night_hawks": {
-   "v": 100,
-   "n": 55
+   "n": 581
   },
   "cultivator fight rot_ape": {
    "v": 100,
    "n": 200
   },
-  "cultivator fight husks": {
-   "v": 100,
-   "n": 119
-  },
-  "cultivator fight guardian": {
-   "v": 100,
-   "n": 32
-  },
   "cultivator fight rt_wolves": {
    "v": 100,
-   "n": 113
+   "n": 108
   },
   "cultivator fight crows": {
    "v": 100,
    "n": 100
   },
-  "cultivator fight palisade_wolf": {
+  "cultivator fight elder": {
    "v": 100,
-   "n": 186
+   "n": 65
   },
-  "cultivator fight night_drowned": {
+  "cultivator fight husks": {
    "v": 100,
-   "n": 81
+   "n": 104
   },
   "cultivator fight sect_watcher": {
    "v": 100,
-   "n": 66
+   "n": 70
   },
-  "cultivator fight elder": {
+  "cultivator fight night_wolves": {
    "v": 100,
-   "n": 61
+   "n": 63
+  },
+  "cultivator fight night_hawks": {
+   "v": 100,
+   "n": 46
   },
   "cultivator fight night_serpent": {
    "v": 100,
-   "n": 39
+   "n": 34
   },
   "cultivator fight root_husks": {
    "v": 100,
-   "n": 62
+   "n": 64
   },
   "cultivator fight gao": {
    "v": 100,
    "n": 44
+  },
+  "cultivator fight guardian": {
+   "v": 100,
+   "n": 31
   },
   "sociable prologue C1 dead": {
    "v": 0,
@@ -1268,7 +1272,7 @@
   },
   "sociable prologue C4 dead": {
    "v": 0,
-   "n": 128
+   "n": 21
   },
   "sociable Act 1 C2 dead": {
    "v": 100,
@@ -1280,14 +1284,14 @@
   },
   "sociable Act 1 C3 dead": {
    "v": 100,
-   "n": 72
+   "n": 179
   },
   "sociable Act 1 C3 taken": {
    "v": 0,
-   "n": 72
+   "n": 179
   },
   "sociable Act 1 C4 dead": {
-   "v": 80.5,
+   "v": 37.5,
    "n": 200
   },
   "sociable Act 1 C4 taken": {
@@ -1311,20 +1315,20 @@
    "n": 200
   },
   "sociable tribute C3 won": {
-   "v": 24.7,
+   "v": 87.6,
    "n": 170
   },
   "sociable tribute C3 lost": {
-   "v": 75.3,
+   "v": 12.4,
    "n": 170
   },
   "sociable tribute C4 won": {
    "v": 100,
-   "n": 128
+   "n": 21
   },
   "sociable tribute C4 lost": {
    "v": 0,
-   "n": 128
+   "n": 21
   },
   "sociable prologue cleared on Coil 1": {
    "v": 0,
@@ -1335,48 +1339,48 @@
    "n": 200
   },
   "sociable fight collectors": {
-   "v": 28.7,
-   "n": 698
+   "v": 33.8,
+   "n": 591
   },
   "sociable fight gao": {
    "v": 100,
-   "n": 99
-  },
-  "sociable fight night_wolves": {
-   "v": 100,
-   "n": 156
-  },
-  "sociable fight drowned": {
-   "v": 100,
-   "n": 454
-  },
-  "sociable fight night_hawks": {
-   "v": 100,
-   "n": 165
-  },
-  "sociable fight rot_ape": {
-   "v": 43.2,
-   "n": 463
-  },
-  "sociable fight night_drowned": {
-   "v": 100,
-   "n": 288
+   "n": 80
   },
   "sociable fight night_serpent": {
    "v": 100,
-   "n": 153
+   "n": 187
+  },
+  "sociable fight drowned": {
+   "v": 100,
+   "n": 482
+  },
+  "sociable fight night_drowned": {
+   "v": 100,
+   "n": 296
+  },
+  "sociable fight night_hawks": {
+   "v": 100,
+   "n": 170
+  },
+  "sociable fight rot_ape": {
+   "v": 41.3,
+   "n": 484
   },
   "sociable fight rt_wolves": {
    "v": 100,
-   "n": 192
+   "n": 199
   },
   "sociable fight lizard": {
    "v": 100,
    "n": 17
   },
+  "sociable fight night_wolves": {
+   "v": 100,
+   "n": 156
+  },
   "sociable fight root_wyrm": {
    "v": 100,
-   "n": 6
+   "n": 1
   }
  }
 }

@@ -19,6 +19,7 @@
  */
 import { threadsKept } from './threads.js'; // v0.11.286 (owner picks G4-A, WR-a, HP-n)
 import { coilStart, coilSnap, ensureBars, SAVE_VERSION, newGame, yukiAbove, awardXp, realmName, MAX_REALM } from './game.js';
+import { recipeFinds, RECIPE_REMEMBER } from './gear.js'; // v0.11.291 (owner pick P59-A): the recipes, kept as `r:` keys
 import { COL_GROUPS, colGroupsOpen } from '../story/meridians.js'; // v0.11.227 (KA1, KL-x): the meridians a kept realm opens
 import { famTier, FAM } from './tasks.js';
 const isYukiJob = (id) => id.startsWith('yuki:'); // v0.11.159 (owner pick NX2, CL): her jobs are not cards; the Coil screen gives her her own line
@@ -68,7 +69,9 @@ export function endCoil(g, why, back = null) {
     c.why = why; c.back = back;
 }
 /** This Coil's finds, as the Coil screen and the rewind see them (REMEMBER and KNOW_TEXT flags set now, in that order). */
-const finds = (g) => [...Object.keys(REMEMBER), ...Object.keys(KNOW_TEXT)].filter((f) => g.flags?.[f]);
+const insightFinds = (g) => [...Object.keys(REMEMBER), ...Object.keys(KNOW_TEXT)].filter((f) => g.flags?.[f]);
+/** v0.11.291 (owner pick P59-A, WH-n): and the recipes learned this Coil, as their `r:` keys (gear.js), so a recipe is made from the next Coil. */
+const finds = (g) => [...insightFinds(g), ...recipeFinds(g)];
 /** v0.11.288 (owner pick P56-A, WH-n): the rewind adds this Coil's finds to `coil.known` (endCoil did, before), so an Insight's power
  *  (game.js insightPart) counts from the next Coil: "Not yet" on the Coil screen goes back to a Coil that holds none of its own finds. */
 export function remember(g) {
@@ -91,7 +94,7 @@ export function coilReport(g) {
     const tiers = [0, 0, 0, 0];
     for (const [id, f] of Object.entries(g.tasks.fam || {})) { if (isYukiJob(id)) continue; const t = famTier(f); if (t > famTier(s.fam[id] || 0)) tiers[t]++; }
     for (let t = 1; t < 4; t++) if (tiers[t]) gained.push(`${tiers[t]} card${tiers[t] > 1 ? 's' : ''} ${FAM[t].name}`);
-    const known = [...(c.known || []), ...finds(g).filter((f) => !(c.known || []).includes(f))].map((f) => REMEMBER[f] || KNOW_TEXT[f]).filter(Boolean); // P56-A (WH-n): with this Coil's finds, added at the rewind
+    const known = [...(c.known || []), ...finds(g).filter((f) => !(c.known || []).includes(f))].map((f) => REMEMBER[f] || KNOW_TEXT[f] || RECIPE_REMEMBER[f]).filter(Boolean); // v0.11.291 (P59-A): the recipes too // P56-A (WH-n): with this Coil's finds, added at the rewind
     // v0.11.72 (owner pick S1): the cards that grew this Coil and are closest to their next tier (up to 3)
     const near = [];
     for (const [id, f] of Object.entries(g.tasks.fam || {})) {
@@ -104,7 +107,9 @@ export function coilReport(g) {
     // v0.11.159 (NX2, CL): each Yuki job whose practice grew this Coil, in id order (her lane's speed line on the screen)
     const yuki = Object.entries(g.tasks.fam || {}).filter(([id, f]) => isYukiJob(id) && f > (s.fam[id] || 0)).map(([id, f]) => ({ id, f })).sort((a, b) => a.id.localeCompare(b.id));
     const fresh = finds(g).filter((f) => !(c.known || []).includes(f)).length; // P56-A (UI-p): this Coil's own finds, whose power starts next Coil
-    return { n: c.n, why: c.why, gained, known, fresh, near: near.slice(0, 3), yuki };
+    const freshR = recipeFinds(g).filter((f) => !(c.known || []).includes(f)).length; // v0.11.291 (P59-A): this Coil's new recipes, made from the next Coil
+    const freshI = fresh - freshR;
+    return { n: c.n, why: c.why, gained, known, fresh: freshI, freshR, near: near.slice(0, 3), yuki };
 }
 
 /* ---------- v0.11.227 (owner pick KA1 + XW-a): the realm kept for a won game ---------- */

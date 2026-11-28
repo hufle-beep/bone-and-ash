@@ -1,5 +1,5 @@
 {
- "saved": "2026-11-27",
+ "saved": "2026-11-28",
  "limit": 20,
  "minN": 50,
  "metrics": {
@@ -69,11 +69,11 @@
   },
   "Act 1 C4 dead": {
    "v": 0,
-   "n": 112
+   "n": 113
   },
   "Act 1 C4 beast deaths": {
    "v": 0,
-   "n": 112
+   "n": 113
   },
   "tribute C1 won": {
    "v": 0,
@@ -116,47 +116,47 @@
    "n": 220
   },
   "tribute C4 paid": {
-   "v": 7.3,
+   "v": 7.7,
    "n": 220
   },
   "tribute C4 lost": {
-   "v": 50.5,
+   "v": 50,
    "n": 220
   },
   "tribute C5 won": {
-   "v": 51.1,
-   "n": 284
+   "v": 50.7,
+   "n": 282
   },
   "tribute C5 paid": {
-   "v": 18.7,
-   "n": 284
+   "v": 18.1,
+   "n": 282
   },
   "tribute C5 lost": {
-   "v": 30.3,
-   "n": 284
+   "v": 31.2,
+   "n": 282
   },
   "tribute C6 won": {
-   "v": 57.5,
-   "n": 292
+   "v": 56.3,
+   "n": 293
   },
   "tribute C6 paid": {
-   "v": 21.2,
-   "n": 292
+   "v": 21.8,
+   "n": 293
   },
   "tribute C6 lost": {
-   "v": 21.2,
-   "n": 292
+   "v": 21.8,
+   "n": 293
   },
   "fight inc:mire:smart": {
-   "v": 74.4,
-   "n": 630
+   "v": 74.5,
+   "n": 631
   },
   "fight inc:jackals:smart": {
-   "v": 42.6,
-   "n": 2343
+   "v": 42.7,
+   "n": 2344
   },
   "fight inc:boar:smart": {
-   "v": 42.1,
+   "v": 42,
    "n": 950
   },
   "fight inc:gao:smart": {
@@ -165,11 +165,11 @@
   },
   "fight inc:wolves:smart": {
    "v": 100,
-   "n": 465
+   "n": 464
   },
   "fight inc:thornback:smart": {
    "v": 100,
-   "n": 434
+   "n": 421
   },
   "fight inc:collectors:smart": {
    "v": 75.3,
@@ -181,27 +181,27 @@
   },
   "fight inc:ya_brawl:smart": {
    "v": 100,
-   "n": 372
+   "n": 371
   },
   "fight inc:root_wyrm:smart": {
    "v": 100,
-   "n": 363
+   "n": 365
   },
   "fight inc:mire_serpent:smart": {
    "v": 100,
-   "n": 581
+   "n": 568
   },
   "fight inc:drowned:smart": {
    "v": 100,
-   "n": 401
+   "n": 399
   },
   "fight inc:night_drowned:smart": {
    "v": 100,
-   "n": 242
+   "n": 243
   },
   "fight inc:cinder_hawks:smart": {
    "v": 100,
-   "n": 1140
+   "n": 1131
   },
   "fight inc:rot_ape:smart": {
    "v": 99.8,
@@ -209,47 +209,47 @@
   },
   "fight inc:rt_wolves:smart": {
    "v": 100,
-   "n": 392
+   "n": 393
   },
   "fight inc:rt_brawl:smart": {
    "v": 100,
-   "n": 12
+   "n": 11
   },
   "fight inc:elder:smart": {
    "v": 100,
-   "n": 116
+   "n": 109
   },
   "fight inc:arson:smart": {
    "v": 100,
-   "n": 358
+   "n": 357
   },
   "fight inc:bone_elk:smart": {
    "v": 100,
-   "n": 853
+   "n": 869
   },
   "fight inc:husks:smart": {
    "v": 100,
-   "n": 367
+   "n": 369
   },
   "fight inc:root_husks:smart": {
    "v": 100,
-   "n": 133
+   "n": 135
   },
   "fight inc:sect_watcher:smart": {
    "v": 100,
-   "n": 107
+   "n": 111
   },
   "fight inc:night_hawks:smart": {
    "v": 100,
-   "n": 155
+   "n": 159
   },
   "fight inc:night_wolves:smart": {
    "v": 100,
-   "n": 133
+   "n": 135
   },
   "fight inc:night_serpent:smart": {
    "v": 100,
-   "n": 143
+   "n": 139
   },
   "fight inc:rats:smart": {
    "v": 96.3,
@@ -260,8 +260,8 @@
    "n": 170
   },
   "fight inc:lizard:smart": {
-   "v": 90.3,
-   "n": 31
+   "v": 90.6,
+   "n": 32
   },
   "fight inc:crows:smart": {
    "v": 90,
@@ -272,40 +272,40 @@
    "n": 2615
   },
   "fight inc:mire:random": {
-   "v": 72.4,
-   "n": 644
+   "v": 72.2,
+   "n": 645
   },
   "fight inc:boar:random": {
-   "v": 48,
+   "v": 47.9,
    "n": 810
   },
   "fight inc:gao:random": {
-   "v": 96,
-   "n": 173
+   "v": 95.9,
+   "n": 172
   },
   "fight inc:wolves:random": {
    "v": 100,
-   "n": 412
+   "n": 398
   },
   "fight inc:arson:random": {
    "v": 100,
-   "n": 329
+   "n": 323
   },
   "fight inc:collectors:random": {
-   "v": 43.8,
-   "n": 445
+   "v": 43,
+   "n": 444
   },
   "fight inc:thornback:random": {
-   "v": 98.7,
-   "n": 396
+   "v": 98.4,
+   "n": 384
   },
   "fight inc:palisade_wolf:random": {
-   "v": 95.5,
-   "n": 176
+   "v": 94.4,
+   "n": 177
   },
   "fight inc:ya_brawl:random": {
    "v": 100,
-   "n": 178
+   "n": 175
   },
   "fight inc:root_wyrm:random": {
    "v": 100,
@@ -313,67 +313,67 @@
   },
   "fight inc:drowned:random": {
    "v": 100,
-   "n": 186
+   "n": 182
   },
   "fight inc:mire_serpent:random": {
    "v": 100,
-   "n": 273
+   "n": 244
   },
   "fight inc:night_drowned:random": {
    "v": 100,
-   "n": 125
+   "n": 123
   },
   "fight inc:cinder_hawks:random": {
-   "v": 99.6,
-   "n": 547
+   "v": 99.8,
+   "n": 549
   },
   "fight inc:rot_ape:random": {
    "v": 100,
-   "n": 195
+   "n": 191
   },
   "fight inc:husks:random": {
    "v": 100,
-   "n": 168
+   "n": 164
   },
   "fight inc:guardian:random": {
    "v": 100,
-   "n": 68
+   "n": 72
   },
   "fight inc:rt_wolves:random": {
-   "v": 97.3,
-   "n": 183
+   "v": 96.7,
+   "n": 180
   },
   "fight inc:sect_watcher:random": {
    "v": 100,
-   "n": 58
+   "n": 64
   },
   "fight inc:bone_elk:random": {
-   "v": 96.9,
-   "n": 389
+   "v": 97.4,
+   "n": 378
   },
   "fight inc:night_wolves:random": {
    "v": 100,
-   "n": 60
+   "n": 54
   },
   "fight inc:night_hawks:random": {
    "v": 100,
-   "n": 65
+   "n": 63
   },
   "fight inc:rt_brawl:random": {
    "v": 100,
-   "n": 4
+   "n": 6
   },
   "fight inc:root_husks:random": {
    "v": 100,
-   "n": 57
+   "n": 58
   },
   "fight inc:elder:random": {
    "v": 100,
-   "n": 55
+   "n": 59
   },
   "fight inc:night_serpent:random": {
    "v": 100,
-   "n": 65
+   "n": 66
   },
   "fight inc:lizard:random": {
    "v": 87.9,
@@ -392,28 +392,28 @@
    "n": 1692
   },
   "fight story-test:jackals:smart": {
-   "v": 46.9,
-   "n": 2931
+   "v": 46.8,
+   "n": 2929
   },
   "fight story-test:mire:smart": {
    "v": 96.2,
-   "n": 394
+   "n": 393
   },
   "fight story-test:gao:smart": {
    "v": 98.7,
-   "n": 539
+   "n": 541
   },
   "fight story-test:thornback:smart": {
-   "v": 98.7,
-   "n": 558
+   "v": 98.8,
+   "n": 568
   },
   "fight story-test:collectors:smart": {
    "v": 100,
-   "n": 466
+   "n": 468
   },
   "fight story-test:bone_elk:smart": {
    "v": 100,
-   "n": 1601
+   "n": 1619
   },
   "fight story-test:night_drowned:smart": {
    "v": 100,
@@ -421,7 +421,7 @@
   },
   "fight story-test:mire_serpent:smart": {
    "v": 100,
-   "n": 920
+   "n": 918
   },
   "fight story-test:drowned:smart": {
    "v": 100,
@@ -433,27 +433,27 @@
   },
   "fight story-test:rot_ape:smart": {
    "v": 100,
-   "n": 328
+   "n": 336
   },
   "fight story-test:rt_wolves:smart": {
    "v": 100,
-   "n": 217
+   "n": 215
   },
   "fight story-test:wolves:smart": {
    "v": 99.5,
-   "n": 630
+   "n": 627
   },
   "fight story-test:sect_watcher:smart": {
    "v": 100,
-   "n": 364
+   "n": 363
   },
   "fight story-test:night_wolves:smart": {
    "v": 100,
-   "n": 151
+   "n": 156
   },
   "fight story-test:night_serpent:smart": {
    "v": 100,
-   "n": 164
+   "n": 166
   },
   "fight story-test:lf_bandits:smart": {
    "v": 83.3,
@@ -461,43 +461,43 @@
   },
   "fight story-test:night_hawks:smart": {
    "v": 100,
-   "n": 174
+   "n": 175
   },
   "fight story-test:root_husks:smart": {
    "v": 100,
-   "n": 161
+   "n": 165
   },
   "fight story-test:husks:smart": {
    "v": 100,
-   "n": 201
+   "n": 199
   },
   "fight story-test:elder:smart": {
    "v": 100,
-   "n": 358
+   "n": 364
   },
   "fight story-test:arson:smart": {
    "v": 100,
-   "n": 155
+   "n": 160
   },
   "fight story-test:ya_brawl:smart": {
    "v": 100,
-   "n": 171
+   "n": 167
   },
   "fight story-test:root_wyrm:smart": {
    "v": 100,
-   "n": 176
+   "n": 165
   },
   "fight story-test:guardian:smart": {
    "v": 100,
-   "n": 11
+   "n": 12
   },
   "fight story-test:lf_rogue:smart": {
-   "v": 34.8,
-   "n": 23
+   "v": 37.5,
+   "n": 24
   },
   "fight story-test:palisade_wolf:smart": {
    "v": 100,
-   "n": 40
+   "n": 39
   },
   "fight story-test:lf_storm_hawks:smart": {
    "v": 37.7,
@@ -516,12 +516,12 @@
    "n": 11
   },
   "fight story-test:lf_root_lurkers:smart": {
-   "v": 31.8,
-   "n": 22
+   "v": 34.8,
+   "n": 23
   },
   "fight story-test:lf_heartless:smart": {
-   "v": 15.8,
-   "n": 19
+   "v": 15,
+   "n": 20
   },
   "fight story-test:rt_brawl:smart": {
    "v": 100,
@@ -545,15 +545,15 @@
   },
   "fight story-test:jackals:random": {
    "v": 18.7,
-   "n": 4002
+   "n": 4007
   },
   "fight story-test:boar:random": {
-   "v": 33.7,
-   "n": 1303
+   "v": 33.6,
+   "n": 1302
   },
   "fight story-test:thornback:random": {
-   "v": 85.2,
-   "n": 549
+   "v": 85.9,
+   "n": 545
   },
   "fight story-test:gao:random": {
    "v": 83.9,
@@ -564,64 +564,64 @@
    "n": 569
   },
   "fight story-test:lf_bandits:random": {
-   "v": 49.1,
-   "n": 53
+   "v": 48.1,
+   "n": 52
   },
   "fight story-test:wolves:random": {
-   "v": 89.7,
-   "n": 553
+   "v": 89.1,
+   "n": 548
   },
   "fight story-test:arson:random": {
    "v": 100,
-   "n": 129
+   "n": 131
   },
   "fight story-test:collectors:random": {
-   "v": 99.8,
-   "n": 461
+   "v": 100,
+   "n": 462
   },
   "fight story-test:sect_watcher:random": {
-   "v": 99.7,
-   "n": 364
+   "v": 99.5,
+   "n": 370
   },
   "fight story-test:ya_brawl:random": {
    "v": 100,
-   "n": 144
+   "n": 141
   },
   "fight story-test:bone_elk:random": {
-   "v": 99.6,
-   "n": 1528
+   "v": 99.7,
+   "n": 1541
   },
   "fight story-test:root_wyrm:random": {
    "v": 100,
-   "n": 184
+   "n": 196
   },
   "fight story-test:night_drowned:random": {
    "v": 100,
-   "n": 290
+   "n": 296
   },
   "fight story-test:mire_serpent:random": {
-   "v": 98.8,
-   "n": 944
+   "v": 98.9,
+   "n": 938
   },
   "fight story-test:drowned:random": {
    "v": 100,
-   "n": 466
+   "n": 468
   },
   "fight story-test:cinder_hawks:random": {
-   "v": 97.8,
-   "n": 1608
+   "v": 97.9,
+   "n": 1615
   },
   "fight story-test:night_hawks:random": {
    "v": 98.8,
-   "n": 173
+   "n": 168
   },
   "fight story-test:rot_ape:random": {
    "v": 99.4,
-   "n": 342
+   "n": 348
   },
   "fight story-test:elder:random": {
    "v": 100,
-   "n": 354
+   "n": 347
   },
   "fight story-test:lf_storm_hawks:random": {
    "v": 46.3,
@@ -629,19 +629,15 @@
   },
   "fight story-test:husks:random": {
    "v": 100,
-   "n": 162
+   "n": 157
   },
   "fight story-test:root_husks:random": {
    "v": 100,
-   "n": 170
-  },
-  "fight story-test:night_serpent:random": {
-   "v": 100,
-   "n": 163
+   "n": 165
   },
   "fight story-test:rt_wolves:random": {
-   "v": 95.9,
-   "n": 196
+   "v": 96,
+   "n": 199
   },
   "fight story-test:lf_heartless:random": {
    "v": 9.1,
@@ -657,23 +653,27 @@
   },
   "fight story-test:night_wolves:random": {
    "v": 100,
-   "n": 149
+   "n": 152
+  },
+  "fight story-test:night_serpent:random": {
+   "v": 100,
+   "n": 165
   },
   "fight story-test:lf_mire_brood:random": {
    "v": 43.3,
    "n": 30
   },
   "fight story-test:lf_rogue:random": {
-   "v": 36.2,
-   "n": 47
+   "v": 37,
+   "n": 46
   },
   "fight story-test:lf_ossuary:random": {
    "v": 21.9,
    "n": 32
   },
   "fight story-test:palisade_wolf:random": {
-   "v": 94.5,
-   "n": 55
+   "v": 98,
+   "n": 50
   },
   "fight story-test:guardian:random": {
    "v": 100,

@@ -84,7 +84,7 @@ export const TASK_HUBS = {
     },
     // v0.11.19 (owner 20:39, pick B): Act 1's seven resting places as task screens, like the prologue's
     fo_ashfall: {
-        menus: { fo_palisade: { label: 'Palisade' }, fo_council: { label: 'Council', daily: 'a1_council' }, fo_drill: { label: 'Militia', drill: true }, fo_clinic: { label: 'Clinic' } },
+        menus: { fo_palisade: { label: 'Palisade' }, fo_council: { label: 'Council', daily: 'a1_council' }, fo_drill: { label: 'Militia', drill: true }, fo_clinic: { label: 'Clinic' }, fo_workshop: { label: 'Workshop' } }, // v0.11.291 (P59-A, WS): the Fallout's Workshop
         doors: ['fo_mei', 'fo_mother', 'fo_ya_time', 'fo_spy'],
         own: 'Around Ashfall',
         yuki: YUKI_ASHFALL,
