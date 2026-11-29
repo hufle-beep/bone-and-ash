@@ -288,6 +288,9 @@ POOLS.results = resultLines;
 // fail lines, the notes, the Scout's shed line and bridge), as the pool `craft`: no sample state holds the materials or runs the finds
 { const CT = await import(js('story/crafting_texts.js'));
   POOLS.craft = [...Object.values(CT.FIND), ...Object.values(CT.CRAFT_DONE), ...Object.values(CT.CRAFT_FAIL), ...Object.values(CT.GEAR_NOTE), CT.SCOUT_SHED, CT.SCALE_BRIDGE, CT.SALVE_ITEM.note, CT.TRADE.done, CT.TRADE.doneA1 /* v0.11.295 (P63 review TG11) */]; } // FO_WORKSHOP_TEXT left out: it is fo_workshop's own scene text, already read
+// v0.11.297 (owner pick P65-A, RV-A TG8): the Crimson Lotus row's lines, its FAQ entry and Yuki's aside under it, as the pool `sect`
+{ const SX = await import(js('story/sect_texts.js')); const FY = await import(js('story/faq_yuki_texts.js'));
+  POOLS.sect = [...Object.values(SX.SECT_TEXT.row), SX.SECT_TEXT.beatHuman, SX.SECT_TEXT.faq.replace(/<[^>]+>/g, ''), FY.FAQ_YUKI['The Crimson Lotus']]; }
 // v0.11.239 (owner pick P12-A, RC; p12's measure CR1–CR3): every text, label and pool line the lint reads, as JSON ({ id, t, label }), for the
 // draft check's runs (tools/packet.mjs lintCorpus): a result line by its scene, a pool line as `pool:<name>`; nothing counted or printed
 if (CORPUS) {

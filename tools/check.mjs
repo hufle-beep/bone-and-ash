@@ -67,6 +67,7 @@ const jobs = [
     { name: 'the Archive (P55-A: the Coil marks\' drain, the Insights, the endings, foes met, the tab)', key: 'archive', cmd: node('tests/archive.test.mjs') }, // v0.11.287 (owner pick P55-A)
     { name: 'bone-work crafting (P59-A, P61-A: the recipes, the pieces, the grades, the finds, the Workshops and benches, the recipe test)', key: 'crafting', cmd: node('tests/crafting.test.mjs') }, // v0.11.291 (owner pick P59-A)
     { name: 'the stances (P64-A + SA-C: when they open, what they do, the Insight, the bots\' rule, the texts and the UI)', key: 'stances', cmd: node('tests/stances.test.mjs') }, // v0.11.296 (owner picks P64-A + SA-C + D1)
+    { name: 'the Crimson Lotus row and the perk shapes (P65-A: the state, its flags, the texts, the UI, every Insight\'s shape and story line)', key: 'sect', cmd: node('tests/sect.test.mjs') }, // v0.11.297 (owner pick P65-A)
     { name: "engine's own formula tests", key: 'engine', cmd: node('tests/engine.test.mjs') },
     { name: 'old saves (saves/)', key: 'saves', cmd: node('tests/saves.test.mjs') },
     { name: 'data integrity (ids, markers)', key: 'data', cmd: node('tests/data.test.mjs') },

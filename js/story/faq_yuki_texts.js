@@ -20,6 +20,7 @@ export const FAQ_YUKI = {
     "The Coil": "Ending a Coil by choice raises the number and, with one exception, speeds nothing. Have a reason.",
     "What carries over": "The realm goes back, the hammerspace empties, everyone else begins again. I simply continue.",
     "People, friendship and affection": "Everyone gets two numbers. Mine never start over. I have not looked, and neither should you.",
+    "The Crimson Lotus": "They form a new opinion of him every Coil. It is wrong at the same speed each time.", // v0.11.297 (P65-A, FR-d)
     "The hammerspace": "Folded space with a ceiling. Past full, whatever he gathers is left behind. He gathers it anyway.",
     "Bone-work": "A rewind takes the pieces, so he makes them again. He remembers how. He complains as though he didn't.",
     "Yuki's forms": "I gain forms as we rise. People react differently to each. He does not: loyalty, or inattention.",

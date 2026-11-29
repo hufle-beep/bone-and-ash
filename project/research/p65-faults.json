@@ -1,0 +1,135 @@
+[
+ {
+  "id": "F1",
+  "file": "js/core/game.js",
+  "find": "    if (SECT_STATES.slice(0, 4).includes(a1)) return a1;",
+  "replace": "    if (SECT_STATES.slice(0, 3).includes(a1)) return a1;",
+  "note": "taken not a state"
+ },
+ {
+  "id": "F2",
+  "file": "js/core/game.js",
+  "find": "    if (SECT_STATES.slice(4, 7).includes(end)) return end;",
+  "replace": "    if (SECT_STATES.slice(4, 8).includes(end) || end === 'lost') return end;",
+  "note": "a lost tribute shown"
+ },
+ {
+  "id": "F3",
+  "file": "js/core/game.js",
+  "find": "    if (g.flags.gao_turned) return 'turned';",
+  "replace": "    if (g.flags.gao_turned) return 'spared';",
+  "note": "turned shown as spared"
+ },
+ {
+  "id": "F4",
+  "file": "js/core/game.js",
+  "find": "    if (g.flags.gao_humiliated || g.flags.gao_beaten) return 'shamed';",
+  "replace": "    if (g.flags.gao_humiliated) return 'shamed';",
+  "note": "beaten, undecided: no row"
+ },
+ {
+  "id": "F5",
+  "file": "js/story/sect_texts.js",
+  "find": "(k === 'beat' && yukiForm(g) === 'human' ?",
+  "replace": "(k === 'beat' && yukiForm(g) !== 'cat' ?",
+  "note": "the great form gets the woman's line"
+ },
+ {
+  "id": "F6",
+  "file": "js/main.js",
+  "find": "${rel || sectRow ? `<h2>People</h2>${rel}${sectRow}` : ''}",
+  "replace": "${rel ? `<h2>People</h2>${rel}${sectRow}` : ''}",
+  "note": "no row without people"
+ },
+ {
+  "id": "F7",
+  "file": "js/main.js",
+  "find": "<span>${esc(sectWords(g, sect))}</span>",
+  "replace": "<span>${sectWords(g, sect)}</span>",
+  "note": "words not escaped"
+ },
+ {
+  "id": "F8",
+  "file": "js/core/faq.js",
+  "find": "    sect: (g) => !!sectState(g),",
+  "replace": "    sect: (g) => true,",
+  "note": "FAQ entry from the start"
+ },
+ {
+  "id": "F9",
+  "file": "js/core/coil.js",
+  "find": "'spd_pro', 'spd_a1',",
+  "replace": "'spd_pro', 'spd_a1', 'gao_broken',",
+  "note": "a rewind keeps Gao broken"
+ },
+ {
+  "id": "F10",
+  "file": "js/story/sect_texts.js",
+  "find": "        taken: 'an honoured guest who cannot leave',",
+  "replace": "        taken: 'an honoured guest who cannot leave.',",
+  "note": "a full stop"
+ },
+ {
+  "id": "F11",
+  "file": "js/core/archive.js",
+  "find": "    { f: 'grove', name: 'The singing grove' },",
+  "replace": "    { f: 'grove', name: 'The singing grove' },\n    { f: 'no_such_find', name: 'Nothing' },",
+  "note": "an Insight with no shape and no setter"
+ },
+ {
+  "id": "R1",
+  "file": "js/story/sect_texts.js",
+  "find": "spared: 'a grudge Gao Feng carried home',",
+  "replace": "spared: 'a debt Gao Feng carried home',",
+  "note": "Fable's picked words changed within the rules (D1 words not pinned)"
+ },
+ {
+  "id": "R2",
+  "file": "js/story/sect_texts.js",
+  "find": "only the tribute\\'s outcome carries into Act 1",
+  "replace": "nothing carries into Act 1",
+  "note": "the FAQ's carry-over claim made false"
+ },
+ {
+  "id": "R3",
+  "file": "js/story/faq_yuki_texts.js",
+  "find": "It is wrong at the same speed each time.",
+  "replace": "It is right, each time.",
+  "note": "Yuki's aside after its pinned opening"
+ },
+ {
+  "id": "R4",
+  "file": "js/story/sect_texts.js",
+  "find": "yukiForm(g) === 'human'",
+  "replace": "g.yuki.form === 'human'",
+  "note": "the raw stored form, not the form she can hold"
+ },
+ {
+  "id": "R5",
+  "file": "js/core/faq.js",
+  "find": "    sect: (g) => !!sectState(g),",
+  "replace": "    sect: (g) => !!(g.flags?.gao_spared || g.flags?.gao_broken || g.flags?.gao_humiliated || g.flags?.gao_beaten || g.flags?.gao_won_fight),",
+  "note": "FAQ gate on Gao's flags only: a tribute or Act 1 state with Gao never met opens no entry"
+ },
+ {
+  "id": "R6",
+  "file": "js/story/prologue.js",
+  "find": "do: (g) => { g.flags.gao_spared = true; return []; }, to: 'gao_spared'",
+  "replace": "do: (g) => { g.flags.gao_spared = true; g.flags.gao_broken = true; return []; }, to: 'gao_spared'",
+  "note": "the real spare choice also sets broken (row says broken on a spared path)"
+ },
+ {
+  "id": "R7",
+  "file": "js/story/act1_blackroot.js",
+  "find": "g.flags.told_hearth = true; return ['You tell them",
+  "replace": "/* g.flags.told_hearth = true; */ return ['You tell them",
+  "note": "an Insight whose only setter is a comment"
+ },
+ {
+  "id": "R8",
+  "file": "js/main.js",
+  "find": "${rel || sectRow ? `<h2>People</h2>${rel}${sectRow}` : ''}\n<h2>The rules</h2>",
+  "replace": "${rel || sectRow ? `<h2>People</h2>${rel}${sectRow}` : ''}\n${sectRow}<h2>The rules</h2>",
+  "note": "the row drawn twice (a second copy under the People block)"
+ }
+]

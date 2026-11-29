@@ -2,6 +2,25 @@
 
 Started 2026-11-29 (v0.11.296), when `history-63.md` would have passed 20 KB with this move (owner pick U1, MD: history parts start at 20 KB, so a push uploads less). Older parts: `history-63.md` … `history.md`.
 
+## Moved from the handover in v0.11.297 (word for word)
+
+*(the version line as it stood)*
+
+**Saved:** 2026-11-29 (Europe/Budapest). **Version:** 0.11.296 (`sw.js` VERSION `bone-ash-0.11.296`): **G5's ninth push: the stances (P64-A, the owner 2026-11-29 15:52: "P64-a go"; SA-C + D1 16:14; RV-A + CN-Y 16:40).** Three stances (research.md #58; `game.js` STANCES): Rooted (DR +1, Guard +1 more, his hits 1 less), Flowing (defence +1, his attacks 1 harder), Striking (his hits ×1.5, defence −1); taken in a fight from the Stance row above the Fight cards, free, held until changed or dropped (a second tap), not kept between fights, not in a spar or a brawl, never in the prologue (also on a whole-game pass). One Insight, "Old footing" (Fable's), set at the end of James's first Coil, any act (SA-C), so known from the Coil after; usable from Act 1. The bots (BR): Striking with a heavy foe or from the air at foes that can't fly, else Rooted, once a fight. Clean or barbed (#145) parked with Act 2. T3 Careful 3.90 → 3.71, the Sociable 3.94 → 3.95; the prologue and the tribute unchanged.
+
+*(the NEXT PUSH entry as it stood)*
+
+- **NEXT PUSH: open, options later.** G5's ninth push done (v0.11.296: the stances, P64-A + SA-C + D1 + RV-A + CN-Y). Open, options later, in the order of **`roadmap-open.md`**: step 6, G5's last pushes (2–3: faction rows and perk shapes, the threads' standing rules; cores for bribes and the tribute, canon calls), then G6–G8 (G7 holds the P60 review's text notes, G8 the P59 review's), Act 2 (with three tuning notes, the four P63 items and clean or barbed parked), art, later. **For the owner:** reopen the game once or twice. *(The entry as it stood, word for word, in `history-64.md`.)*
+
+*(Decided in chat, the v0.11.294 entry)*
+
+- **v0.11.294: P62-A (the owner 2026-11-29 07:15: "the new roadmap is go", read as P62-A, the recommended).** The options as laid out in chat (`claude/p62-options.md`): **P62-A 🟢 (picked, recommended)** PA-g5 + PA-g7 + PA-g8 + PA-a2 + PA-s8 + PA-x + PA-e (0 dangling, 3 closed); P62-B 🟡 PA-k in place of PA-x (0 dangling, 3 more open lines); P62-C 🟠 the review notes only (4 left); P62-D 🔴 PA-e only (17 left). Claude's call within the pick: G5's estimate as 10–12 (7 done + 3–5; the options doc said 8–12).
+
+## v0.11.294 — the dangling items placed on the open roadmap (P62-A; docs and tests only)
+
+- **Placed (open, options later), word for word on their lines:** `roadmap-2.md` section 4's crafting line (the checklists' third part, the stale keep-list entries, the reachability check), a new line under "Group e's design lines" (the P60 review's M2 rest, M3 rest, L4, L7; the lint's tic and undrawn texts), a new line after the two retune-knob lines (the P59 review's two notes), section 3 (the P58 review's L4); `roadmap-act2.md`'s list (the −90% blow, the Cultivator's 34%, the P55 review's L2). **Closed as accepted** (`roadmap-done-7.md`): #55 (+0.00, P61), the P60 review's L5 (old saves only), the P61 review's L6 (by design, tested). `roadmap-open.md`: the pointers and the estimates re-added from the bundles (step 6 8–13: G5 3–5, G6 2–3, G7 2–3, G8 1–2; totals 48–83, Act 2 after 8–13).
+- **Checks:** docs and tests only (rule 2): the tools test (its docs pins: this push's P62-A block; the P61 block's estimate and date pins widened, the established pattern) and `bash tools/check.sh quick`. No game file changed but `sw.js`'s VERSION; nothing can break in play.
+
 ## Moved from the handover in v0.11.296 (word for word)
 
 *(the version line as it stood)*

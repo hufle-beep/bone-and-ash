@@ -19,7 +19,7 @@ const plain = (s) => s.replace(/<[^>]+>/g, '');
 
 // the list itself
 const qs = FAQ.map(([q]) => q);
-assert(FAQ.length === 25 && new Set(qs).size === qs.length, `25 entries, no question twice (v0.11.109: Flight; v0.11.150: The Android app; v0.11.289: Limits you have hit; v0.11.291: Bone-work; v0.11.296: Stances) (${FAQ.length})`);
+assert(FAQ.length === 26 && new Set(qs).size === qs.length, `26 entries, no question twice (v0.11.109: Flight; v0.11.150: The Android app; v0.11.289: Limits you have hit; v0.11.291: Bone-work; v0.11.296: Stances; v0.11.297: The Crimson Lotus) (${FAQ.length})`);
 assert(FAQ.every(([, , gate]) => gate in FAQ_TEST), 'every entry has a known gate');
 assert(Object.keys(FAQ_TEST).every((k) => FAQ.some(([, , gate]) => gate === k)), 'every gate opens at least one entry');
 assert(Object.values(FAQ_TAB).every((q) => FAQ.find(([x]) => x === q)?.[2] === 'start'), 'every tab\'s entry exists and is there from a new game (the James tab\'s button finds its entry on Day 1)');
@@ -71,7 +71,7 @@ assert(plain(text('Skills and checks')).includes("Of the XP she can't keep, 10% 
 assert(plain(text('Yuki\'s job')).includes(`${String(YUKI_HOURS[0]).padStart(2, '0')}:00 and ${YUKI_HOURS[1]}:00`), 'Yuki\'s hours from tasks.js');
 assert(plain(text('Meridians')).includes(`${PRIMARIES.length} primaries and their ${COL_GROUPS.reduce((n, c) => n + c.size, 0)} collaterals`) && PRIMARIES.length === 12, 'the meridian counts from meridians.js (12 and 66)');
 { const gr = ensureBars(newGame(7, { closed: true })); bumpRel(gr, 'Mei Lin', 999, -999); assert(gr.rel['Mei Lin'].f === REL_MAX && gr.rel['Mei Lin'].a === -REL_MAX && plain(text('People, friendship and affection')).includes(`−${REL_MAX} to ${REL_MAX}`), 'the relationship range: the game clamps at the number the FAQ names'); }
-assert(plain(text('People, friendship and affection')).includes('the Village, last, has friendship only'), 'v0.11.137 (HV1, VD; Fable L6): the FAQ says the Village shows friendship only');
+assert(plain(text('People, friendship and affection')).includes('the Village, after the people, has friendship only'), 'v0.11.137 (HV1, VD; Fable L6): the FAQ says the Village shows friendship only (v0.11.297, P65 RV-A L1: "after the people", the Crimson Lotus row now follows)');
 { // v0.11.259 (owner pick OC-A, OC4): on the long calendar, as every game since the flip: Act 1 from Day 44 (story day 8), its deadline Day 103 (story day 21)
   const a1 = { cal: LONG_CAL, calBl: BL_SPAN, flags: { ending: 'won' }, scene: 'fo_start', minutes: 0 }; a1.minutes = calMinutes(a1, 8, 6);
   assert(a1.minutes === 43 * 1440 + 6 * 60 && inAct1(a1) && !inAct1({ ...a1, minutes: a1.minutes - 1 }) && plain(text('Act 1', a1)).includes('runs from Day 44') && plain(text('Act 1', a1)).includes('on Day 103'), 'Act 1 starts on Day 44 (story day 8; inAct1), its deadline Day 103, as the FAQ says'); }

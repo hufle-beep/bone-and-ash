@@ -3,7 +3,8 @@ import { threadLanes, threadChoices, setThread, noteHand, THREAD_HOURS } from '.
 import { LONG_CAL } from './core/calendar.js'; // v0.11.203 (owner pick T1, TS1)
 import { runWeek, planCards, planHere, planEnsure, planEndDay, planClear, STOP_TEXT, planNotes, storyTap, afterStory, planCount, planView, doorCards, planRanks, planPrio, doorNote, cardNote, noteCardTap, noteCardDone, noteReadTap, planEmptyShown, planDoorsShown, spacedClosed, withSpaced, planHub, campHub, planShown, planStep } from './core/week.js'; // v0.11.284 (P52-A): planHub, campHub (BP-d), planShown, planStep (KR-k); // v0.11.204 (owner pick W1: R3, P1); v0.11.206 (FC1, RV1): the forecast's texts, the shared tap steps
 import { actionOpen, actionLabel, FORM_LINES, lineState, rankLabel, fragileKnife, knifeSwings } from './core/forms.js';
-import { flipFill, coilMult, coilMultNext, wakeDay, fmtMult, clockParts, REL_HIDDEN, barLines } from './core/game.js'; // v0.11.137 (HV1): REL_HIDDEN
+import { flipFill, coilMult, coilMultNext, wakeDay, fmtMult, clockParts, REL_HIDDEN, barLines, sectState } from './core/game.js'; // v0.11.137 (HV1): REL_HIDDEN; v0.11.297 (P65-A, FR-d): sectState
+import { SECT_TEXT, sectWords } from './story/sect_texts.js'; // v0.11.297 (owner pick P65-A, FR-d; Fable's words): the Crimson Lotus row
 import {
     newGame, ensureBars, jamesHpMax, jamesQiMax, yukiHpMax, yukiQiMax, skillCheck, checkValue, xpToNext, clockLabel, clockLabelG, realmName, yukiForm, yukiHeldNote,
     startCombat, combatStep, combatFlee, combatYield, salveHeal, STANCES, STANCE_IDS, STANCE_TEXT, stanceOpen, setStance, stanceAtk, stanceDef, stanceHit, waitLeft, songPays, sungKey, THREAT_TEXT, SONG_TEXT, SONG_COST, SONG_MAX, SAY_TEXT, SPAR_TEXT, postureNow, postureCount, unarmedMastery, fightAdapt, weaponMastery, COMBAT_ACTIONS, noDiceDc, airStrike, AIR_TEXT, FOE_TRAITS, foeTraits, TELL_TEXT, bigBlowNow, lungeNow, serialize, deserialize, peekSave, SaveError, BONESINGER_TIERS, itemCap, jamesDr, hpRegenPct, actionCost, actionDmg, guardBonus, FIELD_ROUNDS, fieldDamage, qiShield,
@@ -850,6 +851,8 @@ function renderSheet() {
     // v0.11.137 (owner pick HV1): Old Hu is no longer tracked (HD; an old save keeps his numbers, unshown); the Village is shown, last, with friendship only (VD)
     const relRow = (k, r) => `<div class="row"><span>${esc(k)}</span><span>${k === 'Village' ? `friendship ${r.f}` : `friendship ${r.f} · affection ${r.a}`}</span></div>`;
     const rel = [...Object.entries(g.rel).filter(([k]) => !REL_HIDDEN.includes(k) && k !== 'Village'), ...(g.rel.Village ? [['Village', g.rel.Village]] : [])].map(([k, r]) => relRow(k, r)).join('');
+    const sect = sectState(g); // v0.11.297 (owner pick P65-A, FR-d): how the Crimson Lotus sees James this Coil, after the people (no number); the words on their own full-width line under the label (RV-A, M1-s: at 360 px the label broke in 12 of 12)
+    const sectRow = sect && sectWords(g, sect) ? `<div class="row sect"><span>${esc(SECT_TEXT.label)}</span><span class="sub">${esc(sectWords(g, sect))}</span></div>` : '';
     view.innerHTML = `<section class="page">
 <h1>James Green</h1>
 <p class="lede">Forty, a doctorate three days old (mycology and computational biology). From a civilisation that grows its cities, tools and ships from qi-attuned wood. Now: here.</p>
@@ -871,7 +874,7 @@ ${g.coil ? `<h2>The Coil</h2><p class="note">${g.coil.act === 1 ? 'Act 1, ' : ''
 <p class="note">His root-kin: a small white cat, born the same day, meridians mirroring his. Mortal Vessel.</p>
 <div class="row"><span>HP · Qi</span><span>${n1(g.yuki.hp)} / ${yukiHpMax(g)} · ${n1(g.yuki.qi)} / ${n1(yukiQiMax(g))}</span></div>
 ${skillRow('Fight', g.yuki.fight, yukiHeldNote(g))}${skillRow('Qi Use', g.yuki.qiUse, 'shares every award through the bond')}
-${rel ? `<h2>People</h2>${rel}` : ''}
+${rel || sectRow ? `<h2>People</h2>${rel}${sectRow}` : ''}
 <h2>The rules</h2>
 <p class="note">How checks, XP, regeneration and hunger work, and more as James gets further: the FAQ.</p><div class="btns"><button class="btn" data-tab-go="faq">Open the FAQ</button></div>
 </section>`;

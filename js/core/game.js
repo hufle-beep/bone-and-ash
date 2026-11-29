@@ -994,6 +994,25 @@ export const REL_CATCHUP = 3;
 export const REL_MAX = 150; // v0.11.83: friendship and affection run −150 to 150 (named for the FAQ; unchanged)
 /** v0.11.137 (owner pick HV1, HD): people no longer tracked: nothing moves them and the James tab leaves them out; an old save keeps their numbers (no key removed). */
 export const REL_HIDDEN = ['Old Hu'];
+/**
+ * v0.11.297 (owner pick P65-A, FR-d; research.md #39): how the Crimson Lotus sees James this Coil, for the James tab's row after the
+ * Village (its words: story/sect_texts.js, Fable's). Read from the flags its people's scenes already set; no save field, no number,
+ * nothing in play reads it. The first that holds, top down: Act 1's ending (`a1_outcome`), the tribute's (`ending`, not `lost`), then
+ * Gao Feng's (`gao_*`: broken, turned, spared, shamed, his win); null before anything the Sect would hear of (no row). It starts over with the Coil, as the flags do.
+ */
+export const SECT_STATES = ['revelation', 'accord', 'victory', 'taken', 'fought', 'bluff', 'paid', 'broken', 'turned', 'spared', 'shamed', 'beat']; // 'turned' (RV-A, CN-T): spared, then sent home on night 5
+export function sectState(g) {
+    if (!g?.flags) return null;
+    const a1 = g.flags.a1_outcome, end = g.flags.ending;
+    if (SECT_STATES.slice(0, 4).includes(a1)) return a1;
+    if (SECT_STATES.slice(4, 7).includes(end)) return end;
+    if (g.flags.gao_broken) return 'broken';
+    if (g.flags.gao_turned) return 'turned'; // RV-A (CN-T): "Go home, Gao" on night 5 (a spared Gao only); warned stays spared
+    if (g.flags.gao_spared) return 'spared';
+    if (g.flags.gao_humiliated || g.flags.gao_beaten) return 'shamed'; // gao_beaten alone: the screen before Break him / Let him crawl home
+    if (g.flags.gao_won_fight) return 'beat';
+    return null;
+}
 function catchUp(cur, d, top) {
     if (d <= 0 || cur >= top) return cur + d;
     const fast = Math.min(top - cur, d * REL_CATCHUP);

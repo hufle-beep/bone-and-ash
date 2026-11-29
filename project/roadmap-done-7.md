@@ -2,6 +2,12 @@
 
 Started in v0.11.278, when `roadmap-done-6.md` would have passed about 45 KB with this move. Newer than `roadmap-done-6.md` … `roadmap-done.md`. Every line here moved word for word; newest first. Each push that finishes a roadmap line moves it here; a new part past about 45 KB.
 
+## Closed as accepted in v0.11.297 (owner picks P65-A + RV-A, 2026-11-29 19:05 and 22:56; `claude/p65-options.md`, `claude/p65-review-options.md`)
+
+- **The threads' standing rules (#47; SR-x):** eat, reserves, rest before a fight at low HP, a salve under an HP share. The day's meals already eat (v0.11.204); Eat card taps 0.8–1.0 a game where threads exist, rests below 60% HP 0, deaths 0 (the bots already play the rules); built for all play about 6 of 898 taps (0.7%). Struck on `roadmap-2.md`'s threads line.
+- **The P65 review's L2 (L2-a):** 2 of the 40 saves in `saves/` (v0.8.5, Act 1 after a lost tribute) show Gao Feng's words through Act 1; new games can't reach it.
+- **The P65 review's L3 (L3-x):** the human-form line reads Yuki's form now, not at the fight; it differs only in the prologue with her at realm 7 or more (noted in `sect_texts.js`).
+
 ## Closed as accepted in v0.11.294 (owner pick P62-A, 2026-11-29 07:15; `claude/p62-options.md`)
 
 - **#55, composting gear at a rewind into a capped bonus** (from `roadmap-2.md` section 4's crafting line): measured in P61 (`project/research/p61-measure.md`): Careful held a piece made that Coil at 31 of 676 rewinds (21 of 395 prologue, 10 of 281 Act 1), all the felt; with 2 points a step, +1 cap (the charm +1 HP a point, up to +3): T3 4.35 → 4.35, the prologue 2.96 → 2.96; it needs a save field. Closed as accepted.

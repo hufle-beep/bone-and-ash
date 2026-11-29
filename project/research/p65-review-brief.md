@@ -1,0 +1,24 @@
+# P65 cold review brief (Opus): v0.11.297, G5's tenth (last) push, the Crimson Lotus row and the perk shapes
+
+You have not seen this build. Review it cold, from `project/review-checklist.md` (how to read, the text lists), `project/review-checklist-code.md` (code and tests) and `project/review-checklist-3.md` (menus, finds). Report high / medium / low findings and test gaps (TG), each with file:line, a reproduction where you can, and a fix proposal in your own words. Do not edit the working copy (`/home/claude/bone-and-ash`); scratch copies under /tmp only. Planted faults: write them as a faults file and run `node tools/mutate.mjs <file> --cmd "node tests/sect.test.mjs" --jobs 2` (the format in `tools/mutate.mjs`'s head; another `--cmd` where a fault needs another test); report which the tests miss. Claude's own 11 faults are in `/tmp/p65review/faults.json` (all caught; plant your own). Do not run `tools/check.sh` or the bot models; single test files are fine. Read excerpts (grep, line ranges), not whole story files. Write your report to `/tmp/p65review/review.md` (under about 10 KB).
+
+## What the owner picked (fixed; review the build against it)
+
+- **P65-A** (`claude/p65-options.md`, summarised here): **FR-d + PS-r + SR-x.**
+  - **FR-d, the Crimson Lotus row** (`js/core/game.js` `SECT_STATES`, `sectState`; `js/story/sect_texts.js`; `js/main.js` renderSheet): in the James tab, under People, after the Village row: "Crimson Lotus" and a few words for how the Sect sees James this Coil. Read only from flags the story already sets; no save field, no number, nothing in play reads it. The first that holds, top down: Act 1's ending (`a1_outcome`: revelation, accord, victory, taken), the tribute's (`ending`: fought, bluff, paid; `lost` falls through), Gao Feng broken (`gao_broken`), spared (`gao_spared`; night 5's turned or warned stay spared), shamed (`gao_humiliated`, or `gao_beaten` alone: the screen before the break-or-spare choice), his win (`gao_won_fight`); none: no row. It starts over with the Coil, as the flags do (no flag on `coil.js` KEEP_FLAGS; the tribute's ending is in Act 1's snapshot). Line 11 has a variant for Yuki's human form (`sectWords`). A FAQ entry "The Crimson Lotus" right after "People, friendship and affection", gated on the row (`FAQ_TEST.sect`), with Yuki's aside; What's new 0.11.297.
+  - **PS-r, perk shapes** (`project/design.md`, "Perk shapes and the perk rule"): written down, already true: 18 of 18 Insights set by a story moment, five shapes (a foe's blow 6, a sit 6, Fed's drain 3, skill XP 2, a stance 1); a test fails an Insight with no shape or no setter.
+  - **SR-x:** the threads' standing rules closed as accepted (docs only, written after this review): about 1 tap a game where threads exist.
+- **D1:** Fable's texts (`claude/p65-drafts-options.md`): the 11 row lines and the human-form line, the FAQ entry with Claude's CF1 (the FAQ's own person), Yuki's aside.
+
+## Where to look
+
+`git -C /home/claude/bone-and-ash diff` and the new files `js/story/sect_texts.js`, `tests/sect.test.mjs` (untracked: `git status`). Tests: `tests/sect.test.mjs` (A–E), `tests/faq.test.mjs` (26 entries), `tests/archive.test.mjs` (the aside's opening). The canon card: `project/canon-card.md`; the scenes that set the flags: `js/story/prologue.js` (Gao Feng ~590–672, the tribute ~895–935), `js/story/ashfall.js` ~680–690 (night 5), `js/story/act1_return.js` ~740–805 (Act 1's endings).
+
+## Questions worth your time
+
+1. Can the row show a state that isn't true for this Coil, or miss one that is: a lost tribute then a rewind, an Act 1 Coil after a rewind (is `a1_outcome` gone, the tribute's ending kept?), a whole-game pass (`rewind` with `to: 'game'`), the Long Forest, an old save, a Coil-1 tribute won by the bluff where Gao was never met, `gao_lost` (Gao won) followed by a later meeting?
+2. Is the order right against the story: can `gao_spared` and `gao_broken` both be set; does any scene set `gao_beaten` without the choice after it; does `rt_duel_lost` (no outcome flag until `rt_taken`) show the tribute's words in between, and is that right?
+3. Do the words hold against the canon card and the scenes they summarise (who knows what: the Sect's report of the bluff, Shen Qiu keeping the accord quiet, "a mortal who cannot have won" against a realm gap and James flying in Act 1, "the cat" when Yuki's great form fought Gao)? Tone rule: locals overly serious; the row is the game's voice.
+4. The UI at 360 px: does a two-line value fit beside "Crimson Lotus" (`css/style.css` `.row`), and does the People heading show with only the Sect's row?
+5. The FAQ entry: gate, place, person, accuracy ("only the tribute's outcome carries into Act 1").
+6. The perk-shapes test: would it catch a real new Insight added without a shape, and would it wrongly pass one whose flag is only set in a test or a comment?
