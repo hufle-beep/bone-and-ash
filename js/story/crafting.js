@@ -10,8 +10,8 @@
  */
 import { addItem } from '../core/game.js';
 import { hour } from './common.js';
-import { RECIPES, recipeLearned, craftShows, gearLacks, makeGear } from '../core/gear.js';
-import { FIND, CRAFT_LABEL, CRAFT_DONE, CRAFT_FAIL } from './crafting_texts.js';
+import { RECIPES, ACT1_RECIPE_IDS, recipeLearned, craftShows, gearLacks, makeGear } from '../core/gear.js';
+import { FIND, CRAFT_LABEL, CRAFT_DONE, CRAFT_FAIL, SCOUT_SHED, SCALE_BRIDGE } from './crafting_texts.js';
 
 /** A good result's find: the recipe's flag and its text, once in the whole game (else nothing). */
 export function learnRecipe(g, id, text = FIND[id]) {
@@ -25,11 +25,14 @@ export const CRAFT = {
     edge: { qi: 3, dc: 3, time: 120 },
     charm: { qi: 2, dc: 2, time: 60 },
     felt: { qi: 2, dc: 3, time: 120 },
+    antler: { qi: 3, dc: 4, time: 120 }, // v0.11.293 (P61-A, WB-t): the Act 1 tier, DC as the Root Road's Scout, Qi and time within RL's
+    scale: { qi: 3, dc: 4, time: 120 },
+    shard: { qi: 3, dc: 4, time: 90 },
 };
 export const CRAFT_IDS = ['edge', 'charm', 'felt'];
-const craftChoice = (id, to) => ({
+const craftChoice = (id, to, also = () => true) => ({
     text: CRAFT_LABEL[id],
-    show: (g) => craftShows(g, id) && !gearLacks(g, id).length, // RV-A (M1-s): the materials in `show`, so a card that can't be made isn't work left ("Call it a day")
+    show: (g) => craftShows(g, id) && !gearLacks(g, id).length && also(g), // RV-A (M1-s): the materials in `show`, so a card that can't be made isn't work left ("Call it a day")
     qi: CRAFT[id].qi, check: { skill: 'Convergence Use', dc: CRAFT[id].dc }, time: CRAFT[id].time,
     do: (g) => (makeGear(g, id, (it, n) => addItem(g, it, -n)) ? [CRAFT_DONE[id]] : []),
     failDo: () => [CRAFT_FAIL[id]],
@@ -42,6 +45,30 @@ export const craftChoices = (to) => CRAFT_IDS.map((id) => craftChoice(id, to));
 export const anyCraft = (g) => CRAFT_IDS.some((id, i) => craftShows(g, id) && !gearLacks(g, id).length && (g.james?.qi ?? 0) >= CRAFT[id].qi && !g.tasks?.carries?.[`fo_workshop:${i}`]);
 /** The Fallout's Workshop entry on fo_ashfall (WS), appended last (prologue.js), so no choice's index moves. */
 export const WORKSHOP_ENTRY = { text: "Borrow the smith's bench for bone-work of your own.", show: (g) => anyCraft(g) && hour(g) < 19, time: 10, to: 'fo_workshop' }; // as the Fallout's other work (its `late`: 19:00)
+/**
+ * v0.11.293 (owner picks P61-A, SB-r, D1; `claude/p61-options.md`, `claude/p61-bench-options.md`): the Act 1 tier.
+ *  - The finds (AR): on the material's first gathering, once in the whole game: the antler and the scale on a good "Learn it
+ *    properly" at the Root Road's Scout (MS-w, `scoutShed`), after the elk or the wyrm; the shard at the Heart (the rings, the guardian,
+ *    the seed's last-chance shard).
+ *  - The cards (WB-t, SB-r): appended last on the region hubs' Practice (`bl_train`, back to it, as its other cards) and on the Return's
+ *    last day (`rt_ashfall`, under 19:00 as its other work), so no choice's index moves. Shown from the Coil after the find while the
+ *    slot is empty or holds the lower grade (CL) and the materials are held.
+ */
+export const act1CraftChoices = (to, also) => ACT1_RECIPE_IDS.map((id) => craftChoice(id, to, also));
+/** The Scout's shed tines and scales (MS-w): once a Coil (`rr_shed`, a world flag), with the finds once in the game. */
+export function scoutShed(g) {
+    if (g.flags.rr_shed) return [];
+    g.flags.rr_shed = true;
+    addItem(g, 'elk_antler', 2);
+    addItem(g, 'wyrm_scale', 4);
+    const a = learnRecipe(g, 'antler'), b = learnRecipe(g, 'scale');
+    if (a.length && b.length) b[0] = `${SCALE_BRIDGE} ${b[0]}`; // v0.11.293 (P61 review L2): the two finds together, joined by the reviewer's bridge
+    return [SCOUT_SHED, '+2 Bone-elk antler, +4 Root-wyrm scales.', ...a, ...b];
+}
+export const BL_TRAIN_CRAFT = act1CraftChoices('bl_train');
+export const RT_ASHFALL_CRAFT = act1CraftChoices('rt_ashfall', (g) => hour(g) < 19);
 export function installCrafting(scenes) {
     if (scenes.fo_ashfall && scenes.fo_workshop && !scenes.fo_ashfall.choices.includes(WORKSHOP_ENTRY)) scenes.fo_ashfall.choices.push(WORKSHOP_ENTRY);
+    if (scenes.bl_train && !scenes.bl_train.choices.includes(BL_TRAIN_CRAFT[0])) scenes.bl_train.choices.push(...BL_TRAIN_CRAFT);
+    if (scenes.rt_ashfall && !scenes.rt_ashfall.choices.includes(RT_ASHFALL_CRAFT[0])) scenes.rt_ashfall.choices.push(...RT_ASHFALL_CRAFT);
 }

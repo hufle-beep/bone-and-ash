@@ -284,6 +284,10 @@ POOLS.results = resultLines;
 // replies, the old pair too) and Ya's post-spring lines (act1_blackroot.js YA_KISSED), as the pool `ym`: no sample state forces those replies or flags
 { const FO = await import(js('story/act1_fallout.js')); const BR = await import(js('story/act1_blackroot.js'));
   POOLS.ym = [...FO.YM_PAIRS.flatMap((p) => [p.r0, p.r1]), ...Object.values(BR.YA_KISSED)]; }
+// v0.11.293 (owner picks P61-A + D1, the cold review's TG3): bone-work's texts (story/crafting_texts.js: the finds, the craft cards' done and
+// fail lines, the notes, the Scout's shed line and bridge), as the pool `craft`: no sample state holds the materials or runs the finds
+{ const CT = await import(js('story/crafting_texts.js'));
+  POOLS.craft = [...Object.values(CT.FIND), ...Object.values(CT.CRAFT_DONE), ...Object.values(CT.CRAFT_FAIL), ...Object.values(CT.GEAR_NOTE), CT.SCOUT_SHED, CT.SCALE_BRIDGE]; } // FO_WORKSHOP_TEXT left out: it is fo_workshop's own scene text, already read
 // v0.11.239 (owner pick P12-A, RC; p12's measure CR1–CR3): every text, label and pool line the lint reads, as JSON ({ id, t, label }), for the
 // draft check's runs (tools/packet.mjs lintCorpus): a result line by its scene, a pool line as `pool:<name>`; nothing counted or printed
 if (CORPUS) {

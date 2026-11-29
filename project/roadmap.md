@@ -1,6 +1,6 @@
 # Roadmap: Bone and Ash
 
-Last updated: 2026-11-28 (v0.11.292: G5's sixth push (P60-A + D1 + RV under PG; cold review on Opus): the 4 Insights with a scene, Yuki's FAQ asides, the Journal's lore boxes; Careful's Act 1 4.46 → 4.35 Coils. Before it, v0.11.291: G5's fifth push (P59-A + ST-A + D1 + B1 + RV-A).)
+Last updated: 2026-11-29 (v0.11.293: G5's seventh push (P61-A + SB-r + D1 + SH-t; RV under PG; cold review on Opus): crafting's second part, the Act 1 tier (the antler edge, the wyrm-scale coat, the hull-shard charm); Careful's Act 1 4.35 → 4.00 Coils. Before it, v0.11.292: G5's sixth push (P60-A + D1 + RV under PG; cold review on Opus): the 4 Insights with a scene, Yuki's FAQ asides, the Journal's lore boxes; Careful's Act 1 4.46 → 4.35 Coils.)
 
 *(v0.11.88, owner pick A: this file holds sections 0–2 of the open work; sections 3–6 and Decided are in `roadmap-2.md`; done, stale and moot lines in `roadmap-done.md` and, since v0.11.88, `roadmap-done-2.md`. The two paragraphs on how this file is laid out (v0.11.53, v0.11.65) moved word for word to `roadmap-done-2.md`.)*
 
@@ -10,6 +10,7 @@ Last updated: 2026-11-28 (v0.11.292: G5's sixth push (P60-A + D1 + RV under PG; 
 
 *(v0.11.88: section 0 is empty: the FAQ (v0.11.83), the difficulty (v0.11.85), #53 (v0.11.86) and the sitting loop (v0.11.87) are done; their notes moved word for word to `roadmap-done-2.md`. Next: the owner's pick.)*
 
+- *(v0.11.293: G5's seventh push (P61-A + SB-r + D1 + SH-t: AR, MS-w, WB-t, CL, UI/SV, WS-r; the review's M1 fixed, L1–L5 under PG, M2 → SH-t; cold review on Opus); next: open, options later (step 6: G5's next pushes; then G6–G8), `roadmap-open.md`.)*
 - *(v0.11.292: G5's sixth push (P60-A + D1: KM-bs, YV, LB, UI/SV, CT, LG-f; the review's M1 fixed, M2 and M3 by cuts, under PG; cold review on Opus); next: open, options later (step 6: G5's next pushes; then G6–G8), `roadmap-open.md`.)*
 - *(v0.11.291: G5's fifth push (P59-A + ST-A + D1 + B1 + RV-A: RL, WH-n, MT-m, SB-d, FL-w2, WS, GR, RT, SV, TX, UI; H1-p, M1-s, L4-m, L1-w; cold review on Opus); next: open, options later (step 6: G5's next pushes; then G6–G8), `roadmap-open.md`.)*
 - *(v0.11.290: G5's fourth push (P58-A + RV-A: MT-j, SC-g, L7-c; L6-x, TR-x, DM-w; M1-f, D-k, M2-r; cold review on Opus); next: open, options later (step 6: G5's next pushes; then G6–G8), `roadmap-open.md`.)*

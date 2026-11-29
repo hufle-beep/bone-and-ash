@@ -8,15 +8,27 @@
  * first piece; a rewind takes it with the hammerspace, from the act's snapshot: GR, the owner's 00:08 pick). Core only: no story imports.
  */
 export const RECIPES = {
-    edge: { slot: 'weapon', flag: 'rc_edge', key: 'r:edge', need: { jackal_fang: 3, beast_core: 1 }, gives: 'every bone weapon +1 damage' },
-    felt: { slot: 'armour', flag: 'rc_felt', key: 'r:felt', need: { jade_bracket: 20 }, gives: 'DR +1' },
-    charm: { slot: 'charm', flag: 'rc_charm', key: 'r:charm', need: { crow_feather: 1, beast_core: 1 }, gives: '+3 max HP' },
+    edge: { slot: 'weapon', grade: 1, dmg: 1, flag: 'rc_edge', key: 'r:edge', need: { jackal_fang: 3, beast_core: 1 }, gives: 'every bone weapon +1 damage' },
+    felt: { slot: 'armour', grade: 1, dr: 1, flag: 'rc_felt', key: 'r:felt', need: { jade_bracket: 20 }, gives: 'DR +1' },
+    charm: { slot: 'charm', grade: 1, hp: 3, flag: 'rc_charm', key: 'r:charm', need: { crow_feather: 1, beast_core: 1 }, gives: '+3 max HP' },
+    // v0.11.293 (owner picks P61-A + SB-r + D1; `claude/p61-options.md`): the Act 1 tier, a second grade a slot (AR), learned on the
+    // material's first gathering (the Root Road's Scout, the elk, the wyrm; the Heart's hull-shards), made from the Coil after at a bench
+    // in the region hubs' Practice or on the Return's last day (story/crafting.js). The better piece replaces the lower (CL).
+    antler: { slot: 'weapon', grade: 2, dmg: 2, flag: 'rc_antler', key: 'r:antler', need: { elk_antler: 2 }, gives: 'every bone weapon +2 damage' },
+    scale: { slot: 'armour', grade: 2, dr: 2, flag: 'rc_scale', key: 'r:scale', need: { wyrm_scale: 4 }, gives: 'DR +2' },
+    shard: { slot: 'charm', grade: 2, hp: 6, flag: 'rc_shard', key: 'r:shard', need: { ship_shard: 2 }, gives: '+6 max HP' },
 };
-export const RECIPE_IDS = ['edge', 'felt', 'charm'];
+export const RECIPE_IDS = ['edge', 'felt', 'charm', 'antler', 'scale', 'shard'];
+/** The Act 1 tier (P61-A): the bench cards in the region hubs' Practice and on the Return's last day. */
+export const ACT1_RECIPE_IDS = ['antler', 'scale', 'shard'];
 export const GEAR_SLOTS = ['weapon', 'armour', 'charm'];
 export const GEAR_DMG = 1, GEAR_DR = 1, GEAR_HP = 3;
+export const GEAR2_DMG = 2, GEAR2_DR = 2, GEAR2_HP = 6;
 /** What James remembers of a recipe (the Coil screen's list; Fable's, D1). Keyed by `coil.known`'s key. */
-export const RECIPE_REMEMBER = { 'r:edge': 'how the smith seats fangs in bone', 'r:felt': 'how jade bracket presses into felt', 'r:charm': "the hunters' knot for feather and core" };
+export const RECIPE_REMEMBER = {
+    'r:edge': 'how the smith seats fangs in bone', 'r:felt': 'how jade bracket presses into felt', 'r:charm': "the hunters' knot for feather and core",
+    'r:antler': 'how antler is faced onto a bone edge', 'r:scale': 'how wyrm scales are lapped onto a lattice', 'r:shard': 'how two hull-shards are sung into one', // P61-A (Fable's, D1)
+};
 
 /** The piece in a slot (a recipe id), or null; an old save or a new game has no `g.gear`. */
 export const gearOf = (g, slot) => { const s = g?.gear; return s && typeof s === 'object' && RECIPES[s[slot]]?.slot === slot ? s[slot] : null; };
@@ -29,17 +41,21 @@ export const recipeLearned = (g, id) => !!RECIPES[id] && (recipeKnown(g, id) || 
 export const recipeFinds = (g) => RECIPE_IDS.filter((id) => g?.flags?.[RECIPES[id].flag]).map((id) => RECIPES[id].key);
 
 /** The effects (game.js): a bone weapon's damage (darts and the sung weapons: `keeps`), DR, max HP. */
-export const gearDmg = (g, a) => (a && (a.keeps || a.id === 'dart') && hasGear(g, 'edge') ? GEAR_DMG : 0);
-export const gearDr = (g) => (hasGear(g, 'felt') ? GEAR_DR : 0);
-export const gearHp = (g) => (hasGear(g, 'charm') ? GEAR_HP : 0);
+const held = (g, slot, k) => { const id = gearOf(g, slot); return id ? RECIPES[id][k] || 0 : 0; }; // P61-A: the slot's piece, whichever grade
+export const gearDmg = (g, a) => (a && (a.keeps || a.id === 'dart') ? held(g, 'weapon', 'dmg') : 0);
+export const gearDr = (g) => held(g, 'armour', 'dr');
+export const gearHp = (g) => held(g, 'charm', 'hp');
+/** The grade of the piece in a slot (0: none). */
+export const gradeOf = (g, slot) => { const id = gearOf(g, slot); return id ? RECIPES[id].grade : 0; };
 
 /** Items that stand in for a material, spent after it (a stand-in is spent only when the material runs out). */
 export const STAND_IN = { jade_bracket: ['dried_bracket'] }; // v0.11.291 (owner pick ST-A, SB-d): dried bracket counts for fresh (Careful carries 45–52 dried at Ashfall, no fresh)
 const heldFor = (g, it) => [it, ...(STAND_IN[it] || [])].reduce((t, x) => t + (g?.inventory?.[x] || 0), 0);
 /** The materials a recipe still lacks: [[item id, short], …] (empty when they are all held). */
 export const gearLacks = (g, id) => Object.entries(RECIPES[id]?.need || {}).filter(([it, n]) => heldFor(g, it) < n).map(([it, n]) => [it, n - heldFor(g, it)]);
-/** A craft card shows: the recipe known at this Coil's start and its slot still empty this Coil (one piece a slot a Coil). */
-export const craftShows = (g, id) => recipeKnown(g, id) && !gearOf(g, RECIPES[id].slot);
+/** A craft card shows: the recipe known at this Coil's start and its slot empty this Coil or holding a lower grade (P61-A, CL: the
+ *  better piece replaces it). One piece a slot. */
+export const craftShows = (g, id) => recipeKnown(g, id) && gradeOf(g, RECIPES[id].slot) < RECIPES[id].grade;
 /** Make it: spend the materials through `spend(item, n)` (game.js addItem with −n, so the food's freshness keeps step), fill the slot.
  *  Returns false (nothing spent) when it can't. */
 export function makeGear(g, id, spend) {

@@ -5,6 +5,7 @@
  * shared camp / fireside / night scenes, a seeded night event, and the Mei Lin – Ya – James romance arc.
  * Entry 'bl_start' (Day 11). Exit 'ht_start' (Day 16, 06:00). Region in g.flags.bl_region, expedition day in g.flags.bl_day (1–5).
  */
+import { learnRecipe, scoutShed, BL_TRAIN_CRAFT } from './crafting.js'; // v0.11.293 (owner picks P61-A + D1): the Act 1 tier's finds
 import { addItem, hasItem, eat, advance, clockParts, d6, awardYukiFightXp, jamesHpMax, condense, dayHour, nightTo, nightRest, canFly, satDiv, insightPct } from '../core/game.js'; // v0.11.207 (RV1, M1): satDiv
 /** v0.11.207 (owner pick RV1, M1): the root's Saturation, +12%; ÷4 on the long calendar (+3%), ÷6 from True Core (+2%; v0.11.256, P26-A), as a sit (game.js satDiv). */
 export const ROOT_SAT = 12;
@@ -736,7 +737,7 @@ const FIGHTS = ['wolves', 'drowned', 'serpent', 'hawks'];
 /* ---------------- shared hub choices ---------------- */
 /** v0.11.47 (owner 19:39, T1): any of bl_train's once-a-day drills left today (darts only once James can sing them). */
 const sparYa = Object.assign((g) => daily('bt_ya')(g) && !yaOut(g), { dailyKey: 'bt_ya', away: yaOut }); // v0.11.231 (P4-2, AG): not while Ya is away; v0.11.234 (P7-A, TL): `away`, so task mode hides it then (no "back tomorrow")
-const trainLeft = (g) => sparYa(g) || daily('bt_yuki')(g) || daily('bt_needle')(g) || (daily('bt_dart')(g) && hasForm(g, 'dart'));
+const trainLeft = (g) => sparYa(g) || daily('bt_yuki')(g) || daily('bt_needle')(g) || (daily('bt_dart')(g) && hasForm(g, 'dart')) || BL_TRAIN_CRAFT.some((c) => c.show(g)); // v0.11.293 (P61 review M1): and a bench card that can be made
 function hubChoices(id) {
     return [
         // v0.11.231 (P4-2, AG): not while she is away
@@ -917,7 +918,7 @@ The elk itself is below, in the hollow under the root's arch, rubbing its spiral
     },
     rr_elk_won: {
         id: 'rr_elk_won', title: 'Big Mean Meat', art: 'bone_elk', place: PLACE.rr,
-        enter: (g) => { addItem(g, 'venison', 3); addItem(g, 'elk_antler', 1); bumpRel(g, 'Ya', 3, 2); return ['+3 elk meat (as venison), +1 Bone-elk antler.']; },
+        enter: (g) => { addItem(g, 'venison', 3); addItem(g, 'elk_antler', 1); bumpRel(g, 'Ya', 3, 2); return ['+3 elk meat (as venison), +1 Bone-elk antler.', ...learnRecipe(g, 'antler')]; }, // v0.11.293 (P61-A): the antler edge's find
         text: (g) => byDay(g, [`The elk comes down in a clatter of bone. Ya is on it before it has finished moving, knife out, and opens the throat so neatly that back home it would win her a surgical residency.
 
 She looks up at you, bloody to the elbows, with the happiest face you have met on this world.
@@ -958,7 +959,7 @@ Ya is furious. Not with you; with the elk, which she curses in a language you su
 
 ${g.flags.saw_lights ? 'Further on, where the roots braid together, she has one more thing to show you: a trail in the moss, greener than the moss on either side of it, running inward. "The lights walk here," she says. "Every night. Toward the old tree. I followed them once, when I was small. I didn\'t go in."' : 'Further on, where the roots braid together, the moss runs greener along a line that points at the heart of the forest. "Something walks here at night," Ya says. "Not an animal. I don\'t follow it."'}`,
         choices: [
-            { text: 'Learn it properly. Nose in the moss and everything.', check: { skill: 'GU', dc: 4 }, time: 90, do: (g) => { g.flags.bl_tracker = true; bumpRel(g, 'Ya', 3, 2); return ['Ya holds your face down in the moss until you agree. You can smell wolf now. You will never again be able to stop smelling wolf. Ya is extremely proud of you.']; /* RV1 (M2): the lesson's first words were here while the menu's text was never drawn; v0.11.283 (owner pick RV-A, L2-y): drawn now (MT-d), so cut here */ }, failDo: (g) => { bumpRel(g, 'Ya', 1, 0); return ['You smell moss. Chiefly moss. Ya pats you on the head.']; }, to: 'rr_hub' },
+            { text: 'Learn it properly. Nose in the moss and everything.', check: { skill: 'GU', dc: 4 }, time: 90, do: (g) => { g.flags.bl_tracker = true; bumpRel(g, 'Ya', 3, 2); return ['Ya holds your face down in the moss until you agree. You can smell wolf now. You will never again be able to stop smelling wolf. Ya is extremely proud of you.', ...scoutShed(g)]; /* v0.11.293 (P61-A, MS-w): the shed tines and scales, once a Coil */ /* RV1 (M2): the lesson's first words were here while the menu's text was never drawn; v0.11.283 (owner pick RV-A, L2-y): drawn now (MT-d), so cut here */ }, failDo: (g) => { bumpRel(g, 'Ya', 1, 0); return ['You smell moss. Chiefly moss. Ya pats you on the head.']; }, to: 'rr_hub' },
             { text: (g) => '"You followed me for weeks?"', // v0.11.224 (TX2, DN5)
               // v0.11.179 (LB1, H1): the count as in the Fallout ("Three nights I sat outside your little fire")
               do: (g) => { bumpRel(g, 'Ya', 2, 4); return ['"From the start. Your first camp, by the stream.' + ' The wolves weren\'t the only ones going round it." She shrugs. "You fed the cat first, so: not Sect. You were interesting. Most things aren\'t."']; /* RV1 (M2): the calendar fix and the CW line where they are read */ }, time: 30, to: 'rr_hub' },
@@ -1013,7 +1014,7 @@ In the gap between the halves of the root, something moves: long, bark-scaled, s
     },
     wyrm_won: {
         id: 'wyrm_won', title: 'The Wyrm', art: 'root_wyrm', place: `${P} — the split`,
-        enter: (g) => { addItem(g, 'wyrm_scale', 4); addItem(g, 'beast_core', 1); bumpRel(g, 'Ya', 4, 3); bumpRel(g, 'Mei Lin', 3, 2); return ['+4 Root-wyrm scales, +1 Murky beast core.']; },
+        enter: (g) => { addItem(g, 'wyrm_scale', 4); addItem(g, 'beast_core', 1); bumpRel(g, 'Ya', 4, 3); bumpRel(g, 'Mei Lin', 3, 2); return ['+4 Root-wyrm scales, +1 Murky beast core.', ...learnRecipe(g, 'scale')]; }, // v0.11.293 (P61-A): the scale coat's find
         text: `It dies slowly and it dies ugly, and when it has finished the four of you are sitting on the lip of the split with your backs to the root, breathing like bellows.
 
 Ya is grinning through a mask of sap. Mei Lin has a cut along one cheekbone and has not noticed it yet. Yuki is putting herself to rights, unhurried: her way of declaring a victory.

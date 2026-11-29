@@ -19,7 +19,7 @@
  */
 import { threadsKept } from './threads.js'; // v0.11.286 (owner picks G4-A, WR-a, HP-n)
 import { coilStart, coilSnap, ensureBars, SAVE_VERSION, newGame, yukiAbove, awardXp, realmName, MAX_REALM } from './game.js';
-import { recipeFinds, RECIPE_REMEMBER } from './gear.js'; // v0.11.291 (owner pick P59-A): the recipes, kept as `r:` keys
+import { recipeFinds, RECIPE_REMEMBER, ACT1_RECIPE_IDS } from './gear.js'; // v0.11.291 (owner pick P59-A): the recipes, kept as `r:` keys
 import { COL_GROUPS, colGroupsOpen } from '../story/meridians.js'; // v0.11.227 (KA1, KL-x): the meridians a kept realm opens
 import { famTier, FAM } from './tasks.js';
 const isYukiJob = (id) => id.startsWith('yuki:'); // v0.11.159 (owner pick NX2, CL): her jobs are not cards; the Coil screen gives her her own line
@@ -111,7 +111,9 @@ export function coilReport(g) {
     const fresh = finds(g).filter((f) => !(c.known || []).includes(f)).length; // P56-A (UI-p): this Coil's own finds, whose power starts next Coil
     const freshR = recipeFinds(g).filter((f) => !(c.known || []).includes(f)).length; // v0.11.291 (P59-A): this Coil's new recipes, made from the next Coil
     const freshI = fresh - freshR;
-    return { n: c.n, why: c.why, gained, known, fresh: freshI, freshR, near: near.slice(0, 3), yuki };
+    const newR = recipeFinds(g).filter((f) => !(c.known || []).includes(f)), isBench = (f) => ACT1_RECIPE_IDS.some((id) => f === `r:${id}`);
+    const benchR = newR.some(isBench), shopR = newR.some((f) => !isBench(f)); // v0.11.293 (P61-A): an Act 1 tier recipe is made at a bench, not the Workshop (review L5: both kinds)
+    return { n: c.n, why: c.why, gained, known, fresh: freshI, freshR, benchR, shopR, near: near.slice(0, 3), yuki };
 }
 
 /* ---------- v0.11.227 (owner pick KA1 + XW-a): the realm kept for a won game ---------- */

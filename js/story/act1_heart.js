@@ -4,6 +4,8 @@
  * Entry 'ht_start' (Day 16). Exit 'rt_start' (Day 19, dawn).
  */
 import { addItem, hasItem, condense, advance, jamesHpMax, d6 } from '../core/game.js';
+import { learnRecipe } from './crafting.js';
+import { FIND } from './crafting_texts.js'; // v0.11.293 (P61 review L3) // v0.11.293 (owner picks P61-A + D1): the shard charm's find
 import { eatBest, pantry, foodCount, set, byForm, byDay, dayReply, spacedFree } from './common.js'; // v0.11.213 (FQ1, S3): spacedFree
 import { byDayLast } from '../core/lines.js';
 import { storyDay, calStart, dayWord, clockDay } from '../core/calendar.js'; // v0.11.264 (P32-A, L3c): clockDay // v0.11.224 (TX2, TS6): dayWord // v0.11.203 (owner pick T1, TS1): the long calendar (Day 19 is 91) // v0.11.154 (owner pick RV1, Fable's review, L2 CL)
@@ -273,7 +275,7 @@ ${ya(g) ? '"Bugs," says Ya, deeply satisfied, and takes a new grip on her spear.
     },
     ring_won: {
         id: 'ring_won', title: 'Quiet Rooms', art: 'heart_hall', place: `${PIN} — the galleries`,
-        enter: (g) => { g.flags.rings_done = true; addItem(g, 'ship_shard', 1); return ['+1 Hull-shard, out of a shelf the grubs had given up on.']; },
+        enter: (g) => { g.flags.rings_done = true; addItem(g, 'ship_shard', 1); return ['+1 Hull-shard, out of a shelf the grubs had given up on.', ...learnRecipe(g, 'shard')]; }, // v0.11.293 (P61-A): the shard charm's find
         text: (g) => `Afterwards the fourth ring is quiet, and littered with pale pieces of grub. The shelf they were eating had a hollow grown into the wall behind it, and in the hollow stands a cup: plain wood, and older, by the grain, than the wall grown to hold it. A name is burned into its base, in the first script you ever learned.
 
 *Tamsin.*
@@ -723,7 +725,7 @@ ${ya(g) ? 'Ya takes off her hat (she has a hat; you could not say since when) an
     },
     guardian_won: {
         id: 'guardian_won', title: 'The Guardian Falls', art: 'guardian', place: `${PIN} — the heart-chamber`,
-        enter: (g) => { g.flags.guardian = 'won'; addItem(g, 'ship_shard', 2); return ['+2 Hull-shards, out of the guardian\'s broken frame.']; },
+        enter: (g) => { g.flags.guardian = 'won'; addItem(g, 'ship_shard', 2); return ['+2 Hull-shards, out of the guardian\'s broken frame.', ...learnRecipe(g, 'shard', FIND.shardTwo)]; }, // v0.11.293 (P61-A; review L3: plural)
         text: (g) => `It goes down as a tree goes down: slowly, and then all at once, and the chamber floor jumps when it lands.
 
 It lies there a little while with the green still alight in its chest. ${g.flags.guardian_weak ? 'And then, because you sang to it, because some part of it was listening, the broken note changes. It smooths out. For three heartbeats it is the whole lullaby, with every line remembered.' : 'The broken note goes on, softer, and softer again.'}
@@ -783,7 +785,7 @@ ${g.flags.regrow_idea ? 'A heart can be cut out. A heart can be put back. On the
     },
     heart_core_after: {
         id: 'heart_core_after', title: 'Seed', art: 'seed', place: `${PIN} — the heart-chamber`,
-        enter: (g) => { if (!hasItem(g, 'ship_shard')) addItem(g, 'ship_shard', 1); return []; },
+        enter: (g) => { const n = 2 - (g.inventory.ship_shard || 0); if (n > 0) { addItem(g, 'ship_shard', n); return learnRecipe(g, 'shard', n === 2 ? FIND.shardTwo : FIND.shard); } return []; }, // v0.11.293 (P61-A; the review's M2, owner pick SH-t: the seed's spare tops the shards up to 2, was 1 when none was held)
         text: (g) => `As the seed comes up out of the hollow, something lets go through the whole of the tree.
 
 It reaches you through your feet: one slow settling, like a breath held too long and finally let out. Far overhead, dust pours from the cracks in grey curtains. ${g.flags.guardian === 'calmed' ? 'Behind you the moss on the kneeling guardian stirs once, in a wind that is not there.' : ''}

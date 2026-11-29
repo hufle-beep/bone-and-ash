@@ -11,7 +11,7 @@
  * Both new fields are optional, kept by every rewind (`stats`); an old save gets them from game.js archiveFill. Display and records
  * only, except the marks' drain.
  */
-import { RECIPES, RECIPE_IDS, recipeLearned, recipeKnown, hasGear } from './gear.js'; // v0.11.291 (owner pick P59-A)
+import { RECIPES, RECIPE_IDS, recipeLearned, recipeKnown, hasGear, gradeOf } from './gear.js'; // v0.11.291 (owner pick P59-A)
 import { ARCS, ARC_AT, REGION_DONE, THREAD_MAX, threadsAwake } from './threads.js';
 import { enterHook } from './story.js';
 import { MARK_COUNT, MARK_DRAIN, marksHeld, INSIGHT_KIND, INSIGHT_KINDS, INSIGHT_STEP, insightsHeld, fedCut, insightPart, FED_CUT_MAX, ITEM_CAP, BIG_CAP, atSkillCap, SKILL_MAX_TIER, breakAt, fillHook } from './game.js';
@@ -115,7 +115,7 @@ export function archiveView(g) {
         feats: FEATS.map((f) => ({ name: f.name, got: g.stats?.feats?.[f.k] != null, c: g.stats?.feats?.[f.k] || 0 })), featsOf: FEATS.length,
         mems: memList(g).map((m) => ({ c: Number(m.c) || 0, title: String(m.t || ''), text: String(m.x || ''), what: m.k.map(memLabel).filter(Boolean) })),
         // v0.11.291 (P59-A, UI): the recipes learned: makeable this Coil (known at its start) or from the next; made this Coil; the cost
-        recipes: RECIPE_IDS.filter((id) => recipeLearned(g, id)).map((id) => ({ id, known: recipeKnown(g, id), made: hasGear(g, id), need: Object.entries(RECIPES[id].need), gives: RECIPES[id].gives })), recipesOf: RECIPE_IDS.length,
+        recipes: RECIPE_IDS.filter((id) => recipeLearned(g, id)).map((id) => ({ id, known: recipeKnown(g, id), made: hasGear(g, id), better: !hasGear(g, id) && gradeOf(g, RECIPES[id].slot) > RECIPES[id].grade /* P61-A (CL) */, need: Object.entries(RECIPES[id].need), gives: RECIPES[id].gives })), recipesOf: RECIPE_IDS.length,
     };
 }
 /** The tab's words (UI; Claude's plain words). */
@@ -149,8 +149,9 @@ export const ARCHIVE_TEXT = {
     noMems: 'None yet. The next mark, ending or Insight is kept here.',
     // v0.11.291 (P59-A, UI): bone-work recipes
     recipes: (n, of) => `Recipes: ${n} of ${of}`,
-    recipesNote: 'Learned once, kept every Coil; made at the Workshop from the Coil after one is learned, one piece a slot a Coil. A rewind takes the pieces (Act 1 keeps those made before it began).',
+    recipesNote: 'Learned once, kept every Coil; made at a bench from the Coil after one is learned, one piece a slot a Coil (a better grade replaces the lower). A rewind takes the pieces (Act 1 keeps those made before it began).',
     made: 'made this Coil',
+    better: 'a better piece is held', // v0.11.293 (P61-A, CL)
     makeable: 'can be made',
     recipeNext: 'can be made from the next Coil',
     cost: (parts) => `Costs ${parts.join(', ')}.`,

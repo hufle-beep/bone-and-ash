@@ -1,11 +1,11 @@
 {
- "saved": "2026-11-28",
+ "saved": "2026-11-29",
  "totals": {
   "scenes": 334,
   "words": 38182,
   "variantWords": 159429,
-  "labels": 866,
-  "labelWords": 5896,
+  "labels": 872,
+  "labelWords": 5956,
   "sharedChunks": 769,
   "sharedScenes": 134,
   "reused": 40,
@@ -76,8 +76,8 @@
    "scenes": 60,
    "words": 6789,
    "variantWords": 29407,
-   "labels": 185,
-   "labelWords": 1066,
+   "labels": 188,
+   "labelWords": 1096,
    "sharedScenes": 20,
    "reused": 32,
    "favScenes": 15,
@@ -104,8 +104,8 @@
    "scenes": 47,
    "words": 5997,
    "variantWords": 13622,
-   "labels": 104,
-   "labelWords": 824,
+   "labels": 107,
+   "labelWords": 854,
    "sharedScenes": 25,
    "reused": 0,
    "favScenes": 6,
@@ -347,8 +347,8 @@
    "spacing": 0
   },
   "results": {
-   "lines": 323,
-   "words": 8218,
+   "lines": 326,
+   "words": 8722,
    "dupes": 0,
    "sceneShared": 15,
    "tics": 0,
@@ -377,6 +377,15 @@
   "ym": {
    "lines": 8,
    "words": 272,
+   "dupes": 0,
+   "sceneShared": 0,
+   "tics": 0,
+   "broken": 0,
+   "spacing": 0
+  },
+  "craft": {
+   "lines": 29,
+   "words": 1294,
    "dupes": 0,
    "sceneShared": 0,
    "tics": 0,

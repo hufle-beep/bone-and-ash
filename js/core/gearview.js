@@ -8,7 +8,7 @@ export const GEAR_TEXT = {
     head: 'Gear',
     slot: { weapon: 'Weapon', armour: 'Armour', charm: 'Charm' },
     none: '—',
-    note: 'Bone-work from the Workshop: one piece a slot, made again each Coil (a rewind takes it, though Act 1 keeps what was made before it began; the recipe stays).',
+    note: 'Bone-work from a bench: one piece a slot, a better one replacing the lower, made again each Coil (a rewind takes it, though Act 1 keeps what was made before it began; the recipe stays).',
 };
 /** The James tab's rows: shown once a recipe is learned or a piece held. */
 export function gearView(g) {
@@ -26,5 +26,5 @@ export function recipesHtml(a, T, names, items, esc) {
     if (!a?.recipes?.length) return '';
     const nm = (it) => items[it]?.name || it;
     const cost = (need) => T.cost(need.map(([it, n]) => `${nm(it)} ×${n}${STAND_IN[it] ? ` (${STAND_IN[it].map(nm).join(', ')} counts too)` : ''}`)); // ST-A (SB-d)
-    return `<h2>${esc(T.recipes(a.recipes.length, a.recipesOf))}</h2>\n<p class="note">${esc(T.recipesNote)}</p>\n${a.recipes.map((r) => `<div class="row${r.known ? '' : ' dim'}"><span>${esc(names[r.id] || r.id)}</span><span>${esc(r.made ? T.made : r.known ? T.makeable : T.recipeNext)}</span><span class="sub">${esc(r.gives)}. ${esc(cost(r.need))}</span></div>`).join('\n')}`;
+    return `<h2>${esc(T.recipes(a.recipes.length, a.recipesOf))}</h2>\n<p class="note">${esc(T.recipesNote)}</p>\n${a.recipes.map((r) => `<div class="row${r.known ? '' : ' dim'}"><span>${esc(names[r.id] || r.id)}</span><span>${esc(r.made ? T.made : r.better ? T.better : r.known ? T.makeable : T.recipeNext)}</span><span class="sub">${esc(r.gives)}. ${esc(cost(r.need))}</span></div>`).join('\n')}`;
 }

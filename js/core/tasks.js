@@ -152,7 +152,7 @@ export function deadMenuHub(g, scenes) {
     const hubs = Object.entries(TASK_HUBS).filter(([, cfg]) => (cfg.menus || {})[g.scene] || (cfg.doorMenus || {})[g.scene]).map(([h]) => h);
     if (!hubs.length) return null;
     if (hubs.length === 1) return hubs[0];
-    const back = [...(s.choices || [])].reverse().find((c) => c.to);
+    const back = [...(s.choices || [])].reverse().find((c) => c.to && c.to !== g.scene); // v0.11.293 (P61-A): past the cards that stay in the menu (bl_train's craft cards, appended last)
     let to; try { to = typeof back?.to === 'function' ? back.to(g) : back?.to; } catch { to = null; }
     return hubs.includes(to) ? to : hubs[0];
 }
