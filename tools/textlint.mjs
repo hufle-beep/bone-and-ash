@@ -36,7 +36,7 @@ if (CORPUS && !/^[^-]/.test(argv[argv.indexOf('--corpus') + 1] || '')) { console
 const js = (f) => path.join(ROOT, 'js', f);
 
 const { SCENES } = await import(js('story/prologue.js'));
-const { newGame, ensureBars, TELL_TEXT, SAY_TEXT, FOE_TRAITS } = await import(js('core/game.js'));
+const { newGame, ensureBars, TELL_TEXT, SAY_TEXT, FOE_TRAITS, GEAR_FIGHT_TEXT } = await import(js('core/game.js')); // v0.11.295 (P63 review TG11): GEAR_FIGHT_TEXT
 
 /** The story areas: the scene tables of each file; everything else (the prologue, the Coil, Yuki's path, the one-offs) is 'prologue+shared'. */
 export const AREAS = [['wilds', 'wilds', 'WILDS'], ['ashfall', 'ashfall', 'ASHFALL'], ['fallout', 'act1_fallout', 'FALLOUT'], ['blackroot', 'act1_blackroot', 'BLACKROOT'], ['heart', 'act1_heart', 'HEART'], ['return', 'act1_return', 'RETURN'], ['longforest', 'longforest', 'LONGFOREST']];
@@ -269,7 +269,7 @@ for (const s of Object.values(SCENES)) (s.choices || []).forEach((c0, i) => {
 POOLS.results = resultLines;
 // v0.11.272 (owner pick P40-A, TG6): the fight texts, every string in the three tables but the traits' tags, once each
 { const fl = []; const walk = (v) => { if (typeof v === 'string') fl.push(v); else if (Array.isArray(v)) v.forEach(walk); else if (v && typeof v === 'object') for (const [k, x] of Object.entries(v)) if (k !== 'tag') walk(x); };
-  for (const tbl of [TELL_TEXT, SAY_TEXT, FOE_TRAITS]) walk(tbl); POOLS.fight = [...new Set(fl)]; }
+  for (const tbl of [TELL_TEXT, SAY_TEXT, FOE_TRAITS, GEAR_FIGHT_TEXT /* v0.11.295 (P63 review TG11): the salve's and the Brace's lines */]) walk(tbl); POOLS.fight = [...new Set(fl)]; }
 // v0.11.247 (owner pick P17-A, BW2): the cinder hawks' and the bone-elk's easy and crushing wins (stomp_act1.js: they replace the win screen), each
 // day's text (1st–3rd) by form, the hawks' with Ya away too, as the pool `stomp`: no sample state reaches them (a `lastWin`)
 { const { STOMP } = await import(js('story/power.js')); const st = [];
@@ -287,7 +287,7 @@ POOLS.results = resultLines;
 // v0.11.293 (owner picks P61-A + D1, the cold review's TG3): bone-work's texts (story/crafting_texts.js: the finds, the craft cards' done and
 // fail lines, the notes, the Scout's shed line and bridge), as the pool `craft`: no sample state holds the materials or runs the finds
 { const CT = await import(js('story/crafting_texts.js'));
-  POOLS.craft = [...Object.values(CT.FIND), ...Object.values(CT.CRAFT_DONE), ...Object.values(CT.CRAFT_FAIL), ...Object.values(CT.GEAR_NOTE), CT.SCOUT_SHED, CT.SCALE_BRIDGE]; } // FO_WORKSHOP_TEXT left out: it is fo_workshop's own scene text, already read
+  POOLS.craft = [...Object.values(CT.FIND), ...Object.values(CT.CRAFT_DONE), ...Object.values(CT.CRAFT_FAIL), ...Object.values(CT.GEAR_NOTE), CT.SCOUT_SHED, CT.SCALE_BRIDGE, CT.SALVE_ITEM.note, CT.TRADE.done, CT.TRADE.doneA1 /* v0.11.295 (P63 review TG11) */]; } // FO_WORKSHOP_TEXT left out: it is fo_workshop's own scene text, already read
 // v0.11.239 (owner pick P12-A, RC; p12's measure CR1–CR3): every text, label and pool line the lint reads, as JSON ({ id, t, label }), for the
 // draft check's runs (tools/packet.mjs lintCorpus): a result line by its scene, a pool line as `pool:<name>`; nothing counted or printed
 if (CORPUS) {

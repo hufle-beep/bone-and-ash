@@ -149,7 +149,7 @@ export const ARCHIVE_TEXT = {
     noMems: 'None yet. The next mark, ending or Insight is kept here.',
     // v0.11.291 (P59-A, UI): bone-work recipes
     recipes: (n, of) => `Recipes: ${n} of ${of}`,
-    recipesNote: 'Learned once, kept every Coil; made at a bench from the Coil after one is learned, one piece a slot a Coil (a better grade replaces the lower). A rewind takes the pieces (Act 1 keeps those made before it began).',
+    recipesNote: 'Learned once, kept every Coil; made at a bench from the Coil after one is learned, one piece a slot a Coil (a better grade replaces the lower). A rewind takes the pieces (Act 1 keeps those made before it began). The bracket salve is no piece: two a batch, in the hammerspace.',
     made: 'made this Coil',
     better: 'a better piece is held', // v0.11.293 (P61-A, CL)
     makeable: 'can be made',

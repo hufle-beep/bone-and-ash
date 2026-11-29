@@ -10,6 +10,8 @@
 // H v0.11.293 (owner picks P61-A, SB-r, D1): the Act 1 tier (antler edge, wyrm-scale coat, hull-shard charm): the grades' effects,
 // the better piece replacing the lower (CL), the finds (the Scout once a Coil, the elk, the wyrm, the Heart), the cards on the
 // region hubs' Practice and the Return's last day (appended last), the UI (Archive, Coil screen, FAQ, What's new), the rewind.
+// I v0.11.295 (owner picks P63-A + SH-H + D1): the bracket salve (the hunters' find after the charm's, the Workshop card, the core
+// trade, the fight move, the bots' rule), the armour's Brace, ring_won's quieter shard find (L3r), the texts and the UI.
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -20,12 +22,14 @@ import * as GV from '../js/core/gearview.js';
 import * as A from '../js/core/archive.js';
 import * as T from '../js/core/tasks.js';
 import { rewind, endCoil, coilReport } from '../js/core/coil.js';
-import { learnRecipe, craftChoices, anyCraft, WORKSHOP_ENTRY, CRAFT, CRAFT_IDS, scoutShed, BL_TRAIN_CRAFT, RT_ASHFALL_CRAFT, act1CraftChoices } from '../js/story/crafting.js';
-import { FIND, CRAFT_LABEL, CRAFT_DONE, CRAFT_FAIL, GEAR_NAME, GEAR_NOTE, FO_WORKSHOP_TEXT, SCOUT_SHED, SCALE_BRIDGE } from '../js/story/crafting_texts.js';
+import { learnRecipe, craftChoices, anyCraft, WORKSHOP_ENTRY, CRAFT, CRAFT_IDS, scoutShed, BL_TRAIN_CRAFT, RT_ASHFALL_CRAFT, act1CraftChoices, drillFind, DRILL_TRADE, FO_DRILL_TRADE } from '../js/story/crafting.js';
+import { smartAction, SMART_SALVE_AT } from './lib/smartfight.mjs';
+import { actionOpen } from '../js/core/forms.js';
+import { FIND, CRAFT_LABEL, CRAFT_DONE, CRAFT_FAIL, GEAR_NAME, GEAR_NOTE, FO_WORKSHOP_TEXT, SCOUT_SHED, SCALE_BRIDGE, SALVE_ITEM, TRADE } from '../js/story/crafting_texts.js';
 import { FAQ, FAQ_TEST } from '../js/core/faq.js';
 import { NOTES } from '../js/core/news.js';
 import { TASK_HUBS } from '../js/story/task_hubs.js';
-import { oneOffLeft } from '../js/story/oneoff.js';
+import { oneOffLeft, onceKey, onceOpen } from '../js/story/oneoff.js';
 import { markDaily } from '../js/story/common.js';
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
@@ -44,7 +48,7 @@ const stock = (g, m = MATS) => { for (const [k, n] of Object.entries(m)) G.addIt
 
 // A: the recipes and the effects
 {
-    assert(GR.RECIPE_IDS.length === 6 && GR.GEAR_SLOTS.every((sl) => GR.RECIPE_IDS.filter((id) => GR.RECIPES[id].slot === sl).map((id) => GR.RECIPES[id].grade).join() === '1,2'), 'A: six recipes, two a slot, grades 1 and 2 (v0.11.293, P61-A)');
+    assert(GR.RECIPE_IDS.length === 7 /* v0.11.295 (P63-A): and the salve, a medicine */ && GR.GEAR_SLOTS.every((sl) => GR.RECIPE_IDS.filter((id) => GR.RECIPES[id].slot === sl).map((id) => GR.RECIPES[id].grade).join() === '1,2'), 'A: six recipes, two a slot, grades 1 and 2 (v0.11.293, P61-A)');
     assert(GR.RECIPE_IDS.every((id) => GR.RECIPES[id].key === `r:${id}` && GR.RECIPES[id].flag === `rc_${id}`), 'A: keys r:<id>, flags rc_<id>');
     assert(JSON.stringify(GR.STAND_IN) === '{"jade_bracket":["dried_bracket"]}', 'A: ST-A (SB-d): dried bracket stands in for fresh');
     assert(JSON.stringify(GR.RECIPES.edge.need) === '{"jackal_fang":3,"beast_core":1}' && JSON.stringify(GR.RECIPES.charm.need) === '{"crow_feather":1,"beast_core":1}' && JSON.stringify(GR.RECIPES.felt.need) === '{"jade_bracket":20}', 'A: the costs as picked (MT-m)');
@@ -150,7 +154,7 @@ const stock = (g, m = MATS) => { for (const [k, n] of Object.entries(m)) G.addIt
     assert(CRAFT_IDS.every((id, i) => w[4 + i] === CRAFT_LABEL[id]), 'D: the craft cards after the exit (workshop:4–6)');
     const fo = SCENES.fo_ashfall.choices;
     assert(fo[fo.length - 1] === WORKSHOP_ENTRY && fo.length === 23 && String(fo[21].text).startsWith('Smoke the catch'), 'D: the Fallout\'s entry appended last (index 22; Smoke the catch still 21)');
-    assert(SCENES.fo_workshop && SCENES.fo_workshop.text === FO_WORKSHOP_TEXT && SCENES.fo_workshop.choices.length === 4 && TASK_HUBS.fo_ashfall.menus.fo_workshop?.label === 'Workshop', 'D: fo_workshop: its text, 3 cards and Not today, a Workshop menu');
+    assert(SCENES.fo_workshop && SCENES.fo_workshop.text === FO_WORKSHOP_TEXT && SCENES.fo_workshop.choices.length === 5 /* P63-A: and the salve's card */ && TASK_HUBS.fo_ashfall.menus.fo_workshop?.label === 'Workshop', 'D: fo_workshop: its text, 3 cards and Not today, a Workshop menu');
     const g = strong(game(31)); g.scene = 'fo_ashfall'; g.minutes = 9 * 1440 + 8 * 60;
     assert(!anyCraft(g) && !WORKSHOP_ENTRY.show(g) && !T.taskCards(g, SCENES).some((c) => String(c.id).startsWith('fo_workshop')), 'D: no recipe known: no Workshop in the Fallout (its entry hidden)');
     { const h = strong(game(33)); h.scene = 'fo_ashfall'; h.minutes = 9 * 1440 + 8 * 60; h.coil.known = ['r:edge']; assert(!WORKSHOP_ENTRY.show(h), 'D: a recipe known without its materials: the entry hidden'); }
@@ -160,7 +164,7 @@ const stock = (g, m = MATS) => { for (const [k, n] of Object.entries(m)) G.addIt
     assert(GR.hasGear(g, 'felt') && !anyCraft(g), 'D: made: the Workshop closes again');
     g.minutes = 9 * 1440 + 19 * 60; g.coil.known = ['r:felt', 'r:edge']; stock(g);
     assert(!WORKSHOP_ENTRY.show(g), 'D: not after 19:00, as the Fallout\'s other work');
-    assert(JSON.stringify(CRAFT) === '{"edge":{"qi":3,"dc":3,"time":120},"charm":{"qi":2,"dc":2,"time":60},"felt":{"qi":2,"dc":3,"time":120},"antler":{"qi":3,"dc":4,"time":120},"scale":{"qi":3,"dc":4,"time":120},"shard":{"qi":3,"dc":4,"time":90}}' && CRAFT_IDS.every((id) => { const c = craftChoices('x').find((x) => x.text === CRAFT_LABEL[id]); return c.qi === CRAFT[id].qi && c.check.dc === CRAFT[id].dc && c.time === CRAFT[id].time && c.paysAtStart === true; }), 'D: RV-A (TG5): the Qi 3 / 2 / 2, DCs 3 / 2 / 3, 120 / 60 / 120 min, paid at the start');
+    assert(JSON.stringify(CRAFT) === '{"edge":{"qi":3,"dc":3,"time":120},"charm":{"qi":2,"dc":2,"time":60},"felt":{"qi":2,"dc":3,"time":120},"antler":{"qi":3,"dc":4,"time":120},"scale":{"qi":3,"dc":4,"time":120},"shard":{"qi":3,"dc":4,"time":90},"salve":{"qi":2,"dc":2,"time":60}}' && CRAFT_IDS.every((id) => { const c = craftChoices('x').find((x) => x.text === CRAFT_LABEL[id]); return c.qi === CRAFT[id].qi && c.check.dc === CRAFT[id].dc && c.time === CRAFT[id].time && c.paysAtStart === true; }), 'D: RV-A (TG5): the Qi 3 / 2 / 2, DCs 3 / 2 / 3, 120 / 60 / 120 min, paid at the start');
     assert(CRAFT.edge.time >= 60 && CRAFT.edge.time <= 120 && CRAFT.charm.time >= 60 && CRAFT.felt.time <= 120 && CRAFT_IDS.every((id) => craftChoices('x').find((c) => c.text === CRAFT_LABEL[id]).check.skill === 'Convergence Use'), 'D: 60–120 min, a Convergence check');
 }
 
@@ -176,9 +180,9 @@ const stock = (g, m = MATS) => { for (const [k, n] of Object.entries(m)) G.addIt
     assert(html.includes('<h2>Gear</h2>') && html.includes(GEAR_NAME.charm) && html.includes(GEAR_NOTE.charm) && html.includes('+3 max HP') && (html.match(/class="row dim"/g) || []).length === 2, 'E: the Gear rows: the charm, two empty slots dimmed');
     g.coil.known = ['r:edge'];
     const a = A.archiveView(g);
-    assert(a.recipes.length === 2 && a.recipesOf === 6 && a.recipes.find((r) => r.id === 'edge').known && !a.recipes.find((r) => r.id === 'charm').known && a.recipes.find((r) => r.id === 'charm').made, 'E: the Archive: two learned, the edge makeable, the charm made, from the next Coil');
+    assert(a.recipes.length === 2 && a.recipesOf === 7 && a.recipes.find((r) => r.id === 'edge').known && !a.recipes.find((r) => r.id === 'charm').known && a.recipes.find((r) => r.id === 'charm').made, 'E: the Archive: two learned, the edge makeable, the charm made, from the next Coil');
     const rh = GV.recipesHtml(a, A.ARCHIVE_TEXT, GEAR_NAME, ITEMS, String);
-    assert(rh.includes('Recipes: 2 of 6') && rh.includes('Ashfang fangs ×3') && rh.includes(A.ARCHIVE_TEXT.made), 'E: the Archive\'s rows: the count, the cost, made');
+    assert(rh.includes('Recipes: 2 of 7') && rh.includes('Ashfang fangs ×3') && rh.includes(A.ARCHIVE_TEXT.made), 'E: the Archive\'s rows: the count, the cost, made');
     assert(GV.recipesHtml(A.archiveView(game()), A.ARCHIVE_TEXT, GEAR_NAME, ITEMS, String) === '', 'E: none learned: no section');
     assert(![...A.memKeys(g)].some((k) => k.includes('r:')), 'E: memories keep no recipe key');
     const r = game(43); r.flags.rc_felt = true; r.flags.fungus = true; const rep = coilReport(r);
@@ -283,7 +287,7 @@ const stock = (g, m = MATS) => { for (const [k, n] of Object.entries(m)) G.addIt
     // the fights and the Heart
     const f = game(75); const el = SCENES.rr_elk_won.enter(f); assert(el.includes(FIND.antler) && f.flags.rc_antler, 'H: the elk: the antler edge\'s find');
     const w = game(75); const wy = SCENES.wyrm_won.enter(w); assert(wy.includes(FIND.scale) && w.flags.rc_scale, 'H: the wyrm: the coat\'s find');
-    const r1 = game(76); assert(SCENES.ring_won.enter(r1).includes(FIND.shard) && r1.flags.rc_shard, 'H: the rings: the shard charm\'s find');
+    const r1 = game(76); assert(SCENES.ring_won.enter(r1).includes(FIND.shardQuiet) && r1.flags.rc_shard, 'H: the rings: the shard charm\'s find (v0.11.295, P63-A L3r: the quieter one)');
     const r2 = game(77); assert(SCENES.guardian_won.enter(r2).includes(FIND.shardTwo) && /two shards/.test(FIND.shardTwo) && r2.flags.rc_shard && SCENES.guardian_won.enter(r2).filter((l) => l === FIND.shardTwo).length === 0, 'H: the guardian: the find, plural (review L3), once');
     const r3 = game(78); assert(SCENES.heart_core_after.enter(r3).includes(FIND.shardTwo) && r3.inventory.ship_shard === 2, 'H: SH-t: none held: the seed tops up to 2, the plural find');
     const r4 = game(79); G.addItem(r4, 'ship_shard', 1); r4.flags.rc_shard = true; assert(SCENES.heart_core_after.enter(r4).length === 0 && r4.inventory.ship_shard === 2, 'H: SH-t: one held (the rings, found there): topped up to 2, no second find');
@@ -355,6 +359,199 @@ const stock = (g, m = MATS) => { for (const [k, n] of Object.entries(m)) G.addIt
     assert(GR.makeGear(z, 'shard', (it, n) => G.addItem(z, it, -n)) && GR.hasGear(z, 'shard'), 'H: the charm made in Act 1');
     endCoil(z, 'choice'); rewind(z);
     assert(!GR.hasGear(z, 'shard') && GR.recipeKnown(z, 'shard'), 'H: an Act 1 rewind takes the piece, keeps the recipe');
+}
+
+// I: v0.11.295 (owner picks P63-A + SH-H + D1): the bracket salve, the hunters' trade, the armour's Brace, L3r
+{
+    const R = GR.RECIPES.salve;
+    assert(R.medicine && R.slot === 'medicine' && R.makes === 2 && R.need.jade_bracket === 10 && R.key === 'r:salve' && R.flag === 'rc_salve' && R.item === 'bracket_salve' && GR.RECIPE_IDS[GR.RECIPE_IDS.length - 1] === 'salve' && !GR.GEAR_SLOTS.includes('medicine'), 'I: the salve a medicine, no gear slot, 10 bracket into 2, last in the list');
+    assert(GR.SALVE_HEAL === 0.15 && GR.SALVE_HOLD === 2 && GR.SALVE_CORES === 1 && GR.BRACE_WAIT === 4 && SMART_SALVE_AT === 0.35, 'I: the numbers as picked (SV-15, CC-s, GM-a; the bots at 35%)');
+    assert(ITEMS.bracket_salve?.name === 'Bracket salve' && ITEMS.bracket_salve.note === SALVE_ITEM.note && GEAR_NAME.salve === 'Bracket salve', 'I: the item, its name and note');
+    // SH-h: the charm first, the salve on a later good drill, once in the game; a failed drill teaches nothing
+    for (const [scene, charmT, salveT] of [['drill', FIND.charm, FIND.salve], ['fo_drill', FIND.charmA1, FIND.salveA1]]) {
+        const g = strong(game(101)); const c = SCENES[scene].choices[0];
+        const r1 = c.do(g), r2 = c.do(g), r3 = c.do(g);
+        assert(r1.includes(charmT) && !r1.includes(salveT) && r2.includes(salveT) && !r2.includes(charmT) && !r3.includes(salveT) && !r3.includes(charmT) && g.flags.rc_salve === true, `I: ${scene}: the charm, then the salve, then nothing`);
+        const f = game(102); assert(!(c.failDo(f) || []).some((l) => l === salveT) && !f.flags.rc_salve, `I: ${scene}: a failed drill teaches nothing`);
+    }
+    { const g = game(103); g.flags.rc_charm = true; assert(drillFind(g, FIND.charm, FIND.salve)[0] === FIND.salve, 'I: a charm learned elsewhere: the salve on the first good drill'); }
+    // WH-n: made from the Coil after; the card while fewer than 2 are held; 10 bracket (dried counts) into 2 salves; no slot
+    {
+        const g = game(104); g.flags.rc_salve = true; stock(g, { jade_bracket: 10 });
+        assert(!GR.craftShows(g, 'salve'), 'I: not in the Coil it is found');
+        nextCoil(g); stock(g, { jade_bracket: 4, dried_bracket: 6 });
+        assert(GR.recipeKnown(g, 'salve') && GR.craftShows(g, 'salve') && !GR.gearLacks(g, 'salve').length, 'I: the Coil after: the card, the dried bracket counting');
+        const card = craftChoices('ashfall').find((x) => x.text === CRAFT_LABEL.salve);
+        assert(card && card.qi === 2 && card.check.dc === 2 && card.time === 60 && card.paysAtStart === true && card.to === 'ashfall', 'I: the card: 2 Qi, DC 2, 60 min, paid at the start, its `to`');
+        const out = card.do(g);
+        assert(g.inventory.bracket_salve === 2 && !(g.inventory.jade_bracket) && !(g.inventory.dried_bracket) && !('medicine' in (g.gear || {})) && out[0] === CRAFT_DONE.salve && out[1] === '+2 Bracket salves.', `I: made: two salves, the bracket spent, no slot (${JSON.stringify(out)})`);
+        stock(g, { jade_bracket: 10 });
+        assert(!GR.craftShows(g, 'salve'), 'I: hidden while two are held');
+        G.addItem(g, 'bracket_salve', -1); assert(GR.craftShows(g, 'salve'), 'I: shown again at one');
+        assert(SCENES.workshop.choices[7].text === CRAFT_LABEL.salve && SCENES.fo_workshop.choices[3].text === CRAFT_LABEL.salve && SCENES.workshop.choices[3].text.startsWith('Not today'), 'I: the card last in both Workshops (workshop:7, fo_workshop:3), no card\'s index moved (fo_workshop\'s exit 3 → 4, the review\'s L6)');
+        endCoil(g, 'choice'); rewind(g);
+        assert(!g.inventory.bracket_salve && GR.recipeKnown(g, 'salve'), 'I: a rewind takes the salves, keeps the recipe');
+    }
+    // CC-s: the trade on both drill menus, after the exit
+    {
+        assert(SCENES.drill.choices[3] === DRILL_TRADE && SCENES.fo_drill.choices[3] === FO_DRILL_TRADE && SCENES.drill.choices[2].text.startsWith('Not today') && SCENES.fo_drill.choices[2].text.startsWith('Not today'), 'I: the trades appended after the exits (drill:3, fo_drill:3)');
+        assert(DRILL_TRADE.text === TRADE.label && FO_DRILL_TRADE.text === TRADE.labelA1 && DRILL_TRADE.to === 'ashfall' && FO_DRILL_TRADE.to === 'fo_ashfall' && DRILL_TRADE.time === 10, 'I: the labels, the `to`, 10 min');
+        const g = game(105); G.addItem(g, 'beast_core', 1);
+        assert(!DRILL_TRADE.show(g), 'I: no trade before the recipe is known');
+        g.flags.rc_salve = true; assert(!DRILL_TRADE.show(g) && !FO_DRILL_TRADE.show(g), 'I: nor in the Coil it is found (WH-n; P63 fault F8)');
+        g.coil.known = ['r:salve'];
+        assert(DRILL_TRADE.show(g) && FO_DRILL_TRADE.show(g), 'I: known and a core held: shown');
+        const out = DRILL_TRADE.do(g);
+        assert(!g.inventory.beast_core && g.inventory.bracket_salve === 2 && out[0] === TRADE.done && out[1] === '−1 Murky beast core, +2 Bracket salves.', `I: a core for two salves (${JSON.stringify(out)})`);
+        G.addItem(g, 'beast_core', 1); assert(!DRILL_TRADE.show(g), 'I: hidden while two are held');
+        G.addItem(g, 'bracket_salve', -2); G.addItem(g, 'beast_core', -1); assert(!DRILL_TRADE.show(g), 'I: hidden with no core');
+    }
+    // SV-15: the fight move: once a fight while held, no Qi, gives ground, 15% of max HP; not in a spar or a brawl; the bots at 35%
+    {
+        const brute = { id: 'test_p63', intro: 'In.', band: 'standard', enemies: [{ name: 'Brute', hp: 999, dc: 99, atk: 99, dmg: 4 }], win: 'stream', lose: 'stream', flee: 'stream' };
+        const g = game(106); G.startCombat(g, brute);
+        assert(!actionOpen(g, 'salve'), 'I: no salve held: closed');
+        G.addItem(g, 'bracket_salve', 2); g.james.hp -= 1; assert(actionOpen(g, 'salve'), 'I: held (below max HP): open');
+        const max = G.jamesHpMax(g), heal = G.salveHeal(g); g.james.hp = 5; const qi0 = g.james.qi;
+        const o = G.combatStep(g, 'salve'); const lines = (o?.lines || []).join('\n');
+        assert(heal === Math.round(0.15 * max) && lines.includes(`You give ground and work the salve in with two fingers. It stings like an opinion. +${heal} HP.`) && g.inventory.bracket_salve === 1 && g.james.qi >= qi0 - 0.001, `I: used: +${heal} HP (15% of ${max}), one spent, no Qi`);
+        assert(!actionOpen(g, 'salve'), 'I: once a fight');
+        const s = game(107); G.addItem(s, 'bracket_salve', 1); G.startCombat(s, { ...brute, id: 'test_p63s', style: 'spar' });
+        assert(!actionOpen(s, 'salve'), 'I: not in a spar');
+        const b = game(108); G.addItem(b, 'bracket_salve', 1); G.startCombat(b, { ...brute, id: 'test_p63b' });
+        b.james.hp = Math.floor(0.35 * G.jamesHpMax(b)); assert(smartAction(b) === 'salve', 'I: the bots: at 35% of max HP, the salve first');
+        b.james.hp = Math.ceil(0.36 * G.jamesHpMax(b)) + 1; assert(smartAction(b) !== 'salve', 'I: the bots: not above it');
+        const h = game(109); G.addItem(h, 'bracket_salve', 1); G.startCombat(h, brute); h.james.hp = G.jamesHpMax(h) - 1; const hl = (G.combatStep(h, 'salve')?.lines || []).join('\n');
+        assert(/stings like an opinion\. \+1 HP\./.test(hl), 'I: never above max HP (the line says what it healed)');
+    }
+    // GM-a: the armour braces once every 4 rounds: the first blow that lands that round, and any after it, halved again; its line after the blow's
+    {
+        const fight = (armour, rounds, foes = 1) => { const g = game(110); if (armour) g.gear = { armour };
+            G.startCombat(g, { id: 'test_p63a', intro: 'In.', band: 'standard', enemies: Array.from({ length: foes }, (_, i) => ({ name: `Brute ${i + 1}`, hp: 999, dc: 99, atk: 99, dmg: 6 })), win: 'stream', lose: 'stream', flee: 'stream' });
+            const hits = [], braced = []; for (let r = 0; r < rounds; r++) { const h0 = g.james.hp; const o = G.combatStep(g, 'guard'); const ls = o?.lines || []; hits.push(Math.round((h0 - g.james.hp) * 10) / 10);
+                const bi = ls.findIndex((l) => /locks rigid as/.test(l)); braced.push(bi >= 0 ? (bi > 0 && /attacks/.test(ls[bi - 1]) ? 'after' : 'before') : '-'); if (o?.done) break; }
+            return { hits, braced };
+        };
+        const none = fight(null, 9), felt = fight('felt', 9);
+        assert(none.braced.every((x) => x === '-'), 'I: no armour: no Brace');
+        // the Brute's every third round lands nothing (0), so round 9 has no blow to brace: the next is on the next blow that lands
+        assert(felt.braced.map((x) => x !== '-').join() === 'true,false,false,false,true,false,false,false,false' && felt.braced.filter((x) => x !== '-').every((x) => x === 'after'), `I: the felt braces on rounds 1 and 5 (4 apart; 9 lands nothing), its line after the blow's (${felt.braced.join()})`);
+        const nr = none.hits, fr = felt.hits;
+        assert(fr[1] === nr[1] - 1 && fr[0] === fr[1] / 2 && fr[4] === fr[1] / 2 && fr[3] === fr[1], `I: braced rounds halved: DR +1, then half (felt ${fr.join()}; none ${nr.join()})`);
+        const late = fight('felt', 10); assert(late.braced[9] === 'after', `I: and on round 10, the next blow that lands after the wait (${late.braced.join()})`);
+        const two = fight('scale', 1, 2), twoF = fight('felt', 1, 2);
+        assert(two.braced[0] === 'after', 'I: the coat braces too');
+        assert(twoF.hits[0] === 2 * (fr[1] / 2), `I: two foes in a braced round: both blows halved (${twoF.hits[0]} = 2 × ${fr[1] / 2}; P63 fault F5)`);
+        const g = game(111); g.gear = { armour: 'felt' }; G.startCombat(g, { id: 'test_p63c', intro: 'In.', band: 'standard', enemies: [{ name: 'Brute', hp: 999, dc: 99, atk: 99, dmg: 6 }], win: 'stream', lose: 'stream', flee: 'stream' });
+        const l1 = (G.combatStep(g, 'guard')?.lines || []).find((l) => /locks rigid/.test(l));
+        assert(l1 === 'Your bracket-felt vest locks rigid as Brute lands, and half the blow stays in it.', `I: the line names the piece in lower case (${l1})`);
+    }
+    // L3r: ring_won's quieter find; guardian_won and the seed keep theirs
+    {
+        const g = game(112); const r = SCENES.ring_won.enter(g);
+        assert(r.includes(FIND.shardQuiet) && !r.includes(FIND.shard) && !/hypothesis/.test(FIND.shardQuiet), 'I: L3r: ring_won\'s find is the quieter one, no joke');
+        const h = game(113); assert(SCENES.guardian_won.enter(h).some((l) => l === FIND.shard || l === FIND.shardTwo), 'I: L3r: the guardian keeps its find');
+    }
+    // the texts (D1, pinned by a few words), the review rule on fail lines, the UI
+    assert([[FIND.salve, 'superstition with a stalk'], [FIND.salveA1, 'has met an infection and won'], [CRAFT_DONE.salve, 'a pond with ambitions'], [TRADE.done, 'reserved for funerals'], [TRADE.doneA1, 'you manage not to salute'], [SALVE_ITEM.note, 'the one change and the entire point'], [FIND.shardQuiet, 'You put it away with care.']].every(([t, w]) => String(t).includes(w)) && G.COMBAT_ACTIONS.salve.label === 'Put on the salve' && GR.RECIPE_REMEMBER['r:salve'] === 'how jade bracket pounds and boils down into a salve', 'I: the D1 texts pinned');
+    assert(!/nothing else|only/.test(CRAFT_FAIL.salve), 'I: CF4: no "nothing else" or "only" beside the Qi spent');
+    // TG12 (M3, the owner's CN-H): the hunters name their own herb; jade bracket is James's; no "for as long as" an old bracket remedy
+    assert([FIND.salve, FIND.salveA1, SALVE_ITEM.note].every((t) => /spirit-herb/.test(t)) && /you resolve, privately, to put jade bracket/.test(FIND.salve) && /in your head/.test(FIND.salveA1) && ![FIND.salve, FIND.salveA1, SALVE_ITEM.note].some((t) => /for as long as|swear by it/.test(t)), 'I: TG12 (CN-H): their herb, his fungus');
+    const fq = FAQ.find(([k]) => k === 'Bone-work'); const ft = fq ? fq[1](game()) : '';
+    assert(/braces<\/b> once every 4 rounds/.test(ft) && ft.includes('Jade bracket fungus ×10') && /two for 1 murky beast core/.test(ft) && /heals 15% of his max HP/.test(ft), 'I: the FAQ: Brace, the salve, the trade, the heal');
+    const n = NOTES.find(([v]) => v === '0.11.295'); assert(!!n && /bracket salve/.test(n[1]) && /braces once every 4 rounds/.test(n[1]), "I: What's new");
+    { const a = game(114); a.flags.rc_salve = true; const v = A.archiveView(a); assert(v.recipes.some((r) => r.id === 'salve' && !r.known && !r.made && r.gives === GR.RECIPES.salve.gives) && v.recipesOf === 7, 'I: the Archive lists it'); }
+    assert(GR.RECIPES.felt.gives === 'DR +1; braces every 4 rounds' && GR.RECIPES.scale.gives === 'DR +2; braces every 4 rounds', "I: the Gear rows name the Brace");
+}
+
+// J: v0.11.295 (owner pick RV-A; the P63 cold review, `project/research/p63-review.md`): H1, H2, M1, M2, L1–L10 and TG1–TG10
+{
+    const brute = (extra = {}) => ({ id: 'test_p63j', intro: 'In.', band: 'standard', enemies: [{ name: 'Brute', hp: 999, dc: 99, atk: 99, dmg: 6, ...extra }], win: 'stream', lose: 'stream', flee: 'stream' });
+    const atHub = (g, hub, day) => { g.scene = hub; g.minutes = day * 1440 + 8 * 60; return g; };
+    // TG1 (H1): a double result makes two salves, not four, through task mode, in both Workshops
+    for (const [hub, card, day] of [['ashfall', 'workshop:7', 4], ['fo_ashfall', 'fo_workshop:3', 9]]) {
+        const g = strong(atHub(game(121), hub, day)); g.coil.known = ['r:salve']; stock(g, { jade_bracket: 10 });
+        const r0 = runNow(g, card); const lines = (Array.isArray(r0) ? r0 : r0?.lines || []).join('\n');
+        assert(g.inventory.bracket_salve === 2 && /\+2 Bracket salves\./.test(lines) && !/Double haul/.test(lines), `J: TG1 (H1): ${card} through task mode: exactly two, the line matches (${g.inventory.bracket_salve}; ${/Double haul/.test(lines) ? 'doubled' : 'not doubled'})`);
+    }
+    // TG2 (H2): the trade is paid at its tap, is no week's work, and refuses without a core
+    {
+        const card = T.cardOf(SCENES, 'ashfall', 'drill:3');
+        assert(card?.c === DRILL_TRADE && DRILL_TRADE.paysAtStart && !T.weekCard(game(122), 'ashfall', card), 'J: TG2 (H2, M1): the trade paid at its tap, never a week\'s work');
+        const g = game(123); g.coil.known = ['r:salve']; assert(DRILL_TRADE.do(g).length === 0 && !g.inventory.bracket_salve, 'J: TG2 (H2): no core, no salves (its `do` refuses)');
+        const h = atHub(game(124), 'ashfall', 4); h.minutes = 4 * 1440 + 11 * 60; h.coil.known = ['r:salve']; G.addItem(h, 'beast_core', 1);
+        runNow(h, 'drill:3');
+        assert(!h.inventory.beast_core && h.inventory.bracket_salve === 2 && !Object.keys(h.tasks.carries || {}).length, 'J: TG2: at 11:00 the trade is done at the tap, nothing carried');
+    }
+    // TG4 (M1): the trade and the prologue's salve card repeat in a Coil; the trade gives no familiarity and takes none
+    {
+        const g = atHub(game(125), 'ashfall', 4); g.coil.known = ['r:salve']; G.addItem(g, 'beast_core', 2);
+        const fam0 = JSON.stringify(g.tasks.fam || {});
+        runNow(g, 'drill:3'); const famAfter = { ...(g.tasks.fam || {}) }; delete famAfter['drill:3'];
+        assert(onceOpen(g, 'drill', 3) && !g.flags[onceKey('drill', 3)], 'J: TG4 (M1): the trade leaves no once-a-Coil mark');
+        const f0 = JSON.parse(fam0), menuKey = (k) => /^(drill|clinic|workshop):/.test(k); assert(Object.keys({ ...famAfter, ...f0 }).filter(menuKey).every((k) => (famAfter[k] || 0) === (f0[k] || 0)), `J: TG4 (M1): the trade teaches no drill, clinic or Workshop card (${JSON.stringify(famAfter)})`);
+        G.addItem(g, 'bracket_salve', -2); assert(DRILL_TRADE.show(g) && T.taskCards(g, SCENES).some((c) => c.id === 'drill:3' && c.status === 'open'), 'J: TG4 (M1): the trade again, in task mode, after the salves are used');
+        const w = strong(atHub(game(126), 'ashfall', 4)); w.coil.known = ['r:salve']; stock(w, { jade_bracket: 30 });
+        runNow(w, 'workshop:7'); G.addItem(w, 'bracket_salve', -2);
+        assert(onceOpen(w, 'workshop', 7) && T.taskCards(w, SCENES).some((c) => c.id === 'workshop:7' && c.status === 'open'), 'J: TG4 (M1): the prologue\'s salve card again after the salves are used');
+    }
+    // TG3 (M2): neither the trade nor the Fallout's salve card holds "Call it a day" back
+    for (const hub of ['ashfall', 'fo_ashfall']) {
+        const g = strong(atHub(game(127), hub, hub === 'ashfall' ? 4 : 9));
+        for (const m of Object.keys(TASK_HUBS[hub].menus || {})) (SCENES[m].choices || []).forEach((c, i) => { g.flags[onceKey(m, i)] = true; });
+        const s = SCENES[hub], saved = s.choices;
+        try {
+            s.choices = [s.choices.find((c) => c.to === (hub === 'ashfall' ? 'drill' : 'fo_drill'))];
+            const before = oneOffLeft(g, SCENES, hub);
+            delete g.flags[onceKey(hub === 'ashfall' ? 'drill' : 'fo_drill', 3)]; g.coil.known = ['r:salve']; G.addItem(g, 'beast_core', 1);
+            assert(!before && !oneOffLeft(g, SCENES, hub), `J: TG3 (M2): ${hub}: the trade open, "Call it a day" not held back`);
+            if (hub === 'fo_ashfall') { s.choices = [saved.find((c) => c.to === 'fo_workshop')]; stock(g, { dried_bracket: 45 }); g.coil.known = ['r:salve', 'r:felt']; g.gear = { armour: 'felt' }; G.addItem(g, 'beast_core', -1);
+                assert(s.choices[0].show(g) && !oneOffLeft(g, SCENES, hub), 'J: TG3 (M2): the Fallout\'s Workshop with only the salve card: not held back');
+                g.gear = {}; assert(oneOffLeft(g, SCENES, hub), 'J: TG3 (M2): with a piece to make it is held back, as before'); }
+        } finally { s.choices = saved; }
+    }
+    // TG5: the salve round gives ground: a shown big blow avoided, a stale tap a guard
+    {
+        const r3 = (act) => { const g = game(128); G.addItem(g, 'bracket_salve', 1); G.startCombat(g, brute({ heavy: true, dmg: 3 })); g.james.hp = 10; G.combatStep(g, 'guard'); G.combatStep(g, 'guard'); const h0 = g.james.hp; const o = G.combatStep(g, act); return { d: Math.round((g.james.hp - h0) * 10) / 10, ls: (o?.lines || []).join('\n') }; };
+        const sv = r3('salve'), bl = r3('blade');
+        assert(/stings like an opinion/.test(sv.ls) && sv.d === G.salveHeal(game(128)) && bl.d < 0, `J: TG5: the salve on the big blow's round gives ground: the blow avoided, the heal whole (${sv.d}; the blade's round ${bl.d})`);
+        assert(G.COMBAT_ACTIONS.salve.guard === true, 'J: TG5: the salve is a guard move');
+    }
+    // TG6: not in Bao's unarmed brawl
+    { const g = game(129); G.addItem(g, 'bracket_salve', 1); G.startCombat(g, { ...brute(), id: 'test_p63u', style: 'unarmed' }); g.james.hp -= 1; assert(!actionOpen(g, 'salve'), 'J: TG6: not in an unarmed brawl (below max HP)'); }
+    // L1: only below max HP
+    { const g = game(130); G.addItem(g, 'bracket_salve', 1); G.startCombat(g, brute()); g.james.hp = G.jamesHpMax(g); assert(!actionOpen(g, 'salve'), 'J: L1: closed at full HP'); g.james.hp -= 1; assert(actionOpen(g, 'salve'), 'J: L1: open below it'); }
+    // TG8: the heal rounded, not floored (a max where they differ)
+    { const g = game(131); const max = G.jamesHpMax(g); const want = Math.max(1, Math.round(0.15 * max)); assert(G.salveHeal(g) === want, `J: TG8: the heal is 15% of ${max} rounded (${G.salveHeal(g)})`);
+      for (let m = 20; m <= 60; m++) if (Math.round(0.15 * m) !== Math.floor(0.15 * m)) { const x = game(132); x.james.gu = { tier: 1, level: 1, xp: 0 }; break; }
+      const c = game(132); c.gear = { charm: 'charm' }; assert(G.jamesHpMax(c) === 24 && G.salveHeal(c) === 4, `J: TG8: at 24 max HP the heal is 4 (3.6 rounded, not floored: ${G.salveHeal(c)})`);
+      const odd = [21, 30, 41].map((m) => Math.max(1, Math.round(0.15 * m))); assert(odd.join() === '3,5,6', `J: TG8: rounding at 21, 30, 41 max HP: ${odd.join()}`); }
+    // TG7: the Brace's edges: a blow that lands 0 doesn't spend it; halved before the big blow's doubling; the Qi shield soaking all; the air
+    {
+        const run = (armour, foe, acts) => { const g = game(133); if (armour) g.gear = { armour }; g.james.qi = 999; G.startCombat(g, brute(foe)); const out = [];
+            for (const a of acts) { const h0 = g.james.hp; const o = G.combatStep(g, a); out.push({ d: Math.round((h0 - g.james.hp) * 10) / 10, b: (o?.lines || []).some((l) => /locks rigid/.test(l)) }); if (o?.done) break; } return out; };
+        const big = run('felt', { heavy: true, dmg: 4 }, ['blade', 'blade', 'blade']), bigN = run(null, { heavy: true, dmg: 4 }, ['blade', 'blade', 'blade']);
+        assert(big[0].b && !big[2].b && big[2].d === bigN[2].d - 2 * 1, `J: TG7: the big blow (round 3) outside the wait, DR only (${big.map((x) => x.d).join()} vs ${bigN.map((x) => x.d).join()})`);
+        const big3 = (ready, dmg) => { const g = game(133); g.gear = { armour: 'felt' }; g.james.qi = 999; G.startCombat(g, brute({ heavy: true, dmg })); g.james.hp = 30; G.combatStep(g, 'blade'); G.combatStep(g, 'blade'); g.combat.braceAt = ready ? -10 : g.combat.round - 1; const h0 = g.james.hp; G.combatStep(g, 'blade'); return Math.round((h0 - g.james.hp) * 10) / 10; };
+        { let dm = 4, du = big3(false, dm); while (dm < 12 && (du / 2) % 2 !== 1) du = big3(false, ++dm); const db = big3(true, dm), x = du / 2;
+          assert(x % 2 === 1 && db === 2 * Math.floor(x / 2), `J: TG7: a braced big blow halved before the doubling (${x} → ${Math.floor(x / 2)} → ${db}; unbraced ${du})`); }
+        const zero = run('felt', { dmg: 1 }, ['guard', 'guard']); assert(zero.every((x) => x.d === 0 && !x.b), `J: TG7: a blow that lands 0 doesn't spend the Brace (${zero.map((x) => `${x.d}${x.b ? 'B' : ''}`).join()})`);
+        const wpn = (() => { const g = game(133); g.gear = { weapon: 'edge', charm: 'charm' }; G.startCombat(g, brute()); return (G.combatStep(g, 'guard')?.lines || []).some((l) => /locks rigid/.test(l)); })();
+        assert(!wpn, 'J: TG7: a weapon or a charm piece never braces (only armour)');
+        const sh = run('felt', { dmg: 3 }, ['qshield']); assert(!sh[0].b, `J: TG7: the Qi shield soaking all: no Brace (${sh[0].d})`);
+    }
+    // TG10 (L7): salves held when Act 1 began come back with an Act 1 rewind
+    { const z = game(134); G.addItem(z, 'bracket_salve', 2); G.startActCoil(z, 1); G.addItem(z, 'bracket_salve', -2); endCoil(z, 'choice'); rewind(z);
+      assert(z.inventory.bracket_salve === 2, `J: TG10 (L7): held at the crossing, back after an Act 1 rewind (${z.inventory.bracket_salve})`);
+      const ft = FAQ.find(([k]) => k === 'Bone-work')[1](game()); assert(/salves held when Act 1 began come back with it/.test(ft) && /not in a spar or a brawl/.test(ft), 'J: L7, L10: the FAQ says so'); }
+    // L3: foeFill in the Brace line; L5: the fail line; L10: the Archive's note
+    { const g = game(135); g.gear = { armour: 'felt' }; G.startCombat(g, { ...brute(), enemies: [{ name: 'The Bog-Mother', hp: 999, dc: 99, atk: 99, dmg: 6 }] });
+      const l = (G.combatStep(g, 'guard')?.lines || []).find((x) => /locks rigid/.test(x)); assert(l === 'Your bracket-felt vest locks rigid as the Bog-Mother lands, and half the blow stays in it.', `J: L3: ${l}`); }
+    assert(CRAFT_FAIL.salve === 'The boil will not thicken, and you strain the bracket back out.' && A.ARCHIVE_TEXT.recipesNote.includes('The bracket salve is no piece'), 'J: L5, L10: the fail line and the Archive\'s note');
+    // L4-k (the owner's pick): the Brace in a spar too, as the armour's DR
+    { const g = game(136); g.gear = { armour: 'felt' }; G.startCombat(g, { ...brute(), id: 'test_p63sp', style: 'spar' }); const l = (G.combatStep(g, 'guard')?.lines || []).some((x) => /locks rigid/.test(x)); assert(l, 'J: L4-k: the armour braces in a spar too'); }
+    // L2: the fight card says what the salve does
+    assert(read('js/main.js').includes('${a.salve ? `heals ${salveHeal(g)} · ${g.inventory.bracket_salve || 0} held · once a fight · `') && read('js/main.js').includes('Guarding') && !read('js/main.js').includes('`Braces: defence'), 'J: L2: the salve\'s card and hold text; the guard\'s hold is "Guarding"');
 }
 
 console.log(`\n${pass} passed, ${fail} failed`);

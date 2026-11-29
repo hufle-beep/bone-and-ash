@@ -37,6 +37,7 @@ import { installArchive } from '../core/archive.js'; // v0.11.287 (owner pick P5
 import { installOnce } from './oneoff.js';
 import { installRomance } from './romance.js'; // v0.11.249 (owner pick P19-A: TB, RL, AL)
 import { markWalks } from './walks.js'; // v0.11.109 (owner pick MW1)
+import { SALVE_ITEM } from './crafting_texts.js'; // v0.11.295 (owner picks P63-A + SH-H): the salve's name and note
 import { FW, FW2, BT_CLOSER } from './flight_texts.js'; // v0.11.195 (owner picks F1, D1): the lines for a James who can fly
 /** v0.11.131 (XB2, FL; RC2, L5): the great root-kin's line in night_attack_forced, both texts (Fable's MAIN). */
 const NA_TIGER = " Yuki, who was never going to run, gets up. *Good,* says the bond. *I outweigh them. All of them, together.*";
@@ -161,6 +162,7 @@ export const ITEMS = {
     hairpin: { name: 'Wraithbone hairpin', note: 'Finer work than a man lately seen eating raw hare has any right to carry.' },
     jackal_fang: { name: 'Ashfang fangs', note: 'Trophies. Yuki buries them whenever your back is turned.' },
     beast_core: { name: 'Murky beast core', note: 'The locals swallow these to cultivate. You would sooner swallow a battery.' },
+    bracket_salve: { name: SALVE_ITEM.name, note: SALVE_ITEM.note }, // v0.11.295 (owner picks P63-A + SH-H; Fable's, D1)
     ...NEW_ITEMS,
     ...ACT1_ITEMS,
 };

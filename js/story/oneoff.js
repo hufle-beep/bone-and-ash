@@ -20,6 +20,8 @@ export const ONCE_STAGES = { wen_lesson: 2, herb_slopes: 2 };
 /** Doors that stay repeatable (hunts, talks, training, the spring): they never hold "Call it a day" back. */
 const REPEAT_DOORS = new Set(['far_hunt', 'rr_hunt', 'dw_hunt', 'ah_hunt', 'talk_mei', 'talk_ya', 'fo_mei', 'fo_ya_time', 'heart_spring', 'yk_time', 'wen_time', 'mother_time']); // v0.11.137 (TR1, YB): Yuki's daily scene repeats like the talks; v0.11.139 (MW1, MS): Wen's and the mother's too // v0.11.67: bl_train is a menu now (REPEAT_MENUS)
 /** Menus that stay repeatable (foraging, hunting, practice): they never hold "Call it a day" back. */
+/** v0.11.295 (P63 review M2, RV-A): plain menus that hold "Call it a day" back only while a card in them is one-off work (not `repeat`). */
+const REPEAT_ONLY = new Set(['fo_workshop']);
 const REPEAT_MENUS = new Set(['wild_forage', 'wild_hunt', 'wild_train', 'rr_forage', 'dw_forage', 'ah_forage', 'bl_train']); // v0.11.67 (R1): the Blackroot's Practice, a menu since F1
 /** v0.11.156 (owner pick DM1, OM): menus that stay open for practice once their one-off is done; then they never hold "Call it a day" back. */
 const PRACTICE_MENUS = { rt_hunters: (g) => !!g.flags.a1_militia };
@@ -30,7 +32,7 @@ const DAY_DONE = { fo_palisade: 'a1_palisade', fo_drill: 'a1_drill', fo_clinic: 
 export const EVENING_HOUR = { wilds: 15, ashfall: 16, fo_ashfall: 16, rr_hub: 16, dw_hub: 16, ah_hub: 16, heart_hub: 16, rt_ashfall: 15 };
 
 export const onceKey = (scene, i) => `oo:${scene}#${i}`;
-const isWork = (c) => !!c && (!!c.check || c.time != null);
+const isWork = (c) => !!c && !c.repeat && (!!c.check || c.time != null); // v0.11.295 (P63 review M1, M2; RV-A): `repeat` (the salve's card, the hunters' trade): never once a Coil, never work left
 /** Is this menu choice still open this Coil? (always in Story Mode) */
 export const onceOpen = (g, scene, i) => !ONCE_MENUS.has(scene) || !g.flags[onceKey(scene, i)];
 /** Visits left this Coil to a staged door scene. */
@@ -69,7 +71,7 @@ export function oneOffLeft(g, scenes, hubId) {
         if (DAY_DONE[c.to] && !daily(DAY_DONE[c.to])(g)) continue; // v0.11.156 (RV1, CD): one card from it today, as when the menu closed for the day
         if (ONCE_MENUS.has(c.to)) { if (scenes[c.to].choices.some((x, i) => isWork(x) && onceOpen(g, c.to, i) && shows(x))) return true; continue; }
         if ((cfg.doorMenus || {})[c.to]) { if (scenes[c.to].choices.some((x) => typeof x.to === 'string' && x.to !== hubId && shows(x))) return true; continue; }
-        if (menus[c.to]) { if (!REPEAT_MENUS.has(c.to) && !(PRACTICE_MENUS[c.to] && PRACTICE_MENUS[c.to](g))) return true; continue; }
+        if (menus[c.to]) { if (!REPEAT_MENUS.has(c.to) && !(PRACTICE_MENUS[c.to] && PRACTICE_MENUS[c.to](g)) && !(REPEAT_ONLY.has(c.to) && !scenes[c.to].choices.some((x) => isWork(x) && shows(x)))) return true; continue; } // v0.11.295 (P63 review M2): a menu whose open cards all repeat (the Fallout's Workshop with only the salve) holds nothing back
         if (REPEAT_DOORS.has(c.to)) continue;
         return true; // a one-time door, or a story stop leading on
     }

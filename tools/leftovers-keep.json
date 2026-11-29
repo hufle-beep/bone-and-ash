@@ -11,8 +11,7 @@
     },
     "testOnly": {
       "setDryClone": "test hook: the lean = full copy comparison in tests/tasks.test.mjs",
-      "START_SCENE": "the first scene, exported for the tests",
-      "taskState": "test accessor: tests/tasks.test.mjs reads familiarity and the queue through it"
+      "START_SCENE": "the first scene, exported for the tests"
     },
     "choices": {
       "meridians#2": "Incremental Mode runs the meridian work as Meditate cards (js/core/meditate.js), never as a choice on the screen (meridians#0 and #1, pri and col, are now seen by the bots; off the list in v0.11.46)",
@@ -40,7 +39,6 @@
       "mei_vow": "story memory: set on a player choice or a find, nothing reads it yet (for Act 2 or later; owner 2026-11-07, v0.11.23)",
       "mother_vow": "story memory: set on a player choice or a find, nothing reads it yet (for Act 2 or later; owner 2026-11-07, v0.11.23)",
       "ship_glyph": "story memory: set on a player choice or a find, nothing reads it yet (for Act 2 or later; owner 2026-11-07, v0.11.23)",
-      "told_hearth": "story memory: set on a player choice or a find, nothing reads it yet (for Act 2 or later; owner 2026-11-07, v0.11.23)",
       "told_ship": "story memory: set on a player choice or a find, nothing reads it yet (for Act 2 or later; owner 2026-11-07, v0.11.23)",
       "wyrm_bridged": "story memory: set on a player choice or a find, nothing reads it yet (for Act 2 or later; owner 2026-11-07, v0.11.23)",
       "ya_free": "story memory: set on a player choice or a find, nothing reads it yet (for Act 2 or later; owner 2026-11-07, v0.11.23)",

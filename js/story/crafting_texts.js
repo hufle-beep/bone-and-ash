@@ -14,6 +14,9 @@ export const FIND = {
     antler: "Ya has watched the antler vanish into nowhere, and disapproves. \"That's not for keeping, scholar. That's for cutting.\" She tips her spear to show you the point: bone, with a pale strip of antler laid along it, grain running to the tip. Elk grow the stuff to hit other elk, she says. It doesn't chip and it doesn't sulk in the wet. Two tines would face every edge you make. Her people need sinew and a week. You, she supposes, will hum at it, next time you sit down to work.",
     scale: "Ya holds up one of the scales and raps it with her knuckle. It is grey, as wide as a pot lid, and rings like fired clay. \"Four of those, lapped like roof slates, over the parts you'd miss,\" she says. A coat of them once turned a boar's tusk. She does not say whose coat, or how the boar felt about it. Your Convergence runs one thread through the plate and finds no fault to fix, which is irritating. A coat, then, when there is a bench and a few quiet hours.",
     shard: "Somewhere in all this a shard of hull-wood has come into your keeping, and you find you have not put it down. The omnitool gives it a hardness above tool steel and a temperature two degrees over the air's, and offers no reason for either. Your Convergence offers one: the grain is still listening. Wood like this was grown to keep people alive in vacuum. Two pieces, joined and worn against the skin, might be talked into keeping one more. That is a hypothesis. It wants a bench.",
+    salve: /* v0.11.295 (owner picks CN-H + C1): the hunters' method, James's fungus (the review's M3) */ "The drill holds, and afterwards the two white-beards reach a decision about you. The elder sets down a clay pot and a bundle of spirit-herb and lays out the hunters' wound salve as he would a verdict: crushed, boiled until it clings to the spoon, and bound over whatever a hunt has opened. The method is sound; the herb is superstition with a stalk, and you resolve, privately, to put jade bracket in its place. The boy of twelve supplies the measures from behind the elder's elbow, unasked, and is not corrected.", // v0.11.295 (owner picks P63-A + SH-H + D1): the hunters' salve, on a good drill after the charm's
+    salveA1: "The line holds twice running, and Old Hu, having dismissed it, asks leave to instruct you. The hunters' wound salve, he says: spirit-herb pounded in a mortar, simmered thick, and tied over anything that has been bitten, clawed or speared. He recites the measures and has you return them word for word, like an oath. You return them faithfully and change one word in your head: where he says spirit-herb, jade bracket, which unlike the herb has met an infection and won.",
+    shardQuiet: "The omnitool reads the shard unasked, and under its numbers your Convergence hears the grain, awake. Two such pieces, joined and worn, would be a charm. You have one. You put it away with care.", // P63-A (L3r): ring_won's find, under the Tamsin cup
     shardTwo: "Somewhere in all this two shards of hull-wood have come into your keeping, and you find you have not put them down. The omnitool gives them a hardness above tool steel and a temperature two degrees over the air's, and offers no reason for either. Your Convergence offers one: the grain is still listening. Wood like this was grown to keep people alive in vacuum. Two pieces, joined and worn against the skin, might be talked into keeping one more. That is a hypothesis. It wants a bench.", // v0.11.293 (P61 review L3): plural, under the guardian's +2
 };
 export const CRAFT_LABEL = {
@@ -23,6 +26,7 @@ export const CRAFT_LABEL = {
     antler: "Face every bone weapon you sing with bone-elk antler.",
     scale: "Lace root-wyrm scales into a coat, overlapped as Ya showed you.",
     shard: "Sing two hull-shards into one charm and test the hypothesis.",
+    salve: "Pound jade bracket and boil it down into the hunters' salve.", // P63-A (D1)
 };
 export const CRAFT_DONE = {
     edge: 'The fangs seat as you sing and hold when the bone sets, a row of small bad intentions. Every dart, blade and spear you sing comes out toothed. The smith inspects one from his chosen distance and bows.',
@@ -31,6 +35,7 @@ export const CRAFT_DONE = {
     antler: "The antler lies down along the bone as if it had been waiting for the offer, and the join disappears. Whatever you sing from now on comes out with a pale, hard line down its edge; any fang seated there before is crowded out and goes back to being plain bone. Ya's test would be to hit something with it. You concede the method.",
     scale: "Four scales, lapped downward so that rain and tusks both run off, sung fast to a bone lattice no thicker than a fingernail. It weighs less than the lab coat and goes on under it. You look exactly as unarmoured as you did before, which is the design.",
     shard: "The two shards meet and the seam closes by itself; you only suggested it. Against your sternum the charm sits a little warmer than you are, and your pulse, taken twice, has slowed by four beats. Hypothesis supported, sample size one.",
+    salve: "It boils down green and thick, enough for two pots. It smells like a pond with ambitions, which the hunters would call proof.", // P63-A (D1)
 };
 export const CRAFT_FAIL = {
     edge: 'The fangs will not seat; the bone closes crooked around them. You prise them out whole. Only the hours are gone.',
@@ -39,8 +44,12 @@ export const CRAFT_FAIL = {
     antler: "The antler refuses the note and sits on the bone like a guest who will not take off his coat. You lift it away intact, poorer by some hours.",
     scale: "The second row overlaps upward, which is how one builds a gutter. You unpick all of it; the scales are unmarked, and the time is where time goes.",
     shard: "The shards decline to join and lie next to each other, warm and separate. A null result: both keep, and it cost the sitting.",
+    salve: "The boil will not thicken, and you strain the bracket back out." /* P63 review L5: no time named, nothing dried */, // P63-A (D1)
 };
-export const GEAR_NAME = { edge: 'Fang edge', charm: "Hunters' charm", felt: 'Bracket-felt vest', antler: "Antler edge", scale: "Wyrm-scale coat", shard: "Hull-shard charm" };
+export const GEAR_NAME = { edge: 'Fang edge', charm: "Hunters' charm", felt: 'Bracket-felt vest', antler: "Antler edge", scale: "Wyrm-scale coat", shard: "Hull-shard charm", salve: "Bracket salve" };
+/** v0.11.295 (owner picks P63-A + SH-H + D1): the salve in the hammerspace, and the hunters' trade (CC-s: a murky core for two salves). */
+export const SALVE_ITEM = { name: GEAR_NAME.salve, note: "The hunters' method with your fungus in it: jade bracket where the spirit-herb used to go, which is the one change and the entire point." };
+export const TRADE = { label: "Offer the hunters a murky core for two pots of their salve.", done: "The elder white-beard receives the core in both hands and passes it to nobody. Two pots of salve are brought out, wrapped, and presented with a bow of the depth reserved for funerals.", labelA1: "Trade Old Hu one murky beast core against two salves.", doneA1: "Old Hu weighs the core on his palm, closes his hand, and names it a debt of Ashfall's hunters. He hands over the two salves himself, at attention; you manage not to salute." };
 export const GEAR_NOTE = {
     edge: 'Jackal teeth, set in bone. The smith approves, from the farthest corner of the room.',
     charm: 'A feather and a core on a cord. You are not superstitious. You are wearing it.',

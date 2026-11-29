@@ -8,10 +8,10 @@
  *    card can be taken), shown from the Coil after the recipe is learned (WH-n) while its slot is empty this Coil, and only while the
  *    materials are held (a locked card is hidden, story.js choiceOpen). A Convergence check, Qi and time; a failure costs the time only.
  */
-import { addItem } from '../core/game.js';
+import { addItem, combatHooks } from '../core/game.js';
 import { hour } from './common.js';
-import { RECIPES, ACT1_RECIPE_IDS, recipeLearned, craftShows, gearLacks, makeGear } from '../core/gear.js';
-import { FIND, CRAFT_LABEL, CRAFT_DONE, CRAFT_FAIL, SCOUT_SHED, SCALE_BRIDGE } from './crafting_texts.js';
+import { RECIPES, ACT1_RECIPE_IDS, recipeLearned, recipeKnown, craftShows, gearLacks, makeGear, salvesHeld, SALVE_HOLD, SALVE_CORES } from '../core/gear.js';
+import { FIND, CRAFT_LABEL, CRAFT_DONE, CRAFT_FAIL, SCOUT_SHED, SCALE_BRIDGE, GEAR_NAME, TRADE } from './crafting_texts.js';
 
 /** A good result's find: the recipe's flag and its text, once in the whole game (else nothing). */
 export function learnRecipe(g, id, text = FIND[id]) {
@@ -28,15 +28,20 @@ export const CRAFT = {
     antler: { qi: 3, dc: 4, time: 120 }, // v0.11.293 (P61-A, WB-t): the Act 1 tier, DC as the Root Road's Scout, Qi and time within RL's
     scale: { qi: 3, dc: 4, time: 120 },
     shard: { qi: 3, dc: 4, time: 90 },
+    salve: { qi: 2, dc: 2, time: 60 }, // v0.11.295 (owner picks P63-A + SH-H): Claude's numbers within RL's 60–120 min, as the charm's
 };
-export const CRAFT_IDS = ['edge', 'charm', 'felt'];
+export const CRAFT_IDS = ['edge', 'charm', 'felt', 'salve']; // P63-A: the salve last, so no card's index moves (fo_workshop's exit moves 3 → 4: an exit keeps no key; the review's L6)
 const craftChoice = (id, to, also = () => true) => ({
     text: CRAFT_LABEL[id],
     show: (g) => craftShows(g, id) && !gearLacks(g, id).length && also(g), // RV-A (M1-s): the materials in `show`, so a card that can't be made isn't work left ("Call it a day")
     qi: CRAFT[id].qi, check: { skill: 'Convergence Use', dc: CRAFT[id].dc }, time: CRAFT[id].time,
-    do: (g) => (makeGear(g, id, (it, n) => addItem(g, it, -n)) ? [CRAFT_DONE[id]] : []),
+    do: (g) => { const r = RECIPES[id], n0 = r.medicine ? (g.inventory?.[r.item] || 0) : 0;
+        if (!makeGear(g, id, (it, n) => addItem(g, it, -n))) return [];
+        const d = r.medicine ? (g.inventory?.[r.item] || 0) - n0 : 0; // P63-A: a medicine's gain line, from what arrived (the review's H1)
+        return [CRAFT_DONE[id], ...(d > 0 ? [`+${d} ${GEAR_NAME[id]}${d === 1 ? '' : 's'}.`] : [])]; },
     failDo: () => [CRAFT_FAIL[id]],
     paysAtStart: true, // RV-A (H1-p): its check, materials and piece at the start, the rest of a week's work carried (tasks.js foodCard)
+    ...(RECIPES[id].medicine ? { repeat: true } : {}), // v0.11.295 (P63 review M1, M2; RV-A): the salve's card repeats (no once-a-Coil rule), and is never work left
     to,
 });
 /** The three craft cards for a Workshop whose exit leads to `to`. */
@@ -65,9 +70,30 @@ export function scoutShed(g) {
     if (a.length && b.length) b[0] = `${SCALE_BRIDGE} ${b[0]}`; // v0.11.293 (P61 review L2): the two finds together, joined by the reviewer's bridge
     return [SCOUT_SHED, '+2 Bone-elk antler, +4 Root-wyrm scales.', ...a, ...b];
 }
+/**
+ * v0.11.295 (owner picks P63-A + SH-H; `claude/p63-options.md`, `claude/p63-home-options.md`): the hunters' salve.
+ *  - The find (SH-h): a second find on a good drill (the prologue's `drill:0`, the Fallout's `fo_drill:0`, Old Hu's words), once the
+ *    charm's was already found there: the charm first, the salve on a later good drill. Once in the whole game, as every find.
+ *  - The card: the Workshops' craft cards (`salve` in CRAFT_IDS), from the Coil after, while fewer than SALVE_HOLD salves are held.
+ *  - The trade (CC-s): on both drill menus, appended after the exit (no index moves): a murky core for two salves, from the Coil after
+ *    the find, while a core is held and fewer than SALVE_HOLD salves.
+ */
+export const drillFind = (g, charmText, salveText) => { const c = learnRecipe(g, 'charm', charmText); return c.length ? c : learnRecipe(g, 'salve', salveText); };
+const tradeChoice = (label, done, to) => ({
+    text: label,
+    show: (g) => recipeKnown(g, 'salve') && (g.inventory?.beast_core || 0) >= SALVE_CORES && salvesHeld(g) < SALVE_HOLD,
+    time: 10, paysAtStart: true, repeat: true, noWeek: true, noLearn: true, // v0.11.295 (P63 review H2, M1, M2; RV-A): paid at the tap; repeats; no week's work; no familiarity (`noLearn`: not the older `noFam`, which keeps a chore's time)
+    do: (g) => { if ((g.inventory?.beast_core || 0) < SALVE_CORES) return []; addItem(g, 'beast_core', -SALVE_CORES); addItem(g, 'bracket_salve', 2); return [done, `−${SALVE_CORES} Murky beast core, +2 ${GEAR_NAME.salve}s.`]; },
+    to,
+});
+export const DRILL_TRADE = tradeChoice(TRADE.label, TRADE.done, 'ashfall');
+export const FO_DRILL_TRADE = tradeChoice(TRADE.labelA1, TRADE.doneA1, 'fo_ashfall');
 export const BL_TRAIN_CRAFT = act1CraftChoices('bl_train');
 export const RT_ASHFALL_CRAFT = act1CraftChoices('rt_ashfall', (g) => hour(g) < 19);
 export function installCrafting(scenes) {
+    combatHooks.pieceName = (id) => (GEAR_NAME[id] || id).toLowerCase(); // P63-A (GM-a): the Brace line's armour
+    if (scenes.drill && !scenes.drill.choices.includes(DRILL_TRADE)) scenes.drill.choices.push(DRILL_TRADE);
+    if (scenes.fo_drill && !scenes.fo_drill.choices.includes(FO_DRILL_TRADE)) scenes.fo_drill.choices.push(FO_DRILL_TRADE);
     if (scenes.fo_ashfall && scenes.fo_workshop && !scenes.fo_ashfall.choices.includes(WORKSHOP_ENTRY)) scenes.fo_ashfall.choices.push(WORKSHOP_ENTRY);
     if (scenes.bl_train && !scenes.bl_train.choices.includes(BL_TRAIN_CRAFT[0])) scenes.bl_train.choices.push(...BL_TRAIN_CRAFT);
     if (scenes.rt_ashfall && !scenes.rt_ashfall.choices.includes(RT_ASHFALL_CRAFT[0])) scenes.rt_ashfall.choices.push(...RT_ASHFALL_CRAFT);

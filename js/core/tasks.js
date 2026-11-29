@@ -380,13 +380,14 @@ function collapse(g, scenes, hubId) {
 
 export function learn(g, scenes, hubId, card, id, gain) {
     const t = st(g);
+    if (card.c?.noLearn) return; // v0.11.295 (P63 review M1, RV-A): the hunters' trade teaches nothing and learns nothing
     t.fam[id] = r1((t.fam[id] || 0) + gain);
     if (card.menu) {
-        (scenes[card.menu].choices || []).forEach((c, i) => { const o = `${card.menu}:${i}`; if (o !== id && hasWork(c)) t.fam[o] = r1((t.fam[o] || 0) + gain * TRANSFER); });
+        (scenes[card.menu].choices || []).forEach((c, i) => { const o = `${card.menu}:${i}`; if (o !== id && hasWork(c) && !c.noLearn) t.fam[o] = r1((t.fam[o] || 0) + gain * TRANSFER); });
     }
     if (card.drill) {
         const cfg = TASK_HUBS[hubId];
-        for (const menu of Object.keys(cfg.menus || {})) (scenes[menu].choices || []).forEach((c, i) => { const o = `${menu}:${i}`; if (o !== id && hasWork(c) && menu !== card.menu) t.fam[o] = r1((t.fam[o] || 0) + DRILL_SHARE); });
+        for (const menu of Object.keys(cfg.menus || {})) (scenes[menu].choices || []).forEach((c, i) => { const o = `${menu}:${i}`; if (o !== id && hasWork(c) && !c.noLearn && menu !== card.menu) t.fam[o] = r1((t.fam[o] || 0) + DRILL_SHARE); });
     }
 }
 
@@ -458,15 +459,16 @@ function workResult(g, scenes, hubId, card, id, { lines = [], mins = 0, total = 
     const haul = (gained) => { if (hm > 1 && gained.length) lines.push(`${HAUL_TEXT} ${gained.map(([i, d]) => `+${d} ${itemNames[i]?.name || i}`).join(', ')}.`); };
     if (success && c.do) {
         const before = { ...g.inventory };
-        if (band === 'double' || hm > 1) setLootMult((band === 'double' ? 2 : 1) * hm);
+        const dbl = band === 'double' && !c.paysAtStart; // v0.11.295 (P63 review H1, RV-A): a card paid at its start (bone-work, the trade) makes what it makes: no double haul
+        if (dbl || hm > 1) setLootMult((dbl ? 2 : 1) * hm);
         let out = [];
         try { out = asOn(() => gainAt(String(id), () => c.do(g, roll))) || []; } finally { setLootMult(1); } // v0.11.249 (P19-A RV, GT1c): the gains keyed by the card
-        lines.push(...(band === 'partial' ? keepReplies(out) : out)); // a partial lists only what it keeps; v0.11.69 (P1): its reply sentences stay
+        lines.push(...(band === 'partial' && !c.paysAtStart ? keepReplies(out) : out)); // a partial lists only what it keeps; v0.11.69 (P1): its reply sentences stay
         const gained = Object.keys(g.inventory).map((i) => [i, (g.inventory[i] || 0) - (before[i] || 0)]).filter(([, d]) => d > 0);
-        if (band === 'partial') {
+        if (band === 'partial' && !c.paysAtStart) { // v0.11.295 (P63 review H1): a card paid at its start makes what it makes, no thin haul either
             const kept = gained.map(([i, d]) => { const keep = Math.max(1, Math.floor(d * ratio)); if (keep < d) addItem(g, i, keep - d); return [i, keep]; }).filter(([, d]) => d > 0);
             lines.push(kept.length ? `A thin haul — you keep: ${kept.map(([i, d]) => `+${d} ${itemNames[i]?.name || i}`).join(', ')}.` : 'A thin haul — nothing worth keeping.');
-        } else if (band === 'double' && gained.length) lines.push(`Double haul — in total: ${gained.map(([i, d]) => `+${d} ${itemNames[i]?.name || i}`).join(', ')}.`);
+        } else if (dbl && gained.length) lines.push(`Double haul — in total: ${gained.map(([i, d]) => `+${d} ${itemNames[i]?.name || i}`).join(', ')}.`);
         else haul(gained);
     } else if (!success && c.failDo) {
         const hp0 = g.james.hp, before = { ...g.inventory };
@@ -839,7 +841,7 @@ export const CAMP_RUN = { on: false };
 /** Does the day's routine run on this hub now: a stay, or a camp while its plan runs. */
 const routineHub = (g, hubId) => weekHub(g, hubId) || (CAMP_RUN.on && CAMP_HUBS.has(hubId));
 /** Is this card a week's card here (S1)? */
-export const weekCard = (g, hubId, card) => !!card && card.kind === 'work' && !!card.menu && !!TASK_HUBS[hubId]?.menus?.[card.menu] && weekHub(g, hubId);
+export const weekCard = (g, hubId, card) => !!card && card.kind === 'work' && !card.c?.noWeek /* v0.11.295 (P63 review M1, RV-A): the hunters' trade */ && !!card.menu && !!TASK_HUBS[hubId]?.menus?.[card.menu] && weekHub(g, hubId);
 /** The waking day (the night to 05:00 belongs to the day before; 04:00 until v0.11.263, P31-A K2). */
 export const workDay = (g) => Math.floor(((g.minutes || 0) - NIGHT_TO * 60) / 1440);
 /** Minutes left today for a week's work: to the hub's evening hour. */

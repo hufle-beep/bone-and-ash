@@ -5,6 +5,8 @@
  */
 
 export const R = (tier, level) => 10 * (tier - 1) + level;
+/** v0.11.295 (P63 review L1): James's max HP, set by game.js (no import: game.js imports this file). */
+export const HP_HOOK = { max: null };
 export const FORM_LINES = {
     ranged: { label: 'Ranged', forms: [
         { id: 'needle', at: R(1, 1), name: 'needle' },
@@ -60,7 +62,7 @@ export const rankLabel = tl;
 /* ---- fights: which actions show, and what they are called ---- */
 const best = (g, line) => lineState(g, line).now?.id;
 /** v0.11.4: the spear and the spike field (the name is from when they existed only in Incremental Mode, not Story Mode). */
-export const INC_ONLY_ACTIONS = new Set(['spear', 'spikes', 'flail', 'strike', 'throw', 'cover', 'remark']); // v0.11.82: and the unarmed brawl's three; v0.11.107 (NK1): the flail; v0.11.114 (PA2): Say something
+export const INC_ONLY_ACTIONS = new Set(['spear', 'spikes', 'flail', 'strike', 'throw', 'cover', 'remark', 'salve']); // v0.11.82: and the unarmed brawl's three; v0.11.107 (NK1): the flail; v0.11.114 (PA2): Say something; v0.11.295 (P63-A): the salve (open only while held, below)
 /** v0.11.82 (owner pick B1): a fight's style. 'unarmed' (Bao's brawl): only the three unarmed actions; 'spar' (Ya's brawl):
  *  only the sung weapon (blade, spear) and guard; no style: every bone action as before. */
 export const UNARMED_ACTIONS = new Set(['strike', 'throw', 'cover']);
@@ -69,6 +71,7 @@ export const fightStyle = (g) => g?.combat?.style || null;
 export function actionOpen(g, id) {
     if (id === 'remark') return !!g?.combat?.enemies?.some((e) => e.postures); // v0.11.114 (owner pick PA2, SS): in a fight with a foe that postures
     const st = fightStyle(g);
+    if (id === 'salve') return !st && (g?.inventory?.bracket_salve || 0) > 0 && !g?.combat?.salved && !(HP_HOOK.max && g.james && g.james.hp >= HP_HOOK.max(g)); // v0.11.295 (P63-A, SV-15): once a fight while one is held; not in a spar or a brawl; (the review's L1) only below max HP
     if (st === 'unarmed') return UNARMED_ACTIONS.has(id);
     if (UNARMED_ACTIONS.has(id)) return false;
     if (st === 'spar' && !SPAR_ACTIONS.has(id)) return false;

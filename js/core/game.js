@@ -5,8 +5,8 @@
  * open collateral Qi. New for a game without a narrator: every check is value ÷ DC (no dice; value + d6 until v0.9.3 / v0.11.45).
  * Pure — no DOM. The UI (main.js) and the tests drive it.
  */
-import { actionOpen, actionLabel, fragileKnife, knifeSwings, lineState, FORM_LINES, hasForm, fightStyle, cuRank } from './forms.js';
-import { gearDmg, gearDr, gearHp } from './gear.js'; // v0.11.291 (owner pick P59-A): the bone-work pieces' effects
+import { actionOpen, actionLabel, fragileKnife, knifeSwings, lineState, FORM_LINES, hasForm, fightStyle, cuRank, HP_HOOK } from './forms.js';
+import { gearDmg, gearDr, gearHp, gearOf, SALVE_HEAL, BRACE_WAIT } from './gear.js'; // v0.11.291 (owner pick P59-A): the bone-work pieces' effects
 /** v0.11.4: how far along a form line James is (0 = its first form, −1 = none yet). */
 const formStep = (g, line) => { const n = lineState(g, line).now; return n ? FORM_LINES[line].forms.findIndex((f) => f.id === n.id) : -1; };
 import {
@@ -1080,7 +1080,15 @@ export const COMBAT_ACTIONS = {
     cover: { id: 'cover', label: 'Cover up and circle', skill: 'GU', qi: 0, dmg: [0, 0], dcMod: -1, guard: true, unarmed: true },
     // v0.11.114 (owner pick PA2, SS; research.md #132): against people who posture; no check, no Qi (forms.js actionOpen). Label Fable's.
     remark: { id: 'remark', label: 'Say something', skill: 'GU', qi: 0, dmg: [0, 0], dcMod: 0, remark: true },
+    // v0.11.295 (owner picks P63-A + SH-H, SV-15): the bracket salve, once a fight while one is held (forms.js actionOpen); no check, no Qi;
+    // James gives ground that round (guard) and heals SALVE_HEAL of his max HP. Label Fable's (D1).
+    salve: { id: 'salve', label: "Put on the salve", skill: 'GU', qi: 0, dmg: [0, 0], dcMod: -1, guard: true, salve: true },
 };
+/** v0.11.295 (P63-A; Fable's, D1): the salve's and the armour's Brace lines. */
+export const GEAR_FIGHT_TEXT = { salve: "You give ground and work the salve in with two fingers. It stings like an opinion. +{n} HP.", brace: "Your {piece} locks rigid as {foe} lands, and half the blow stays in it." };
+/** The salve's heal now (whole HP). */
+export const salveHeal = (g) => Math.max(1, Math.round(SALVE_HEAL * jamesHpMax(g)));
+HP_HOOK.max = (g) => jamesHpMax(g); // v0.11.295 (P63 review L1): the salve opens only below max HP (forms.js actionOpen)
 /** v0.11.82: what a closed action becomes: in a brawl a strike (guard: cover), in a spar the blade (guard stays), else guard. */
 export function fightAction(g, id) {
     if (actionOpen(g, id)) return id;
@@ -1099,7 +1107,7 @@ function dmgRoll(g, [lo, hi]) {
 }
 
 /** Story-layer hooks: `before(g, enc)` may adjust an encounter (Long Forest scaling, posture text, degree). */
-export const combatHooks = { before: null, lose: null, steal: null }; // v0.11.113 (DA1, CS): steal(g) → a food item id the hammerspace holds, or null (story/common.js)
+export const combatHooks = { before: null, lose: null, steal: null, pieceName: null }; // v0.11.113 (DA1, CS): steal(g) → a food item id the hammerspace holds, or null (story/common.js); v0.11.295 (P63-A): pieceName(id) → the armour's name in the Brace line (story/crafting.js)
 /** Fights against people (v0.9.7): losing them keeps their written branches. Every other fight is a beast. */
 export const PEOPLE_FIGHTS = new Set(['gao', 'collectors', 'arson', 'ya_brawl', 'rt_brawl', 'elder', 'sect_watcher', 'lf_rogue', 'lf_bandits']); // v0.11.81 (T1): the Tan brothers too
 /** v0.11.114 (owner pick PA2, PT + SP; research.md #132): people posture every TELL_EVERY rounds, shown a round early, from the
@@ -1402,7 +1410,12 @@ function stepNoDice(g, actionId, targetIdx) {
         if (act.keeps === 'spear' && !c.spearFormed) { c.spearFormed = true; lines.push('A long white shaft grows out of your fist and keeps growing: a bone spear.'); }
         if (act.keeps === 'flail' && !c.flailFormed) { c.flailFormed = true; lines.push(FLAIL_SUNG); } // v0.11.107 (NK1)
         if (airFights(g) && !c.style && AIR_STRIKE_ACTIONS.has(actionId)) c.aloft = true; // v0.11.112 (FF1, AG1): paid for, so thrown from the air (Act 1 on)
-        if (act.guard) {
+        if (act.salve) { // v0.11.295 (P63-A, SV-15): the salve, then the round given ground
+            guard = true; c.salved = true;
+            addItem(g, 'bracket_salve', -1);
+            const before = g.james.hp; g.james.hp = Math.min(jamesHpMax(g), g.james.hp + salveHeal(g));
+            lines.push(GEAR_FIGHT_TEXT.salve.replace('{n}', Math.round((g.james.hp - before) * 10) / 10));
+        } else if (act.guard) {
             guard = true;
             lines.push('You give ground, watching for the opening.');
         } else if (act.remark) { // v0.11.114 (PA2, SS): the target if it postures, else the first foe that does
@@ -1503,9 +1516,16 @@ function stepNoDice(g, actionId, targetIdx) {
             if (dmg <= 0) { lines.push(`${e.name} attacks: you defend (${checkText(r)}).`, ...soaked); continue; }
         }
         if (r.ratio >= 0.5) dmg = Math.floor(dmg / 2);
+        let braced = null;
+        const piece = gearOf(g, 'armour'); // v0.11.295 (P63-A, GM-a): an armour piece braces once every BRACE_WAIT rounds: the first blow that lands that round, and any after it, halved again
+        if (piece && dmg > 0 && (c.braceAt == null || c.braceAt === c.round || c.round - c.braceAt >= BRACE_WAIT)) {
+            if (c.braceAt !== c.round) { c.braceAt = c.round; braced = foeFill(GEAR_FIGHT_TEXT.brace.replace('{piece}', (combatHooks.pieceName?.(piece) || piece)), e.name); /* the review's L3: "as the Bog-Mother lands" */ }
+            dmg = Math.floor(dmg / 2);
+        }
         if (big) dmg *= BIG_BLOW;
         g.james.hp = hpAfterBlow(g, dmg); // v0.11.288 (P56 review, L4)
         lines.push(`${e.name} attacks: you defend (${checkText(r)}) — ${r.ratio >= 0.5 ? 'it only half lands' : 'it lands'}: ${dmg} (DR ${jamesDr(g)}).`, ...soaked);
+        if (braced) lines.push(braced); // v0.11.295 (P63-A, GM-a)
         if (big) lines.push(TELL_TEXT.bigLands);
         if (e.thief && !c.stole && dmg > 0 && combatHooks.steal) { const k = combatHooks.steal(g); if (k) { g.inventory[k]--; c.stole = true; lines.push(foeFill(TELL_TEXT.theft, e.name).replace('{item}', itemNames[k]?.name || k)); } } // v0.11.113 (DA1, CS)
     }

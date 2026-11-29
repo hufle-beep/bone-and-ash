@@ -1,0 +1,93 @@
+[
+ {
+  "id": "F1",
+  "file": "js/core/gear.js",
+  "find": "export const SALVE_HEAL = 0.15, SALVE_HOLD = 2, SALVE_CORES = 1;",
+  "replace": "export const SALVE_HEAL = 0.3, SALVE_HOLD = 2, SALVE_CORES = 1;",
+  "note": "the heal at 30%"
+ },
+ {
+  "id": "F2",
+  "file": "js/core/forms.js",
+  "find": "return !st && (g?.inventory?.bracket_salve || 0) > 0 && !g?.combat?.salved;",
+  "replace": "return !st && (g?.inventory?.bracket_salve || 0) > 0;",
+  "note": "the salve more than once a fight"
+ },
+ {
+  "id": "F3",
+  "file": "js/core/forms.js",
+  "find": "return !st && (g?.inventory?.bracket_salve || 0) > 0 && !g?.combat?.salved;",
+  "replace": "return (g?.inventory?.bracket_salve || 0) > 0 && !g?.combat?.salved;",
+  "note": "the salve in a spar"
+ },
+ {
+  "id": "F4",
+  "file": "js/core/game.js",
+  "find": "            guard = true; c.salved = true;\n            addItem(g, 'bracket_salve', -1);",
+  "replace": "            guard = true; c.salved = true;",
+  "note": "the salve not spent"
+ },
+ {
+  "id": "F5",
+  "file": "js/core/game.js",
+  "find": "(c.braceAt == null || c.braceAt === c.round || c.round - c.braceAt >= BRACE_WAIT)",
+  "replace": "(c.braceAt == null || c.round - c.braceAt >= BRACE_WAIT)",
+  "note": "only the first blow of a braced round halved"
+ },
+ {
+  "id": "F6",
+  "file": "js/core/game.js",
+  "find": "(c.braceAt == null || c.braceAt === c.round || c.round - c.braceAt >= BRACE_WAIT)",
+  "replace": "(c.braceAt == null || c.braceAt === c.round || c.round - c.braceAt >= BRACE_WAIT - 1)",
+  "note": "a 3-round wait"
+ },
+ {
+  "id": "F7",
+  "file": "js/story/crafting.js",
+  "find": "return c.length ? c : learnRecipe(g, 'salve', salveText); };",
+  "replace": "return [...c, ...learnRecipe(g, 'salve', salveText)]; };",
+  "note": "both finds on the first good drill"
+ },
+ {
+  "id": "F8",
+  "file": "js/story/crafting.js",
+  "find": "show: (g) => recipeKnown(g, 'salve') && (g.inventory?.beast_core || 0) >= SALVE_CORES && salvesHeld(g) < SALVE_HOLD,",
+  "replace": "show: (g) => recipeLearned(g, 'salve') && (g.inventory?.beast_core || 0) >= SALVE_CORES && salvesHeld(g) < SALVE_HOLD,",
+  "note": "the trade in the Coil of the find"
+ },
+ {
+  "id": "F9",
+  "file": "js/core/gear.js",
+  "find": "(RECIPES[id].medicine ? salvesHeld(g) < SALVE_HOLD :",
+  "replace": "(RECIPES[id].medicine ? true :",
+  "note": "the salve card past two held"
+ },
+ {
+  "id": "F10",
+  "file": "tests/lib/smartfight.mjs",
+  "find": "g.james.hp <= SMART_SALVE_AT * jamesHpMax(g)) return 'salve';",
+  "replace": "g.james.hp <= 0.5 * jamesHpMax(g)) return 'salve';",
+  "note": "the bots at 50%"
+ },
+ {
+  "id": "F11",
+  "file": "js/story/act1_heart.js",
+  "find": "...learnRecipe(g, 'shard', FIND.shardQuiet)]",
+  "replace": "...learnRecipe(g, 'shard')]",
+  "note": "L3r undone"
+ },
+ {
+  "id": "F12",
+  "file": "js/story/crafting.js",
+  "find": "    if (scenes.fo_drill && !scenes.fo_drill.choices.includes(FO_DRILL_TRADE)) scenes.fo_drill.choices.push(FO_DRILL_TRADE);\n",
+  "replace": "",
+  "note": "no trade in the Fallout"
+ },
+ {
+  "id": "F13",
+  "file": "js/core/game.js",
+  "find": "        if (braced) lines.push(braced); // v0.11.295 (P63-A, GM-a)",
+  "replace": "",
+  "note": "the Brace silent"
+ }
+]

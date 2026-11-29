@@ -275,7 +275,7 @@ ${ya(g) ? '"Bugs," says Ya, deeply satisfied, and takes a new grip on her spear.
     },
     ring_won: {
         id: 'ring_won', title: 'Quiet Rooms', art: 'heart_hall', place: `${PIN} — the galleries`,
-        enter: (g) => { g.flags.rings_done = true; addItem(g, 'ship_shard', 1); return ['+1 Hull-shard, out of a shelf the grubs had given up on.', ...learnRecipe(g, 'shard')]; }, // v0.11.293 (P61-A): the shard charm's find
+        enter: (g) => { g.flags.rings_done = true; addItem(g, 'ship_shard', 1); return ['+1 Hull-shard, out of a shelf the grubs had given up on.', ...learnRecipe(g, 'shard', FIND.shardQuiet)]; }, // v0.11.293 (P61-A): the shard charm's find; v0.11.295 (P63-A, L3r): its quieter variant, under the Tamsin cup (Fable's, D1)
         text: (g) => `Afterwards the fourth ring is quiet, and littered with pale pieces of grub. The shelf they were eating had a hollow grown into the wall behind it, and in the hollow stands a cup: plain wood, and older, by the grain, than the wall grown to hold it. A name is burned into its base, in the first script you ever learned.
 
 *Tamsin.*

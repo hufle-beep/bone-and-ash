@@ -22,6 +22,9 @@ export function attackReserve(g) {
     return Math.min(cost(g, 'blade'), actionOpen(g, 'dart') ? cost(g, 'dart') : Infinity);
 }
 
+/** v0.11.295 (owner picks P63-A + SH-H, SV-15): the bracket salve at or under this share of max HP, before any other move (measured:
+ *  `claude/p63-options.md`, `project/research/p63-measure.md`; one a Coil was all the bots ever used). */
+export const SMART_SALVE_AT = 0.35;
 /**
  * The smart move (`t`, the round counter, is kept for the callers; the rule doesn't use it):
  * in a brawl a strike (fists cost no Qi; as before, when every move became one); the spike field once while Qi ≥ 6 (kept from the old rule); the Qi shield at or under 35% HP while a foe will still strike this round (S); both only when Qi still pays for an attack after them (`attackReserve`, v0.11.97);
@@ -38,6 +41,7 @@ export function attackReserve(g) {
  * waits for the retune: roadmap section 2). In a spar or a brawl the game turns a move that isn't open there into its own (`fightAction`).
  */
 export function smartAction(g, t = 0) {
+    if (actionOpen(g, 'salve') && g.james.hp > 0 && g.james.hp <= SMART_SALVE_AT * jamesHpMax(g)) return 'salve';
     const a = baseAction(g, t), c = g.combat;
     // v0.11.114 (owner pick PA2, SS): Say something when a foe postures this round (not stunned, staggered or held), while no heavy foe
     // stands (its stance is answered as above; v0.11.267, P35-A CT-C: unless its stance is read, and so postures too) and darts from the air don't already keep the foes off (measured: without that,

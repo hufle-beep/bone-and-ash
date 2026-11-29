@@ -2,7 +2,7 @@
  * Days 5–6 in Ashfall Hamlet (the long route): suppers at Mei Lin's, a free day loop around the village,
  * a night visit shaped by what James did to Gao Feng, and bonuses that pay off when the Sect comes on Day 7.
  */
-import { learnRecipe, craftChoices } from './crafting.js'; // v0.11.291 (owner picks P59-A + D1): bone-work crafting
+import { learnRecipe, craftChoices, drillFind } from './crafting.js'; // v0.11.291 (owner picks P59-A + D1): bone-work crafting
 import { FIND } from './crafting_texts.js';
 import { recipeLearned } from '../core/gear.js';
 import { addItem, hasItem, eat, bumpRel, condense, sleepUntil, advance, d6, awardYukiFightXp, jamesHpMax, nightRest, nightTo, canFly } from '../core/game.js';
@@ -815,7 +815,7 @@ ${g.inventory.jade_bracket ? 'You have jade bracket in the hammerspace. Fifteen 
 
 ${g.flags.militia ? 'They are faster than they were, and they stand differently. That may be the most dangerous thing you have done here.' : 'You are no soldier. You are, however, a man who has just spent several days learning to stay alive against things with more teeth than he has. That much you can teach.'}`,
         choices: [
-            { text: 'Teach them to fight together: shields of bone, spears behind, nobody alone.', check: { skill: 'GU', dc: 3, band: 'challenging' }, time: 150, do: (g) => { g.flags.militia = (g.flags.militia || 0) + 1; bumpRel(g, 'Village', 4, 0); return [DR_DRILL(g), ...learnRecipe(g, 'charm')]; }, failDo: (g) => { bumpRel(g, 'Village', 1, 0); return [DR_DRILL_F(g)]; }, to: 'ashfall' },
+            { text: 'Teach them to fight together: shields of bone, spears behind, nobody alone.', check: { skill: 'GU', dc: 3, band: 'challenging' }, time: 150, do: (g) => { g.flags.militia = (g.flags.militia || 0) + 1; bumpRel(g, 'Village', 4, 0); return [DR_DRILL(g), ...drillFind(g, FIND.charm, FIND.salve)]; /* v0.11.295 (P63-A + SH-H): the salve after the charm */ }, failDo: (g) => { bumpRel(g, 'Village', 1, 0); return [DR_DRILL_F(g)]; }, to: 'ashfall' },
             { text: 'Spar with the best of them, and let Yuki show them what speed looks like.', check: { skill: 'GU', dc: 4 }, time: 120, do: (g) => { bumpRel(g, 'Village', 3, 0); return [DR_SPAR(g), ...awardYukiFightXp(g, 'standard')]; }, failDo: (g) => { g.james.hp -= 2; return [`${DR_DRILL_SPAR_F(g)} −2 HP.`, ...awardYukiFightXp(g, 'standard')]; }, to: 'ashfall' },
             { text: 'Not today. Back to the village.', to: 'ashfall' },
         ],
