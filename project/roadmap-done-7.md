@@ -2,6 +2,12 @@
 
 Started in v0.11.278, when `roadmap-done-6.md` would have passed about 45 KB with this move. Newer than `roadmap-done-6.md` … `roadmap-done.md`. Every line here moved word for word; newest first. Each push that finishes a roadmap line moves it here; a new part past about 45 KB.
 
+## Closed as accepted in v0.11.294 (owner pick P62-A, 2026-11-29 07:15; `claude/p62-options.md`)
+
+- **#55, composting gear at a rewind into a capped bonus** (from `roadmap-2.md` section 4's crafting line): measured in P61 (`project/research/p61-measure.md`): Careful held a piece made that Coil at 31 of 676 rewinds (21 of 395 prologue, 10 of 281 Act 1), all the felt; with 2 points a step, +1 cap (the charm +1 HP a point, up to +3): T3 4.35 → 4.35, the prologue 2.96 → 2.96; it needs a save field. Closed as accepted.
+- **The P60 review's L5:** an old Act 1 save finds Root memory (the Clearing's first sit) only on "The whole game again", since its Act 1 snapshot starts past `meditate1`. Old saves only; the owner starts new games. Closed as accepted.
+- **The P61 review's L6:** a makeable craft card on the Return's last day holds "Call it a day" back, as the palisade does (one-off work left); by design, tested (`tests/crafting.test.mjs` H, TG5). Closed as accepted.
+
 ## Moved in v0.11.285 (word for word; owner picks G3-A, RV-A, 2026-11-27: G3, game UI; each line's closing note under it)
 
 ### From `roadmap-2.md` section 4, step 6's bundle G3
