@@ -39,6 +39,7 @@ export const INSIGHTS = [
     { f: 'ship_found', name: 'The seed-ship' },
     { f: 'log_heard', name: 'The founder\'s crime' },
     { f: 'grove', name: 'The singing grove' },
+    { f: 'stances', name: 'Old footing' }, // v0.11.296 (owner pick P64-A, ST-a1; Fable's name): the first Act 1 Coil's end (coil.js endCoil); no kind: its power is the stances (game.js STANCES)
 ];
 /** The endings, in the story's order: the tribute's (`flags.ending`) and Act 1's (`flags.a1_outcome`). */
 export const ENDINGS = [
@@ -96,7 +97,7 @@ export function installArchive() { enterHook.archive = archiveAt; fillHook.recor
 export function archiveView(g) {
     const known = new Set([...(g.coil?.known || []), ...INSIGHTS.filter((x) => g.flags?.[x.f]).map((x) => x.f)]);
     const held = new Set(g.coil?.known || []); // v0.11.288 (P56-A, WH-n): what counts this Coil; a find of this Coil counts from the next
-    const insights = INSIGHTS.filter((x) => known.has(x.f)).map((x) => ({ name: x.name, line: REMEMBER[x.f] || KNOW_TEXT[x.f] || '', kind: INSIGHT_KIND[x.f], held: held.has(x.f) }));
+    const insights = INSIGHTS.filter((x) => known.has(x.f)).map((x) => ({ name: x.name, line: REMEMBER[x.f] || KNOW_TEXT[x.f] || '', kind: INSIGHT_KIND[x.f] || (x.f === 'stances' ? 'stance' : undefined), held: held.has(x.f), wait: x.f === 'stances' && (g.coil?.act || 0) === 0 })); // the P64 review's L4: in the prologue it waits for Act 1, not the next Coil // v0.11.296 (P64-A): the stances' row
     const power = INSIGHT_KINDS.map((kind) => ({ kind, n: insightsHeld(g, kind), pct: Math.round(100 * INSIGHT_STEP * insightsHeld(g, kind)) })).filter((x) => x.n);
     const bits = (Number(g.stats?.marks) || 0) & 511;
     const marks = ARCS.map((name, i) => ({ name, got: !!(bits & (1 << i)) }));
@@ -126,7 +127,8 @@ export const ARCHIVE_TEXT = {
     // v0.11.288 (P56-A, UI-p): what each Insight gives, and what counts this Coil
     kind: { blow: 'a foe\'s blow', sit: 'Saturation a sit', fed: 'Fed\'s drain', xp: 'skill XP (Yuki\'s share too)' }, // the review's L1: her bond share comes from the same pool
     sign: { blow: '−', sit: '+', fed: '−', xp: '+' },
-    gives: (kind, pct) => `${ARCHIVE_TEXT.sign[kind]}${pct}% ${ARCHIVE_TEXT.kind[kind]}`,
+    gives: (kind, pct) => (kind === 'stance' ? ARCHIVE_TEXT.stance : `${ARCHIVE_TEXT.sign[kind]}${pct}% ${ARCHIVE_TEXT.kind[kind]}`),
+    stance: 'three stances in a fight, from Act 1', // v0.11.296 (P64-A): the stances' Insight has no kind of power
     next: 'counts from the next Coil',
     // the review's L2: the total only with marks held too, the cap only when reached; one rule line, not two
     power: (parts, fedAll, marks = 0, capped = false) => (parts.length ? `This Coil: ${parts.map((x) => ARCHIVE_TEXT.gives(x.kind, x.pct)).join(', ')}.${parts.some((x) => x.kind === 'fed') && marks ? ` With the Coil marks, Fed drains ${fedAll}% slower${capped ? ' (50% at most)' : ''}.` : ''}` : 'None counts yet: each Insight counts from the Coil after the one that found it, and those of a kind add up.'),

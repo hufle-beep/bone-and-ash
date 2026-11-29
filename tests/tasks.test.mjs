@@ -1055,7 +1055,7 @@ for (const [hub, cfg] of Object.entries(TASK_HUBS)) {
       assert(y.stats.foes.test_wolf === 1 && y.stats.weapons.blade === 1, 'MA3: an old save counts from its first fight'); }
     // the cards and the FAQ
     { const { readFileSync } = await import('node:fs'); const main = readFileSync(new URL('../js/main.js', import.meta.url), 'utf8');
-      assert(/a\.guard \|\| a\.remark \|\| a\.qshield \|\| a\.field \? \(c\.adapt\?\.\[id\] \|\| 0\) : fightAdapt\(c, kk\)\) \+ \(a\.unarmed \? unarmedMastery\(g\) : a\.guard \|\| a\.remark \|\| a\.qshield \|\| a\.field \? 0 : weaponMastery\(g, kk\)\)/.test(main), 'MA3: an attack card counts the memory and the familiarity (v0.11.116, WA2: kk, the blade\'s for a needle the song pays for)');
+      assert(/a\.guard \|\| a\.remark \|\| a\.qshield \|\| a\.field \? \(c\.adapt\?\.\[id\] \|\| 0\) : fightAdapt\(c, kk\)\) \+ \(a\.unarmed \? unarmedMastery\(g\) : a\.guard \|\| a\.remark \|\| a\.qshield \|\| a\.field \? 0 : weaponMastery\(g, kk\)( \+ stanceAtk\(g\))?\)/.test(main), 'MA3: an attack card counts the memory and the familiarity (v0.11.116, WA2: kk, the blade\'s for a needle the song pays for)');
       const { FAQ } = await import('../js/core/faq.js'); const fq = FAQ.find(([t]) => t === 'Fights')[1]();
       assert(/counts as <b>foes remembered<\/b>: \+0\.5/.test(fq) && /toward <b>weapon familiarity<\/b> with that move: \+0\.5 to hit with it for every 50 rounds/.test(fq) && MEMORY_TEXT.met && MEMORY_TEXT.up && MEMORY_TEXT.upQi, "MA3: the FAQ (Fable's)"); }
 }

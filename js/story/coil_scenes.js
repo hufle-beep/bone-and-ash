@@ -69,7 +69,7 @@ export function installCoil(SCENES) {
 
 **This Coil:** ${r.gained.length ? r.gained.join(' · ') : 'nothing you can measure. Yet.'}
 
-**James remembers:** ${r.known.length ? `${r.known.join('; ')}.` : 'the way the moss smells. Not much else worth writing down.'}${r.fresh ? ` ${r.fresh === 1 ? 'One of these is' : `${r.fresh} of these are`} new this Coil: ${r.fresh === 1 ? 'its' : 'their'} power starts with the next Coil (the Archive).` : ''}${r.freshR ? ` ${r.freshR === 1 ? 'A recipe' : `${r.freshR} recipes`} learned this Coil: made from the next Coil, at ${r.benchR ? (r.shopR ? 'a bench or the Workshop' : 'a bench') : 'the Workshop'}.` : ''}
+**James remembers:** ${r.known.length ? `${r.known.join('; ')}.` : 'the way the moss smells. Not much else worth writing down.'}${r.known.length && !r.fresh && !r.freshR && !r.stWait ? ' Nothing new this Coil: the way the moss smells. Not much else worth writing down.' : ''}${r.stWait ? ' The stances among them wait for Act 1\'s fights.' : ''}${r.fresh ? ` ${r.fresh === 1 ? 'One of these is' : `${r.fresh} of these are`} new this Coil: ${r.fresh === 1 ? 'its' : 'their'} power starts with the next Coil (the Archive).` : ''}${r.freshR ? ` ${r.freshR === 1 ? 'A recipe' : `${r.freshR} recipes`} learned this Coil: made from the next Coil, at ${r.benchR ? (r.shopR ? 'a bench or the Workshop' : 'a bench') : 'the Workshop'}.` : ''}
 ${r.near.length ? `
 **Closest to the next tier:** ${r.near.map((x) => `${cardName(g, x.id)} ${x.f}/${x.at} (${x.tier})`).join(' · ')}
 ` : ''}${r.yuki?.length ? `
@@ -93,7 +93,7 @@ Yuki remembers all of it, through the bond, as she always has. Expect to hear it
             { text: 'Bite the tail. Wake at the start of the whole game (Day 1, the arrival).', show: (g) => actOf(g) === 1 && g.coil?.why !== 'choice', do: (g) => bite(g, 'game'), to: 'coil_dawn' }, // v0.11.86 (W1): a bite by choice restarts the act only
             { text: 'Accept it. Get up.', show: () => false /* v0.11.251 (TK): no accepting a lost tribute; the place kept */, do: (g) => { g.coil.why = null; advance(g, 120, { resting: true }); return []; }, to: 'epilogue' },
             { text: 'Accept it. Walk.', show: (g) => g.coil?.why === 'shen', do: (g) => { g.coil.why = null; return []; }, to: 'a1_end' },
-            { text: 'Not yet.', show: (g) => (g.coil?.why === 'choice' || g.coil?.why === 'clear') && !!g.coil.back, do: (g) => { g.coil.why = null; g.coil.skipEnter = true; return []; }, to: (g) => g.coil.back }, // v0.11.106 (RA1): Not yet after a won act's bite too
+            { text: 'Not yet.', show: (g) => (g.coil?.why === 'choice' || g.coil?.why === 'clear') && !!g.coil.back, do: (g) => { g.coil.why = null; g.coil.skipEnter = true; if (g.coil.stancesNew) { delete g.flags.stances; delete g.coil.stancesNew; } return []; }, to: (g) => g.coil.back }, // the P64 review's L1: Not yet takes back the stances' find; v0.11.106 (RA1): Not yet after a won act's bite too
         ],
     };
     SCENES.coil_dawn = {

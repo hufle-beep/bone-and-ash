@@ -97,20 +97,20 @@ const game = (seed = 5) => G.newGame(seed, { closed: true });
 
 // B: the Insights (IN-13)
 {
-    assert(A.INSIGHTS.length === 17 && new Set(A.INSIGHTS.map((x) => x.f)).size === 17 && A.INSIGHTS.every((x) => x.name), 'B: 17 Insights, each once, each named (13 + P60-A\'s 4)');
+    assert(A.INSIGHTS.length === 18 && new Set(A.INSIGHTS.map((x) => x.f)).size === 18 && A.INSIGHTS.every((x) => x.name), 'B: 18 Insights, each once, each named (13 + P60-A\'s 4 + P64-A\'s stances)');
     assert(A.INSIGHTS.every((x) => typeof (REMEMBER[x.f] || KNOW_TEXT[x.f]) === 'string'), 'B: each has its words on the Coil screen');
     assert(Object.keys(REMEMBER).concat(Object.keys(KNOW_TEXT)).every((f) => A.INSIGHTS.some((x) => x.f === f)), 'B: everything the Coil remembers is an Insight');
     assert(['bl_tracker', 'told_hearth', 'grove'].every((f) => f in REMEMBER && !KEEP_FLAGS.includes(f)), 'B: the three new ones are remembered, not kept as flags');
-    const g = game(); g.flags.bl_tracker = true; g.flags.grove = 'gentle'; g.flags.roots = true; endCoil(g, 'choice');
+    const g = game(); g.coil.known = ['stances']; g.flags.bl_tracker = true; g.flags.grove = 'gentle'; g.flags.roots = true; endCoil(g, 'choice'); // v0.11.296 (P64-A + SA-C): the stances known, so the first Coil end gives nothing more
     const rep = coilReport(g); // v0.11.288 (P56-A, WH-n): endCoil no longer adds them; the Coil screen shows them, the rewind keeps them
-    assert(Array.isArray(rep.known) && rep.known.length === 3, `B (P56 review, TG5): the Coil screen lists the three finds (${rep.known?.length})`);
-    assert([REMEMBER.bl_tracker, REMEMBER.grove, REMEMBER.roots].every((x) => rep.known.includes(x)) && !rep.known.includes(REMEMBER.told_hearth) && rep.fresh === 3 && g.coil.known.length === 0, 'B: the Coil screen remembers what was found; the rewind keeps it');
+    assert(Array.isArray(rep.known) && rep.known.length === 4, `B (P56 review, TG5): the Coil screen lists the three finds and the stances known (${rep.known?.length})`);
+    assert([REMEMBER.bl_tracker, REMEMBER.grove, REMEMBER.roots].every((x) => rep.known.includes(x)) && !rep.known.includes(REMEMBER.told_hearth) && rep.fresh === 3 && g.coil.known.length === 1, 'B: the Coil screen remembers what was found; the rewind keeps it');
     rewind(g);
     assert(['bl_tracker', 'grove', 'roots'].every((f) => g.coil.known.includes(f)), 'B (P56 review, TG5): the rewind keeps all three');
     assert(!g.flags.bl_tracker && g.coil.known.includes('bl_tracker'), 'B: after the rewind: the flag gone, the Insight kept');
     g.flags.lore_realms = true;
     const v = A.archiveView(g);
-    assert(v.insightsOf === 17 && v.insights.length === 4 && v.insights.map((x) => x.name).join() === 'Roots,Realms lore,Ya\'s tracks,The singing grove', `B: the view: kept and this Coil's, in the story's order (${v.insights.map((x) => x.name).join()})`);
+    assert(v.insightsOf === 18 && v.insights.length === 5 && v.insights.map((x) => x.name).join() === 'Roots,Realms lore,Ya\'s tracks,The singing grove,Old footing', `B: the view: kept and this Coil's, in the story's order (${v.insights.map((x) => x.name).join()})`);
     assert(v.insights[2].line === REMEMBER.bl_tracker, 'B: each with its words');
     assert(A.archiveView(game()).insights.length === 0, 'B: a new game: none');
 }
@@ -216,7 +216,7 @@ const game = (seed = 5) => G.newGame(seed, { closed: true });
 {
     assert(G.INSIGHT_STEP === 0.15 && G.FED_CUT_MAX === 0.5, 'H: 15% an Insight; Fed cut at most 50%');
     const kinds = Object.values(G.INSIGHT_KIND), cnt = (k) => kinds.filter((x) => x === k).length;
-    assert(Object.keys(G.INSIGHT_KIND).sort().join() === A.INSIGHTS.map((x) => x.f).sort().join(), 'H: every Insight has a kind, and only Insights');
+    assert(Object.keys(G.INSIGHT_KIND).sort().join() === A.INSIGHTS.map((x) => x.f).filter((f) => f !== 'stances').sort().join(), 'H: every Insight has a kind, and only Insights (v0.11.296: but the stances, whose power is the stances)');
     assert(cnt('blow') === 6 && cnt('sit') === 6 && cnt('fed') === 3 && cnt('xp') === 2 && G.INSIGHT_KINDS.join() === 'blow,sit,fed,xp', 'H: the mapping: 6 blow, 6 sit, 3 Fed, 2 XP (P60-A, KM-bs: +2 blow, +2 sit)');
     assert(['lore1', 'bone_sung', 'bl_tracker', 'log_heard'].every((f) => G.INSIGHT_KIND[f] === 'blow') && ['lore_realms', 'lore_tree', 'saw_lights', 'grove'].every((f) => G.INSIGHT_KIND[f] === 'sit') && ['fungus', 'gills', 'roots'].every((f) => G.INSIGHT_KIND[f] === 'fed') && ['told_hearth', 'ship_found'].every((f) => G.INSIGHT_KIND[f] === 'xp'), 'H: the mapping as picked (MP)');
     const g0 = game();
@@ -241,7 +241,7 @@ const game = (seed = 5) => G.newGame(seed, { closed: true });
     b.coil.known = ['lore1', 'bone_sung', 'bl_tracker', 'log_heard', 'lore1']; assert(G.insightBlow(b, 10) === 4, 'H: all four: −60% (a repeated entry counts once)');
     assert(G.insightBlow(game(), 7) === 7, 'H: none: the blow unchanged');
     const src = read('js/core/game.js');
-    assert(/let dmg = insightBlow\(g, hitDamage\(e\.dmg,/.test(src) && /const dmg = insightBlow\(g, hitDamage\(biter\.dmg,/.test(src), 'H: the fight round and a failed run use it');
+    assert(/let dmg = Math\.max\(0, insightBlow\(g, hitDamage\(e\.dmg,/.test(src) && /const dmg = Math\.max\(0, insightBlow\(g, hitDamage\(biter\.dmg,/.test(src), 'H: the fight round and a failed run use it');
     // sit
     const s0 = game(), s1 = game(); s1.coil.known = ['lore_realms', 'lore_tree', 'saw_lights', 'grove'];
     const raw = 100 / G.SAT_HOURS(0) / G.satDiv(s0);
@@ -288,13 +288,13 @@ const game = (seed = 5) => G.newGame(seed, { closed: true });
     assert(G.barLines(fb, 'fed').includes('Coil marks: 9 of 9 (−45%), Insights: −45%. Fed drains 50% slower (50% at most).'), 'H: the Fed bar at the cap');
     fb.coil.known = []; assert(G.barLines(fb, 'fed').includes('Coil marks: 9 of 9, 45% slower.'), 'H: the Fed bar: marks alone, as before');
     // the Coil screen
-    const cs = game(); cs.coil.known = ['lore1']; cs.flags.lore1 = true; cs.flags.roots = true; cs.flags.gills = true; endCoil(cs, 'choice', 'wilds'); goTo(cs, SCENES, 'coil_end');
+    const cs = game(); cs.coil.known = ['lore1', 'stances']; cs.flags.lore1 = true; cs.flags.roots = true; cs.flags.gills = true; endCoil(cs, 'choice', 'wilds'); goTo(cs, SCENES, 'coil_end');
     const ct = sceneView(cs, SCENES).text;
     assert(coilReport(cs).fresh === 2 && /2 of these are new this Coil: their power starts with the next Coil \(the Archive\)\./.test(ct), 'H: the Coil screen: this Coil\'s finds, from the next Coil');
-    const c1 = game(); c1.flags.roots = true; endCoil(c1, 'choice', 'wilds'); goTo(c1, SCENES, 'coil_end');
+    const c1 = game(); c1.coil.known = ['stances']; c1.flags.roots = true; endCoil(c1, 'choice', 'wilds'); goTo(c1, SCENES, 'coil_end');
     assert(/One of these is new this Coil: its power starts/.test(sceneView(c1, SCENES).text), 'H: the Coil screen: one find');
-    const c0 = game(); c0.coil.known = ['roots']; c0.flags.roots = true; endCoil(c0, 'choice', 'wilds'); goTo(c0, SCENES, 'coil_end');
-    assert(!/new this Coil/.test(sceneView(c0, SCENES).text), 'H: the Coil screen: nothing new, no note');
+    const c0 = game(); c0.coil.known = ['roots', 'stances']; c0.flags.roots = true; endCoil(c0, 'choice', 'wilds'); goTo(c0, SCENES, 'coil_end');
+    assert(!/(is|are) new this Coil/.test(sceneView(c0, SCENES).text) && /Nothing new this Coil: the way the moss smells\./.test(sceneView(c0, SCENES).text), 'H: the Coil screen: nothing new, no note (the P64 review\'s L3: the moss line instead)');
     // FAQ and What's new
     assert(/each Fed Insight \(the bracket fungus, Ghost-gill, Roots\) 15% more, from the Coil after it is found; together at most 50%/.test(faqText('HP, Convergence and Fed', game())), 'H: the FAQ: Fed');
     assert(/each Insight gives one thing from the Coil after it is found: 15% off a foe's blow, 15% more Saturation a sit, 15% off Fed's drain or 15% more skill XP \(Yuki's bond share too\)/.test(faqText('What carries over', game())), 'H: the FAQ: what carries over, with the direction (the review\'s L3)');
@@ -328,7 +328,7 @@ const game = (seed = 5) => G.newGame(seed, { closed: true });
     a.flags.ship_found = true; rewind(a);
     assert(a.coil.act === 1 && G.insightsHeld(a, 'xp') === 2, 'TG2: an Act 1 rewind adds its find');
     // TG2 / L5: an old save on the Coil screen whose list the old endCoil already filled: it counts for that one Coil, nothing new is claimed
-    const o = game(); o.flags.roots = true; o.coil.known = ['roots']; endCoil(o, 'choice', 'wilds');
+    const o = game(); o.flags.roots = true; o.coil.known = ['roots', 'stances']; endCoil(o, 'choice', 'wilds');
     assert(G.insightsHeld(o, 'fed') === 1 && coilReport(o).fresh === 0, 'TG2 (L5): an old filled list counts as it is; the Coil screen claims nothing new');
     // TG3: XP exactly ×1.3 with two XP Insights (the pool before the skill's own steps), and Yuki's share from it (L1)
     const pool = (known) => { const g = game(); g.coil.known = known; const before = JSON.parse(JSON.stringify(g)); const lines = G.awardXp(g, 'GU', 'standard'); return { lines, g, before }; };
@@ -434,8 +434,8 @@ const game = (seed = 5) => G.newGame(seed, { closed: true });
     const m = game(); m.stats.marks = 255; A.noteRecords(m);
     assert(m.stats.feats.marks_all == null, 'P FT: 8 marks: not yet'); m.stats.marks = 511; A.noteRecords(m);
     assert(m.stats.feats.marks_all === 1 && m.stats.limits.marks === 1, 'P FT + LH: all nine marks (a feat and a limit)');
-    const ins = game(); ins.coil.known = A.INSIGHTS.slice(0, 16).map((x) => x.f); A.noteRecords(ins);
-    assert(ins.stats.feats.insights_all == null, 'P FT: 16 Insights: not yet'); ins.flags[A.INSIGHTS[16].f] = true; A.noteRecords(ins);
+    const ins = game(); ins.coil.known = A.INSIGHTS.slice(0, -1).map((x) => x.f); A.noteRecords(ins);
+    assert(ins.stats.feats.insights_all == null, 'P FT: all but one: not yet'); ins.flags[A.INSIGHTS[A.INSIGHTS.length - 1].f] = true; A.noteRecords(ins);
     assert(ins.stats.feats.insights_all === 1, 'P FT: every Insight (remembered, or found this Coil)');
     const fo = game(); fo.stats.foes = Object.fromEntries(Object.keys(A.FOE_NAMES).slice(0, 20).map((k, i) => [k, i ? 1 : 0])); A.noteRecords(fo);
     assert(fo.stats.feats.foes_20 == null, 'P FT: 19 met (one at 0): not yet'); fo.stats.foes[Object.keys(A.FOE_NAMES)[0]] = 2; A.noteRecords(fo);
@@ -534,7 +534,7 @@ const game = (seed = 5) => G.newGame(seed, { closed: true });
     const mv = A.archiveView(rp);
     assert(mv.mems.length === 1 && mv.mems[0].what.join() === 'Coil mark: the Wilds' && mv.mems[0].c === 1 && mv.mems[0].text === v.text, 'P MM: the view');
     const full = game(); const fb = A.memKeys(full); full.stats.marks = 511; full.stats.ends = A.ENDINGS.map((x) => x.k); full.coil.known = A.INSIGHTS.map((x) => x.f);
-    assert(A.memKeys(full).size === 34 && A.noteMemory(full, fb, { text: 'x' }).k.length === 34, 'P MM: 34 keys at most (9 marks, 8 endings, 17 Insights)');
+    assert(A.memKeys(full).size === 35 && A.noteMemory(full, fb, { text: 'x' }).k.length === 35, 'P MM: 35 keys at most (9 marks, 8 endings, 18 Insights)');
     // TG4 (the review's M2, RV-A, M2-s): Act 1's snapshot holds no second copy
     const sn = game(); for (let i = 0; i < 12; i++) sn.stats.mem.push({ k: [`i:x${i}`], c: 1, t: 'T', x: 'x'.repeat(800) }); sn.stats.feats.kills_100 = 1; sn.stats.limits.item = 1;
     const sb = JSON.stringify(sn).length; G.startActCoil(sn, 1);
@@ -740,7 +740,7 @@ const game = (seed = 5) => G.newGame(seed, { closed: true });
     const OPEN = { clearing: 'Field note one.', wilds: 'Black bark, grey moss,', ashfall: 'People, at last,', tribute: "The Sect's collectors", fallout: 'The Sect has answered', root_road: 'Into the Blackroot', drowned_wood: 'Black still water', ashen_hills: 'Past the drowned wood', heart: 'We are inside the dead tree.', return: 'The log was plain.', shen_qiu: 'Shen Qiu has come to Ashfall' };
     assert(Object.entries(OPEN).every(([k, o]) => LORE_TEXT[k].startsWith(o)), 'S TG4: each box opens as drafted');
     // TG3: each aside pinned to its entry by its opening words
-    const YOPEN = { 'James and Yuki': 'The doctorate was', 'What is the goal?': 'Survive, then', 'How do I play?': 'Hold a card', 'HP, Convergence and Fed': 'Hungry, he is', 'Days, sleep and the night': 'Whatever comes in the dark', 'Results and the Journal': 'The Journal keeps', 'Saving and settings': 'Download a copy.', 'The Android app': 'The app and the browser', 'Work cards and familiarity': 'What he does badly', 'Skills and checks': 'My Fight may not pass', "Yuki's job": 'I hunt while he works.', 'Fights': 'When a foe draws up', 'Flight': 'The locals stare', 'Meditation, Saturation and realms': 'He sits still', 'Meridians': 'Mine open as his do', 'The Coil': 'Ending a Coil by choice', 'What carries over': 'The realm goes back', 'People, friendship and affection': 'Everyone gets two numbers.', 'The hammerspace': 'Folded space with a ceiling.', 'Bone-work': 'A rewind takes the pieces', "Yuki's forms": 'I gain forms', 'Act 1': 'Another act, another deadline.', 'Limits you have hit': 'The ceilings stay', 'The Long Forest': 'Climb as far as you like.' };
+    const YOPEN = { 'James and Yuki': 'The doctorate was', 'What is the goal?': 'Survive, then', 'How do I play?': 'Hold a card', 'HP, Convergence and Fed': 'Hungry, he is', 'Days, sleep and the night': 'Whatever comes in the dark', 'Results and the Journal': 'The Journal keeps', 'Saving and settings': 'Download a copy.', 'The Android app': 'The app and the browser', 'Work cards and familiarity': 'What he does badly', 'Skills and checks': 'My Fight may not pass', "Yuki's job": 'I hunt while he works.', 'Fights': 'When a foe draws up', Stances: 'Nobody taught him', 'Flight': 'The locals stare', 'Meditation, Saturation and realms': 'He sits still', 'Meridians': 'Mine open as his do', 'The Coil': 'Ending a Coil by choice', 'What carries over': 'The realm goes back', 'People, friendship and affection': 'Everyone gets two numbers.', 'The hammerspace': 'Folded space with a ceiling.', 'Bone-work': 'A rewind takes the pieces', "Yuki's forms": 'I gain forms', 'Act 1': 'Another act, another deadline.', 'Limits you have hit': 'The ceilings stay', 'The Long Forest': 'Climb as far as you like.' };
     assert(Object.keys(YOPEN).length === FAQ.length && FAQ.every(([q]) => FAQ_YUKI[q]?.startsWith(YOPEN[q])), 'S TG3: each aside under its own entry');
     // TG5: the remember lines
     assert(REMEMBER.root_memory === 'what the clearing\'s roots remember' && REMEMBER.wyrm_lore === 'how the root-wyrm swings its head' && REMEMBER.drowned_rites === 'how to sit the drowned to rest' && REMEMBER.cinder_lore === 'how the ashen hills teach you to fall', 'S TG5: the four remember lines');
@@ -749,7 +749,7 @@ const game = (seed = 5) => G.newGame(seed, { closed: true });
     const dr = (n, k) => (d.rel?.[n]?.[k] || 0) - (r0?.[n]?.[k] || 0);
     assert(d.flags.drowned_rites === true && dr('Mei Lin', 'a') === 2 && dr('Ya', 'a') === 2 && dr('Mei Lin', 'f') === 0 && dr('Ya', 'f') === 0, `S TG6: dw_after: Mei Lin and Ya +2 affection each, as before (${JSON.stringify(d.rel)})`);
     // TG7: the 17 in the story's order
-    assert(A.INSIGHTS.map((x) => x.f).join() === 'root_memory,saw_lights,fungus,roots,bone_sung,gills,lore1,lore_realms,lore_tree,bl_tracker,told_hearth,wyrm_lore,drowned_rites,cinder_lore,ship_found,log_heard,grove', 'S TG7: the 17 in order');
+    assert(A.INSIGHTS.map((x) => x.f).join() === 'root_memory,saw_lights,fungus,roots,bone_sung,gills,lore1,lore_realms,lore_tree,bl_tracker,told_hearth,wyrm_lore,drowned_rites,cinder_lore,ship_found,log_heard,grove,stances', 'S TG7: the 18 in order (v0.11.296: the stances last, from a rewind)');
     // TG8: each paragraph whole, both ends, and the cuts (M3, L1, L2)
     const scr = (id) => { const w = game(); G.startActCoil(w, 1); goTo(w, SCENES, id); return sceneView(w, SCENES).text; };
     assert(/Under the angry ghosts[^\n]*the longer you sit\./.test(scr('meditate1')), 'S TG8: Root memory whole');

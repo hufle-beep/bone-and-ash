@@ -1231,6 +1231,39 @@ def p58_ui(b, url):
     else: notes.append(f"L1: the picker {c['pick']} columns at 360 px (the task cards' pane {c['cards']})")
     ctx.close()
 
+def p64_ui(b, url):
+    """v0.11.296 (owner picks P64-A + RV-A; the P64 review's TG9): the Stance row on a fight screen at a 360 px phone. An Act 1 save
+    (saves/v0.11.214-long-fallout-day64.json) given the stances' Insight and a fight, re-signed in the page with the game's own
+    fnv1a: three stance buttons in one row above the Fight cards, inside the screen, none cut; a tap takes one (held, the Guard
+    card's defence up by Rooted's 1), a second tap drops it; no page error."""
+    save = (ROOT / 'saves/v0.11.214-long-fallout-day64.json').read_text()
+    ctx = b.new_context(viewport={'width': 360, 'height': 740}, service_workers='block')
+    pg = ctx.new_page(); pg.on('pageerror', lambda e: fails.append(f"page error: {e}"))
+    fresh(pg, url, """async (s) => { const G = await import('/js/core/game.js'); const w = JSON.parse(s), st = JSON.parse(w.data);
+        st.coil.known = [...new Set([...(st.coil.known || []), 'stances'])];
+        st.combat = { id: 'test_p64', round: 1, win: st.scene, lose: st.scene, flee: null, degree: 1, band: 'standard', bladeFormed: false,
+            enemies: [{ name: 'Ash-wolf', hp: 9, hpMax: 9, dc: 3, atk: 3, dmg: 2, staggered: false }], log: ['Combat!'] };
+        const data = JSON.stringify(st); localStorage.clear(); localStorage.setItem('boneash.auto', JSON.stringify({ fmt: w.fmt, sum: G.fnv1a(data), data })); }""", save)
+    row = r"""() => { const r = document.querySelector('#view .cards.stances'); if (!r) return { none: true }; const bs = [...r.querySelectorAll('button.card.stance')];
+        const tops = new Set(bs.map(x => Math.round(x.getBoundingClientRect().top)));
+        const guard = [...document.querySelectorAll('#view button.card[data-act="guard"] .tag')].map(e => e.textContent)[0] || '';
+        return { n: bs.length, names: bs.map(x => x.firstChild.textContent.trim()), oneRow: tops.size === 1, on: bs.filter(x => x.classList.contains('on')).map(x => x.dataset.stance),
+                 over: bs.some(x => x.scrollWidth > x.clientWidth + 1), right: Math.round(r.getBoundingClientRect().right), w: innerWidth, wide: document.documentElement.scrollWidth > innerWidth,
+                 before: !!r.nextElementSibling && /Fight/.test(r.nextElementSibling.textContent), guard: (/defence \+([\d.]+)/.exec(guard) || [])[1] }; }"""
+    a = pg.evaluate(row)
+    if a.get('none') or a['n'] != 3 or a['names'] != ['Rooted', 'Flowing', 'Striking'] or not a['oneRow'] or a['over'] or a['right'] > a['w'] or a['wide'] or not a['before'] or a['on']:
+        fails.append(f"P64 (TG9): the Stance row at 360 px ({a})"); ctx.close(); return
+    tap(pg, pg.query_selector('button.card.stance[data-stance="rooted"]'))
+    b1 = pg.evaluate(row)
+    if b1['on'] != ['rooted'] or not b1['guard'] or round(float(b1['guard']) - float(a['guard']), 1) != 1.0: fails.append(f"P64 (TG9): a tap takes Rooted, the Guard card up by 1 ({a['guard']} → {b1})")
+    time.sleep(0.45)  # the double-tap guard (L8)
+    tap(pg, pg.query_selector('button.card.stance[data-stance="rooted"]'))
+    b2 = pg.evaluate(row)
+    if b2['on']: fails.append(f"P64 (TG9): a second tap drops it ({b2})")
+    else: notes.append(f"P64: the Stance row at 360 px, one row, taken and dropped (Guard +{a['guard']} → +{b1['guard']})")
+    check_text(pg, 'P64, the fight screen', strict=True)
+    ctx.close()
+
 def wide_layout(b, url):
     """v0.11.208 (owner pick PC3): the PC layout from 1100 px (saves/v0.11.7-long-forest-coil2.json, the Long Forest camp, 24 cards):
     three columns (story, cards, Results), the switch hidden; at 1366x768 at least 10 cards whole on the first screen and Results
@@ -1538,6 +1571,7 @@ def main(part=0):
                 tab_bar(b, url)  # v0.11.287 (P55-A, TB-A)
                 deadline_bar(b, url)  # v0.11.289 (P57-A, DL)
                 p58_ui(b, url)  # v0.11.290 (P58-A: MT-j, SC-g)
+                p64_ui(b, url)  # v0.11.296 (P64-A + RV-A: the Stance row, TG9)
                 n1_ui(b, url)  # v0.11.210 (N1: SC, DC-a, MS, TT)
                 pr2_ui(b, url)  # v0.11.211 (PR2 + PK1)
                 vq1_ui(b, url)  # v0.11.213 (VQ1 + FQ1)

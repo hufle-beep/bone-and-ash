@@ -36,7 +36,7 @@ if (CORPUS && !/^[^-]/.test(argv[argv.indexOf('--corpus') + 1] || '')) { console
 const js = (f) => path.join(ROOT, 'js', f);
 
 const { SCENES } = await import(js('story/prologue.js'));
-const { newGame, ensureBars, TELL_TEXT, SAY_TEXT, FOE_TRAITS, GEAR_FIGHT_TEXT } = await import(js('core/game.js')); // v0.11.295 (P63 review TG11): GEAR_FIGHT_TEXT
+const { newGame, ensureBars, TELL_TEXT, SAY_TEXT, FOE_TRAITS, GEAR_FIGHT_TEXT, STANCE_TEXT } = await import(js('core/game.js')); // v0.11.295 (P63 review TG11): GEAR_FIGHT_TEXT; v0.11.296 (P64 review TG7): STANCE_TEXT
 
 /** The story areas: the scene tables of each file; everything else (the prologue, the Coil, Yuki's path, the one-offs) is 'prologue+shared'. */
 export const AREAS = [['wilds', 'wilds', 'WILDS'], ['ashfall', 'ashfall', 'ASHFALL'], ['fallout', 'act1_fallout', 'FALLOUT'], ['blackroot', 'act1_blackroot', 'BLACKROOT'], ['heart', 'act1_heart', 'HEART'], ['return', 'act1_return', 'RETURN'], ['longforest', 'longforest', 'LONGFOREST']];
@@ -269,7 +269,7 @@ for (const s of Object.values(SCENES)) (s.choices || []).forEach((c0, i) => {
 POOLS.results = resultLines;
 // v0.11.272 (owner pick P40-A, TG6): the fight texts, every string in the three tables but the traits' tags, once each
 { const fl = []; const walk = (v) => { if (typeof v === 'string') fl.push(v); else if (Array.isArray(v)) v.forEach(walk); else if (v && typeof v === 'object') for (const [k, x] of Object.entries(v)) if (k !== 'tag') walk(x); };
-  for (const tbl of [TELL_TEXT, SAY_TEXT, FOE_TRAITS, GEAR_FIGHT_TEXT /* v0.11.295 (P63 review TG11): the salve's and the Brace's lines */]) walk(tbl); POOLS.fight = [...new Set(fl)]; }
+  for (const tbl of [TELL_TEXT, SAY_TEXT, FOE_TRAITS, GEAR_FIGHT_TEXT /* v0.11.295 (P63 review TG11): the salve's and the Brace's lines */, { tag: STANCE_TEXT.tag, take: STANCE_TEXT.take, drop: STANCE_TEXT.drop } /* v0.11.296 (P64 review TG7): the stances' taglines, take and drop lines (not their names) */]) walk(tbl); POOLS.fight = [...new Set(fl)]; }
 // v0.11.247 (owner pick P17-A, BW2): the cinder hawks' and the bone-elk's easy and crushing wins (stomp_act1.js: they replace the win screen), each
 // day's text (1st–3rd) by form, the hawks' with Ya away too, as the pool `stomp`: no sample state reaches them (a `lastWin`)
 { const { STOMP } = await import(js('story/power.js')); const st = [];

@@ -267,6 +267,10 @@ button { font: inherit; color: inherit; }
 .card.story.skip { border-style: dashed; } /* v0.11.35 (P1-a): Skip to the next choice */
 .card.med { border-style: dashed; }
 .card.fightish { border-color: var(--red); }
+/* v0.11.296 (owner pick P64-A): the stances, three in a row at 360 px; the held one filled */
+.cards.stances { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.4rem; }
+.card.stance { border-style: dotted; }
+.card.stance.on { border-style: solid; border-color: var(--red); background: rgba(35,33,30,0.06); }
 .prose.round { font-size: 0.92rem; }
 /* v0.10.0: run now + add to the queue, queue rows with the forecast */
 

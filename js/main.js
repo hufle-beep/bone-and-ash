@@ -6,7 +6,7 @@ import { actionOpen, actionLabel, FORM_LINES, lineState, rankLabel, fragileKnife
 import { flipFill, coilMult, coilMultNext, wakeDay, fmtMult, clockParts, REL_HIDDEN, barLines } from './core/game.js'; // v0.11.137 (HV1): REL_HIDDEN
 import {
     newGame, ensureBars, jamesHpMax, jamesQiMax, yukiHpMax, yukiQiMax, skillCheck, checkValue, xpToNext, clockLabel, clockLabelG, realmName, yukiForm, yukiHeldNote,
-    startCombat, combatStep, combatFlee, combatYield, salveHeal, waitLeft, songPays, sungKey, THREAT_TEXT, SONG_TEXT, SONG_COST, SONG_MAX, SAY_TEXT, SPAR_TEXT, postureNow, postureCount, unarmedMastery, fightAdapt, weaponMastery, COMBAT_ACTIONS, noDiceDc, airStrike, AIR_TEXT, FOE_TRAITS, foeTraits, TELL_TEXT, bigBlowNow, lungeNow, serialize, deserialize, peekSave, SaveError, BONESINGER_TIERS, itemCap, jamesDr, hpRegenPct, actionCost, actionDmg, guardBonus, FIELD_ROUNDS, fieldDamage, qiShield,
+    startCombat, combatStep, combatFlee, combatYield, salveHeal, STANCES, STANCE_IDS, STANCE_TEXT, stanceOpen, setStance, stanceAtk, stanceDef, stanceHit, waitLeft, songPays, sungKey, THREAT_TEXT, SONG_TEXT, SONG_COST, SONG_MAX, SAY_TEXT, SPAR_TEXT, postureNow, postureCount, unarmedMastery, fightAdapt, weaponMastery, COMBAT_ACTIONS, noDiceDc, airStrike, AIR_TEXT, FOE_TRAITS, foeTraits, TELL_TEXT, bigBlowNow, lungeNow, serialize, deserialize, peekSave, SaveError, BONESINGER_TIERS, itemCap, jamesDr, hpRegenPct, actionCost, actionDmg, guardBonus, FIELD_ROUNDS, fieldDamage, qiShield,
 } from './core/game.js';
 import { sceneView, choose, goTo, gives, choiceQi, threatOf } from './core/story.js'; // v0.11.109 (FQ1): choiceQi
 import { carriesHere, weekHub, cardSpeed, NEW_LENGTH, WEEK_MULT, deadMenuHub, showPicked, isTaskHub, isQueueScreen, isTaskChoice, taskCards, taskLabel, taskOutcome, dryOutcome, outcomeOf, runTask, FAM, famLine, masteryView, masteryHtml, famNext, yukiLane, setYuki, nextStep, YUKI_LANE_TEXT, YUKI_HOURS } from './core/tasks.js';
@@ -439,6 +439,8 @@ ${hubTop}
 </section>`;
 }
 
+/** v0.11.296 (owner pick P64-A, ST-a1): a stance's numbers, from the game's table (Claude's plain words). */
+const stanceTag = (id) => { const s = STANCES[id]; return [s.dr && `DR +${s.dr}`, s.guard && `Guard +${s.guard}`, s.def && `defence ${s.def > 0 ? '+' : '−'}${Math.abs(s.def)}`, s.atk && `attacks ${s.atk > 0 ? '+' : '−'}${Math.abs(s.atk)}`, s.mul && `damage ×${s.mul}`, s.dmg && `damage ${s.dmg > 0 ? '+' : '−'}${Math.abs(s.dmg)}`].filter(Boolean).join(' · '); };
 /** A fight in task mode: the picture and the round on top; the actions as cards below. */
 function renderCombatCards() {
     const c = g.combat;
@@ -449,17 +451,18 @@ function renderCombatCards() {
         const d = actionDmg(g, a);
         const off = cost > g.james.qi;
         if (off) return ''; // v0.11.17 (pick 1a): a move he can't afford is hidden (Guard costs nothing)
-        const v = n1(checkValue(g, a.skill, (a.guard || a.remark || a.qshield || a.field ? (c.adapt?.[id] || 0) : fightAdapt(c, kk)) + (a.unarmed ? unarmedMastery(g) : a.guard || a.remark || a.qshield || a.field ? 0 : weaponMastery(g, kk)))); // v0.11.115 (MA3): an attack's memory and familiarity too // v0.11.110 (owner pick GD1, CV): hunger counted, as the check is; v0.11.114 (PB1, CV): unarmed mastery too
+        const v = n1(checkValue(g, a.skill, (a.guard || a.remark || a.qshield || a.field ? (c.adapt?.[id] || 0) : fightAdapt(c, kk)) + (a.unarmed ? unarmedMastery(g) : a.guard || a.remark || a.qshield || a.field ? 0 : weaponMastery(g, kk) + stanceAtk(g)))); // v0.11.296 (P64-A): Flowing's −1 on attacks // v0.11.115 (MA3): an attack's memory and familiarity too // v0.11.110 (owner pick GD1, CV): hunger counted, as the check is; v0.11.114 (PB1, CV): unarmed mastery too
         const tgt = c.enemies.find((e) => e.hp > 0);
-        const plain = tgt && showChecks ? `${a.skill} ${v} / DC ${noDiceDc(tgt.dc + a.dcMod)} · ${Math.round((d[0] + d[1]) / 2)} dmg` : '';
+        const plain = tgt && showChecks ? `${a.skill} ${v} / DC ${noDiceDc(tgt.dc + a.dcMod)} · ${stanceHit(g, Math.round((d[0] + d[1]) / 2))} dmg` : ''; // v0.11.296 (P64-A): the stance's damage
         const sw = a.keeps === 'blade' && fragileKnife(g) ? (() => { const n = knifeSwings(g), left = c.bladeFormed ? n - (c.knifeSw || 0) : n; return `${plain ? ' · ' : ''}${c.bladeFormed ? `${left} swing${left === 1 ? '' : 's'} left` : `lasts ${n} swing${n === 1 ? '' : 's'}`}`; })() : ''; // v0.11.104 (GW2, K)
-        return `<button class="card fightish${wl ? ' wait' : ''}" data-act="${id}" ${off ? 'disabled' : ''}${wl ? ' aria-disabled="true"' : ''}>${esc(a.label)}<span class="tag">${a.salve ? `heals ${salveHeal(g)} · ${g.inventory.bracket_salve || 0} held · once a fight · ` : ''}${a.guard ? `${showChecks ? 'GU ' : ''}defence +${guardBonus(g)} this round${bigBlowNow(g) ? ` · ${TELL_TEXT.guardBig}` : ''}${lungeNow(g) ? ` · ${TELL_TEXT.guardYuki}` : ''}` : a.qshield ? `soaks ${qiShield(g)} this round` : a.field ? `${FIELD_ROUNDS} rounds · ${fieldDamage(g)} to each attacker · once a fight` : a.remark ? `${SAY_TEXT.tag}${postureNow(g) ? ` · ${postureCount(g) > 1 ? SAY_TEXT.tagNowMany : SAY_TEXT.tagNow}` : ''}` : plain + sw}${a.reach ? ' · a full hit holds it off' : ''}${a.sweep ? ' · hits a second enemy too' : ''}${airStrike(g, id) ? ` · ${AIR_TEXT.tag}` : ''}${a.pierce ? ' · ignores armour' : ''}${cost ? ` · ${cost} Qi` : ''}${songed ? ` · ${SONG_TEXT.price.replace('{n}', SONG_COST[id])}` : ''}${a.stagger ? ' · staggers' : ''}${off ? ' · not enough Qi' : ''}${wl ? ` · ${wl === 1 ? SONG_TEXT.tagNext : SONG_TEXT.tagIn.replace('{n}', wl)}` : ''}</span></button>`;
+        return `<button class="card fightish${wl ? ' wait' : ''}" data-act="${id}" ${off ? 'disabled' : ''}${wl ? ' aria-disabled="true"' : ''}>${esc(a.label)}<span class="tag">${a.salve ? `heals ${salveHeal(g)} · ${g.inventory.bracket_salve || 0} held · once a fight · ` : ''}${a.guard ? `${showChecks ? 'GU ' : ''}defence +${n1(guardBonus(g) + stanceDef(g, true))} this round${bigBlowNow(g) ? ` · ${TELL_TEXT.guardBig}` : ''}${lungeNow(g) ? ` · ${TELL_TEXT.guardYuki}` : ''}` : a.qshield ? `soaks ${qiShield(g)} this round` : a.field ? `${FIELD_ROUNDS} rounds · ${fieldDamage(g)} to each attacker · once a fight` : a.remark ? `${SAY_TEXT.tag}${postureNow(g) ? ` · ${postureCount(g) > 1 ? SAY_TEXT.tagNowMany : SAY_TEXT.tagNow}` : ''}` : plain + sw}${a.reach ? ' · a full hit holds it off' : ''}${a.sweep ? ' · hits a second enemy too' : ''}${airStrike(g, id) ? ` · ${AIR_TEXT.tag}` : ''}${a.pierce ? ' · ignores armour' : ''}${cost ? ` · ${cost} Qi` : ''}${songed ? ` · ${SONG_TEXT.price.replace('{n}', SONG_COST[id])}` : ''}${a.stagger ? ' · staggers' : ''}${off ? ' · not enough Qi' : ''}${wl ? ` · ${wl === 1 ? SONG_TEXT.tagNext : SONG_TEXT.tagIn.replace('{n}', wl)}` : ''}</span></button>`;
     }).join('');
     const flee = c.flee ? `<button class="card" data-flee="1">Run${showChecks ? `<span class="tag">GU ${n1(checkValue(g, 'GU'))} / DC ${noDiceDc(Math.max(...c.enemies.filter((e) => e.hp > 0).map((e) => e.atk)))}</span>` : ''}</button>` : '';
     const yieldCard = c.style ? `<button class="card" data-yield="1">${esc(SPAR_TEXT.yieldLabel)}<span class="tag">${esc(SPAR_TEXT.yieldTag)}</span></button>` : ''; // v0.11.114 (PA2, YD)
     const foes = c.enemies.map((e) => `<div class="foe${e.hp <= 0 ? ' down' : ''}"><span>${esc(e.name)}${e.staggered ? (c.style === 'unarmed' ? ' (down)' : ' (reeling)') : ''}${e.hp > 0 ? foeTraits(e).map((k) => ` <small class="trait">· ${esc(FOE_TRAITS[k].tag)}</small>`).join('') : ''}</span><div class="stroke"><i style="width:${pct(Math.max(0, e.hp), e.hpMax)}"></i></div></div>`).join('');
     const yuki = `<div class="foe ally"><span>Yuki${c.yukiOut ? ' (watching)' : c.netted ? ' (under the net)' : ''}</span><div class="stroke"><i style="width:${pct(g.yuki.hp, yukiHpMax(g))}"></i></div></div>` // v0.11.210 (owner pick N1, HB): her bar drawn (was var(--bone), defined nowhere)
         + ((c.song || 0) > 0 && c.style !== 'spar' ? `<div class="foe song"><span>${esc(SONG_TEXT.label.replace('{n}', c.song).replace('{max}', SONG_MAX))}</span></div>` : ''); // v0.11.116 (WA2, SG)
+    const stHtml = stanceOpen(g) ? `<h2>Stance</h2><div class="cards stances">${STANCE_IDS.map((id) => `<button class="card stance${c.stance === id ? ' on' : ''}" data-stance="${id}" aria-pressed="${c.stance === id}">${esc(STANCE_TEXT.name[id])}<span class="tag">${esc(stanceTag(id))}${c.stance === id ? ' · held: tap to drop' : ''}</span></button>`).join('')}</div>` : ''; // v0.11.296 (owner pick P64-A, ST-a1)
     view.innerHTML = `<section>
 ${welcomeHtml()}${statusHtml()}
 <div class="plate">${sceneArt(val(SCENES[g.scene].art))}</div>
@@ -467,7 +470,7 @@ ${welcomeHtml()}${statusHtml()}
 <div class="prose round">${shownLines(combatLog || c.log).map((l) => dieHtml(l)).join('<br>') || 'The fight begins.'}</div>
 <div class="below">
 <div class="foes">${foes}${yuki}</div>
-<h2>Fight</h2><div class="cards">${acts}${flee}${yieldCard}</div>
+${stHtml}<h2>Fight</h2><div class="cards">${acts}${flee}${yieldCard}</div>
 </div>
 </section>`;
 }
@@ -880,7 +883,7 @@ function renderArchive() {
 <p class="lede">${esc(T.lede)}</p>
 <h2>${esc(T.insights(a.insights.length, a.insightsOf))}</h2>
 ${a.insights.length ? `<p class="note">${esc(T.power(a.power, a.fedAll, a.held, a.fedCapped))}${a.power.length ? ` ${esc(T.powerNote)}` : ''}</p>` : ''}
-${a.insights.map((x) => `<div class="row${x.held ? '' : ' dim'}"><span>${esc(x.name)}</span><span>${esc(T.gives(x.kind, a.step))}</span><span class="sub">${esc(cap(x.line))}${x.held ? '' : ` · ${esc(T.next)}`}</span></div>`).join('') || `<p class="note">${esc(T.noInsights)}</p>`}
+${a.insights.map((x) => `<div class="row${x.held ? '' : ' dim'}"><span>${esc(x.name)}</span><span>${esc(T.gives(x.kind, a.step))}</span><span class="sub">${esc(cap(x.line))}${x.held || x.wait ? '' : ` · ${esc(T.next)}`}</span></div>`).join('') || `<p class="note">${esc(T.noInsights)}</p>`}
 <h2>${esc(T.marks(a.held, a.marksOf, a.slower))}</h2>
 <p class="note">${esc(T.marksNote)}</p>
 ${a.marks.map((m) => `<div class="row${m.got ? '' : ' dim'}"><span>${esc(cap(m.name))}</span><span>${m.got ? esc(T.got) : ''}</span></div>`).join('')}
@@ -1044,6 +1047,8 @@ function tipFor(b) {
         const i = Number(b.dataset.story);
         ch = i < 1000 ? SCENES[g.scene]?.choices?.[i] || null : null;
         mins = b.disabled ? 0 : storyMinutes(i);
+    } else if (b.dataset.stance && STANCES[b.dataset.stance]) { // v0.11.296 (P64-A): Fable's tagline, then the numbers
+        lines.push(STANCE_TEXT.tag[b.dataset.stance], `${stanceTag(b.dataset.stance)}. Free to take or drop; it holds until you change it, this fight only.`);
     } else if (b.dataset.act) {
         const a = COMBAT_ACTIONS[b.dataset.act];
         if (a) {
@@ -1056,7 +1061,7 @@ function tipFor(b) {
             if (formedKnife) { const left = fk - (g.combat.knifeSw || 0); lines.push(`Formed; ${left} swing${left === 1 ? '' : 's'} left.`); }
             else if (cost) lines.push(`Costs ${cost} Qi${fk ? ` to form; it shatters after ${fk} swing${fk === 1 ? '' : 's'}` : a.keeps ? ' to form, then free this fight' : ''}.`);
             if (a.salve) lines.push(`Heals ${salveHeal(g)} HP (${Math.round(100 * SALVE_HEAL)}% of max) and gives ground this round; ${g.inventory.bracket_salve || 0} held; once a fight.`); // v0.11.295 (P63 review L2)
-            if (a.guard) { lines.push(`${a.salve ? 'Giving ground' : 'Guarding'}: defence +${guardBonus(g)} this round.`); /* P63 review L2: not "Braces" (the armour's Brace) */ if (bigBlowNow(g)) lines.push(TELL_TEXT.holdBig); if (lungeNow(g)) lines.push(TELL_TEXT.holdYuki); } // v0.11.113 (DA1): any guard covers Yuki from a shown lunge
+            if (a.guard) { lines.push(`${a.salve ? 'Giving ground' : 'Guarding'}: defence +${n1(guardBonus(g) + stanceDef(g, true))} this round.`); /* P63 review L2: not "Braces" (the armour's Brace) */ if (bigBlowNow(g)) lines.push(TELL_TEXT.holdBig); if (lungeNow(g)) lines.push(TELL_TEXT.holdYuki); } // v0.11.113 (DA1): any guard covers Yuki from a shown lunge
             if (a.field) lines.push(`A field of bone spikes for ${FIELD_ROUNDS} rounds: ${fieldDamage(g)} back to each attacker. Once a fight.`);
             if (a.stagger && !songed) lines.push('Staggers what it hits.');
             if (a.reach) lines.push('A clean hit holds the enemy off for the round.');
@@ -1065,7 +1070,7 @@ function tipFor(b) {
             if (airStrike(g, b.dataset.act)) lines.push(AIR_TEXT.hold); // v0.11.112 (FF1)
             if (a.qshield) lines.push(`Soaks ${qiShield(g)} damage this round; does not cover Yuki.`);
             if (a.remark) lines.push(postureNow(g) ? (postureCount(g) > 1 ? SAY_TEXT.holdNowMany : SAY_TEXT.holdNow) : SAY_TEXT.hold); // v0.11.114 (PA2, SS); v0.11.279 (P47-B, L3): two or more speakers
-            if (showChecks) { const d = actionDmg(g, a); if (d[1] > 0) lines.push(`${a.skill} · ${n1(d[0])}–${n1(d[1])} damage.`); }
+            if (showChecks) { const d = actionDmg(g, a); if (d[1] > 0) lines.push(`${a.skill} · ${n1(stanceHit(g, d[0]))}–${n1(stanceHit(g, d[1]))} damage.`); } // the P64 review's M2: through the stance, as the card
         }
     } else if (b.dataset.flee) lines.push('Tries to get away. Not every fight lets you.');
     else if (b.dataset.yield) lines.push(SPAR_TEXT.yieldHold); // v0.11.114 (PA2, YD)
@@ -1231,7 +1236,7 @@ view.addEventListener('click', (ev) => {
     if (!b) return;
     if (recovery && !menu) { onRecovery(b); return; }
     if (g && !menu) tlKind = b.dataset.act || b.dataset.flee || b.dataset.yield ? 'fights' : b.dataset.run || b.dataset.med || b.dataset.week ? 'cards' : b.dataset.story != null ? 'story' : tlKind; // G3-A (TL-t)
-    if (b.dataset.act || b.dataset.flee || b.dataset.yield || b.dataset.run || b.dataset.med || b.dataset.week) { // v0.11.64: cards act at once, so they get the double-tap guard too
+    if (b.dataset.act || b.dataset.stance || b.dataset.flee || b.dataset.yield || b.dataset.run || b.dataset.med || b.dataset.week) { // v0.11.64: cards act at once, so they get the double-tap guard too; v0.11.296 (the P64 review's L8): the stances too
         const now = Date.now();
         if (now - lastPress < 400) return; // double-tap guard: a fast second tap must not take the next scene's choice
         lastPress = now;
@@ -1327,8 +1332,11 @@ view.addEventListener('click', (ev) => {
             if (Date.now() - biteArmed < ASK_MIN_MS) return; // L5-a: a double tap is one tap
             if (Date.now() - biteArmed > 4000) { biteArmed = Date.now(); note(`Tap Bite the tail again to end this Coil. Everything in the hammerspace is lost; what James learned is not. ${tabWhy(g) === 'choice' ? ' By choice, it adds nothing to the faster learning.' : tabWhy(g) === 'clear' ? ` Act 1 is won: this bite adds to the faster learning (the next Coil learns ×${fmtMult(coilMultNext(g, false))}).` : ''}`); return; }
             biteArmed = 0;
+            const mem0 = memKeys(g); // the P64 review's L2: the tab's Bite keeps a memory as a story choice's does (land)
             endCoil(g, tabWhy(g), g.scene); // v0.11.86 (Fable review): at a lost tribute or Shen Qiu, that loss's bite
-            lastResult = null; lastReply = []; goTo(g, SCENES, 'coil_end'); autosave(); setTab('story');
+            lastResult = null; lastReply = []; goTo(g, SCENES, 'coil_end');
+            try { noteRecords(g); if ([...memKeys(g)].some((k) => !mem0.has(k))) { const v = sceneView(g, SCENES); noteMemory(g, mem0, { title: v.title, text: v.text, moved: true, scene: g.scene }); } } catch { /* the records never stop a tap */ }
+            autosave(); setTab('story');
             return;
         }
         if (b.dataset.panel) { panel = b.dataset.panel; if (panel === 'results') unseen = 0; render(); return; }
@@ -1336,6 +1344,7 @@ view.addEventListener('click', (ev) => {
         if (b.dataset.yuki) { const yl = yukiLane(g); setYuki(g, !yl.on); autosave(); render(); return; }
         if (b.dataset.thread != null) { const i = Number(b.dataset.thread); threadPick = threadPick?.i === i ? null : { i, g, scene: g.scene }; render(); return; } // v0.11.286 (G4-A, UI)
         if (b.dataset.thpick != null) { const [i, id] = b.dataset.thpick.split('|'); if (setThread(g, SCENES, Number(i), g.scene, id || null)) autosave(); threadPick = null; render(); return; }
+        if (b.dataset.stance) { if (setStance(g, g.combat?.stance === b.dataset.stance ? null : b.dataset.stance)) autosave(); render(); return; } // v0.11.296 (P64-A): free, no round; a second tap drops it
         if (b.dataset.act) {
             const wl = waitLeft(g, b.dataset.act); // v0.11.116 (WA2, CDB): a waiting card says when it is ready and does nothing
             if (wl) { const a = COMBAT_ACTIONS[b.dataset.act]; note((wl === 1 ? SONG_TEXT.holdNext : SONG_TEXT.holdIn.replace('{n}', wl)).replace('{move}', actionLabel(g, b.dataset.act, a.label))); return; }

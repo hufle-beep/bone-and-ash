@@ -1,6 +1,6 @@
 # Roadmap: Bone and Ash
 
-Last updated: 2026-11-29 (v0.11.295: G5's eighth push (P63-A + SH-H + D1 + RV-A + CN-H + C1; cold review on Opus, 2 High fixed): crafting's rest, the hunters' bracket salve, the core trade, the armour's Brace; Careful's Act 1 4.00 → 3.90 Coils. Before it, v0.11.294: the dangling items placed (P62-A, docs only).)
+Last updated: 2026-11-29 (v0.11.296: G5's ninth push (P64-A + SA-C + D1 + RV-A + CN-Y; cold review on Opus, 0 High): the stances (Rooted, Flowing, Striking), known from James's first rewind, usable from Act 1; clean or barbed parked with Act 2; Careful's Act 1 3.90 → 3.71 Coils. Before it, v0.11.295: G5's eighth push, crafting's rest.)
 
 *(v0.11.88, owner pick A: this file holds sections 0–2 of the open work; sections 3–6 and Decided are in `roadmap-2.md`; done, stale and moot lines in `roadmap-done.md` and, since v0.11.88, `roadmap-done-2.md`. The two paragraphs on how this file is laid out (v0.11.53, v0.11.65) moved word for word to `roadmap-done-2.md`.)*
 
@@ -10,6 +10,7 @@ Last updated: 2026-11-29 (v0.11.295: G5's eighth push (P63-A + SH-H + D1 + RV-A 
 
 *(v0.11.88: section 0 is empty: the FAQ (v0.11.83), the difficulty (v0.11.85), #53 (v0.11.86) and the sitting loop (v0.11.87) are done; their notes moved word for word to `roadmap-done-2.md`. Next: the owner's pick.)*
 
+- *(v0.11.296: G5's ninth push (P64-A + SA-C + D1 + RV-A + CN-Y: ST-a1 + BR + PK; SA-C, the stances from the first rewind; the review's M1-a, M2, the Lows and L6-f, TG1–TG11 (RV-A), M3 → CN-Y); next: open, options later (step 6: G5's last pushes; then G6–G8), `roadmap-open.md`.)*
 - *(v0.11.295: G5's eighth push (P63-A + SH-H + D1 + RV-A + CN-H + C1: SV-15, CC-s, GM-a, MT, PK; the review's H1, H2, M1, M2 and Lows fixed (RV-A), M3 → CN-H, L4-k); next: open, options later (step 6: G5's next pushes; then G6–G8), `roadmap-open.md`.)*
 - *(v0.11.294: the dangling items placed (P62-A: PA-g5, PA-g7, PA-g8, PA-a2, PA-s8, PA-x, PA-e; `claude/p62-options.md`); next: open, options later (step 6: G5's next pushes; then G6–G8), `roadmap-open.md`.)*
 - *(v0.11.293: G5's seventh push (P61-A + SB-r + D1 + SH-t: AR, MS-w, WB-t, CL, UI/SV, WS-r; the review's M1 fixed, L1–L5 under PG, M2 → SH-t; cold review on Opus); next: open, options later (step 6: G5's next pushes; then G6–G8), `roadmap-open.md`.)*

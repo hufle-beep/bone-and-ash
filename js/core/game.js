@@ -1086,6 +1086,48 @@ export const COMBAT_ACTIONS = {
 };
 /** v0.11.295 (P63-A; Fable's, D1): the salve's and the armour's Brace lines. */
 export const GEAR_FIGHT_TEXT = { salve: "You give ground and work the salve in with two fingers. It stings like an opinion. +{n} HP.", brace: "Your {piece} locks rigid as {foe} lands, and half the blow stays in it." };
+/**
+ * v0.11.296 (owner picks P64-A, 2026-11-29 15:52: ST-a1 + BR + PK; SA-C + D1, 16:14; research.md #58): the stances. One Insight,
+ * `stances`, set at the end of James's first Coil, any act (coil.js endCoil; SA-C: the option's "from Act 1's Coil 2" was measured as
+ * from Act 1's start, since the Coil count carries over from the prologue; `claude/p64-start-options.md`), so known from the Coil after
+ * (coil.known, as every Insight; an old save with a rewind behind it gets it at load, archiveFill). In a fight
+ * (not a spar or a brawl), in Act 1 and after (STANCE_ACT1: never in the prologue, also on a whole-game pass), James takes one at any
+ * time, free (no round); it holds until changed or dropped, and is not kept between fights (`g.combat.stance`). Rooted: DR +1 and
+ * Guard +1 more, his hits 1 less; Flowing: defence +1, his attacks 1 harder; Striking: his hits ×1.5 (rounded), defence −1. Measured
+ * before the pick (`claude/p64-options.md`, `project/research/p64-measure.md`; the bots' rule BR, tests/lib/smartfight.mjs): the fight
+ * lab 79.0 → 85.3% (the best stance per fight 86.0%); T3 Careful 3.90 → 3.71, the Sociable 3.94 → 3.94; the prologue unchanged.
+ */
+export const STANCES = {
+    rooted: { dr: 1, guard: 1, dmg: -1 },
+    flowing: { def: 1, atk: -1 },
+    striking: { mul: 1.5, def: -1 },
+};
+export const STANCE_IDS = Object.keys(STANCES);
+export const STANCE_ACT1 = true; // never in the prologue (the measured scope); see stanceOpen
+/** The stance texts (Fable's, rule 10; P64-A, D1): names, the hold's tagline, the round's take line, the drop line. */
+export const STANCE_TEXT = {
+    name: { rooted: 'Rooted', flowing: 'Flowing', striking: 'Striking' },
+    tag: { rooted: 'You stand as if planted: harder to hurt, and worse at hurting back.', flowing: 'You keep moving: harder to hit, and harder to hit from.', striking: 'You lean into every blow and leave yourself open behind it.' },
+    take: { rooted: 'Your feet find the ground and settle, as if they had stood here before.', flowing: 'Your weight comes up onto your toes, and you are already somewhere else.', striking: 'Your shoulders drop, your cover goes, and your hands remember the rest.' },
+    drop: 'You let the stance go and fight as you did before you had one.',
+};
+/** Does James know the stances (the Insight remembered from an earlier Act 1 Coil)? */
+export const stancesKnown = (g) => Array.isArray(g?.coil?.known) && g.coil.known.includes('stances');
+/** Can he take a stance now: a fight, not a spar or a brawl, the Insight known, Act 1 or after. */
+export const stanceOpen = (g) => !!g?.combat && !g.combat.style && stancesKnown(g) && (!STANCE_ACT1 || inAct1(g));
+/** The stance he holds in this fight (its effects), or null. */
+export const stanceNow = (g) => (stanceOpen(g) && Object.hasOwn(STANCES, g.combat.stance || '') && STANCES[g.combat.stance]) || null; // the P64 review's L7
+/** Take a stance (an id of STANCES) or drop it (null); false when he can't (nothing changes). Costs no round. */
+export function setStance(g, id) {
+    if (!stanceOpen(g) || (id != null && !Object.hasOwn(STANCES, id))) return false; // the P64 review's L7: the three ids only
+    g.combat.stance = id || null;
+    return true;
+}
+/** The stance's parts, for the cards and the round: attack check, a hit's damage, defence, Guard, a blow's DR. */
+export const stanceAtk = (g) => stanceNow(g)?.atk || 0;
+export const stanceDef = (g, guard = false) => { const s = stanceNow(g); return s ? (s.def || 0) + (guard ? s.guard || 0 : 0) : 0; };
+export const stanceHit = (g, dmg) => { const s = stanceNow(g); return s ? Math.max(0, Math.round(dmg * (s.mul || 1)) + (s.dmg || 0)) : dmg; };
+export const stanceDr = (g) => stanceNow(g)?.dr || 0;
 /** The salve's heal now (whole HP). */
 export const salveHeal = (g) => Math.max(1, Math.round(SALVE_HEAL * jamesHpMax(g)));
 HP_HOOK.max = (g) => jamesHpMax(g); // v0.11.295 (P63 review L1): the salve opens only below max HP (forms.js actionOpen)
@@ -1391,6 +1433,7 @@ function stepNoDice(g, actionId, targetIdx) {
     const lines = [];
     actionId = fightAction(g, actionId); // v0.10.4: a form he can't sing yet; v0.11.82: and the fight's style
     if (c.opening && c.round === 1) lines.push(c.opening); // v0.11.82: the brawl's first line
+    { const st = stanceNow(g) ? c.stance : null; if (st !== (c.stanceSaid || null)) { lines.push(st ? STANCE_TEXT.take[st] : STANCE_TEXT.drop); c.stanceSaid = st; } } // v0.11.296 (P64-A): the stance taken or dropped since the last round
     if (waitLeft(g, actionId) > 0) { lines.push(SONG_TEXT.waiting.replace('{move}', actionLabel(g, actionId, COMBAT_ACTIONS[actionId].label))); actionId = 'guard'; } // v0.11.116 (WA2, CDB): a stale tap
     const act = { ...COMBAT_ACTIONS[actionId], label: actionLabel(g, actionId, COMBAT_ACTIONS[actionId].label) };
     const living = c.enemies.filter((e) => e.hp > 0);
@@ -1439,13 +1482,14 @@ function stepNoDice(g, actionId, targetIdx) {
             let learned = false, landed = false;
             const w0 = weaponMastery(g, key), a0 = fightAdapt(c, key); // v0.11.115 (MA3, W50): counted below, after this round's checks; MB1 (SA): every target at the value the card shows
             for (const tg of targets) {
-                const r = rollCheck(g, act.skill, tg.dc + act.dcMod, a0 + (act.unarmed ? unarmedMastery(g) : w0)); // v0.11.114 (PA2, UM); v0.11.115 (MA3: the memory, FX; the move's familiarity, W50)
+                const r = rollCheck(g, act.skill, tg.dc + act.dcMod, a0 + (act.unarmed ? unarmedMastery(g) : w0) + stanceAtk(g)); // v0.11.296 (P64-A): Flowing's −1 // v0.11.114 (PA2, UM); v0.11.115 (MA3: the memory, FX; the move's familiarity, W50)
                 const band = T >= 10 && r.ratio < 1 && act.id !== 'blast' ? 'full' : bandOf(r.ratio); // v0.11.100 (SB1, T): the T10 no-miss is the constructs' (the sung weapons'), not the Qi blast's
                 lines.push(`${act.label}${targets.length > 1 ? ` → ${tg.name}` : ''}: ${checkText(r)} — ${{ double: 'a clean, deep hit', full: 'hit', glance: 'a glancing blow', miss: 'miss' }[band]}`);
                 if ((band === 'glance' || band === 'miss') && !learned && learnedSoFar(c, key) < ADAPT_FIGHT_MAX) { c.adapt[key] = (c.adapt[key] || 0) + ADAPT_FIGHT_STEP; learned = true; lines.push(`  You read the opening better. (+${ADAPT_FIGHT_STEP} to ${kLabel} this fight)`); } // v0.11.115 (MA3, FX): not past the cap the memory shares
                 if (band === 'miss') continue;
                 let dmg = dmgRoll(g, actionDmg(g, act)) * (band === 'double' ? 2 : 1);
                 if (band === 'glance') dmg = Math.floor(dmg / 2);
+                dmg = stanceHit(g, dmg); // v0.11.296 (P64-A): Striking ×1.5, Rooted −1 (before the foe's armour, as measured)
                 if (act.pierce && T < 3 && (tg.dr || 0) > 0 && !c.blastPierced) { c.blastPierced = true; lines.push(`  ${QI_BLAST_PIERCE.replace('{foe}', tg.name)}`); }
                 dmg = Math.max(0, dmg - (T >= 3 || act.pierce ? 0 : (tg.dr || 0))); // v0.11.95 (Q1): the Qi blast ignores armour
                 const mood = moodOf(c, tg); // v0.11.113 (DA1, HD)
@@ -1504,9 +1548,9 @@ function stepNoDice(g, actionId, targetIdx) {
         if (c.aloft && !e.flies) { lines.push(AIR_TEXT.reach.replace('{foe}', e.name)); continue; } // v0.11.112 (FF1)
         const big = bigBlowDue(c, e); // v0.11.113 (DA1, TL)
         if (big && guard) { lines.push(foeFill(TELL_TEXT.bigAvoided, e.name)); continue; } // DB1 (P): Fable kept it for people too
-        const r = rollCheck(g, 'GU', e.atk, (guard ? guardBonus(g) : 0) + (c.memDef || 0)); // v0.11.252 (P22-A, FD): the tribute remembered on defence
+        const r = rollCheck(g, 'GU', e.atk, (guard ? guardBonus(g) : 0) + (c.memDef || 0) + stanceDef(g, guard)); // v0.11.296 (P64-A): the stance's defence (Rooted's Guard +1) // v0.11.252 (P22-A, FD): the tribute remembered on defence
         if (r.ratio >= 1) { lines.push(`${e.name} attacks: you defend (${checkText(r)}) — avoided.`); continue; }
-        let dmg = insightBlow(g, hitDamage(e.dmg, e.realm, g.james.realm, jamesDr(g))); // v0.11.288 (P56-A): the 'blow' Insights
+        let dmg = Math.max(0, insightBlow(g, hitDamage(e.dmg, e.realm, g.james.realm, jamesDr(g))) - stanceDr(g)); // v0.11.288 (P56-A): the 'blow' Insights; v0.11.296 (P64-A): Rooted's DR +1 after them, as measured
         const soaked = []; // v0.11.95 (Q1): the Qi shield soaks the blow first (as measured), what gets through is halved as before; its lines after the attack's (review)
         if (c.qshieldHp > 0 && dmg > 0) {
             const t1 = (x) => Math.round(x * 10) / 10; // v0.11.104 (SH1, S1): the soak is in tenths; every step to 0.1, so no float noise reaches the log or HP
@@ -1524,7 +1568,7 @@ function stepNoDice(g, actionId, targetIdx) {
         }
         if (big) dmg *= BIG_BLOW;
         g.james.hp = hpAfterBlow(g, dmg); // v0.11.288 (P56 review, L4)
-        lines.push(`${e.name} attacks: you defend (${checkText(r)}) — ${r.ratio >= 0.5 ? 'it only half lands' : 'it lands'}: ${dmg} (DR ${jamesDr(g)}).`, ...soaked);
+        lines.push(`${e.name} attacks: you defend (${checkText(r)}) — ${r.ratio >= 0.5 ? 'it only half lands' : 'it lands'}: ${dmg} (DR ${Math.round((jamesDr(g) + stanceDr(g)) * 10) / 10}).`, ...soaked);
         if (braced) lines.push(braced); // v0.11.295 (P63-A, GM-a)
         if (big) lines.push(TELL_TEXT.bigLands);
         if (e.thief && !c.stole && dmg > 0 && combatHooks.steal) { const k = combatHooks.steal(g); if (k) { g.inventory[k]--; c.stole = true; lines.push(foeFill(TELL_TEXT.theft, e.name).replace('{item}', itemNames[k]?.name || k)); } } // v0.11.113 (DA1, CS)
@@ -1656,7 +1700,7 @@ export function combatFlee(g) {
         return { lines, done: 'flee', next };
     }
     const biter = c.enemies.filter((e) => e.hp > 0).reduce((a, e) => (e.dmg > a.dmg ? e : a));
-    const dmg = insightBlow(g, hitDamage(biter.dmg, biter.realm, g.james.realm, jamesDr(g))); // v0.11.288 (P56-A)
+    const dmg = Math.max(0, insightBlow(g, hitDamage(biter.dmg, biter.realm, g.james.realm, jamesDr(g))) - stanceDr(g)); // v0.11.288 (P56-A); v0.11.296 (P64 review M1-a): Rooted's DR +1 on the bite too
     g.james.hp = hpAfterBlow(g, dmg); // v0.11.288 (P56 review, L4)
     lines.push(`Something bites on the way out: −${dmg} HP.`);
     if (c.wait) for (const k of Object.keys(c.wait)) c.wait[k] -= 1; // v0.11.116 (WB1, FR; review low 4): a failed run is a round for the rhythm
@@ -1771,6 +1815,7 @@ export function flipFill(g) {
  */
 export function archiveFill(g) {
     const s = g.stats || (g.stats = {});
+    if ((g.coil?.n || 1) > 1 && Array.isArray(g.coil?.known) && !g.coil.known.includes('stances')) g.coil.known.push('stances'); // v0.11.296 (P64-A + SA-C): a save with a rewind behind it knows the stances (coil.js endCoil gives them at the first)
     if (s.marks == null) {
         let m = (Number(g.tasks?.threads?.arcs) || 0) & 511;
         if ((g.coil?.act || 0) === 1) m |= 7;

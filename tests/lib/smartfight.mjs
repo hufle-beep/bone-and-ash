@@ -3,7 +3,7 @@
 // every third round, else the blade, else darts", which lost to "the blade every round" (the fight lab: 67.0 against
 // 71.2% of 5,553 fight states); this rule won 71.8% (v0.11.96; with v0.11.97's reserve 73.1% of 6,242; with v0.11.98's
 // no shield on the fragile knife 73.2% of 6,259, against 72.9% on the same states). Tool code only: no game file imports it.
-import { COMBAT_ACTIONS, actionCost, jamesHpMax, airStrike, bigBlowDue, moodOf, postureDue, waitLeft, songPays, AIR_STALL_WARN } from '../../js/core/game.js';
+import { COMBAT_ACTIONS, actionCost, jamesHpMax, airStrike, airFights, bigBlowDue, moodOf, postureDue, waitLeft, songPays, AIR_STALL_WARN, stanceOpen, setStance } from '../../js/core/game.js';
 import { actionOpen, fragileKnife, fightStyle } from '../../js/core/forms.js';
 
 /** The share of James's max HP at or under which the bot raises the Qi shield (S). */
@@ -41,6 +41,7 @@ export const SMART_SALVE_AT = 0.35;
  * waits for the retune: roadmap section 2). In a spar or a brawl the game turns a move that isn't open there into its own (`fightAction`).
  */
 export function smartAction(g, t = 0) {
+    if (stanceOpen(g) && g.combat.stance === undefined) setStance(g, smartStance(g)); // v0.11.296 (P64-A, BR): once, at the fight's first move
     if (actionOpen(g, 'salve') && g.james.hp > 0 && g.james.hp <= SMART_SALVE_AT * jamesHpMax(g)) return 'salve';
     const a = baseAction(g, t), c = g.combat;
     // v0.11.114 (owner pick PA2, SS): Say something when a foe postures this round (not stunned, staggered or held), while no heavy foe
@@ -50,6 +51,15 @@ export function smartAction(g, t = 0) {
     if (!actionOpen(g, 'remark') || c.enemies.some((e) => e.hp > 0 && e.heavy && !e.postures) || (a === 'dart' && airStrike(g, 'dart'))) return a;
     return c.enemies.some((e) => postureDue(c, e) && !e.staggered && !e.atBay && !(e.flustered > 0)) ? 'remark' : a;
 }
+/**
+ * v0.11.296 (owner pick P64-A, BR): the bots' stance, taken once at a fight's first move and held: Striking while a heavy foe is in the
+ * fight or he fights from the air (airFights: Act 1 on, flying) and no foe flies, whether or not his darts are sung yet (the measured
+ * rule; the P64 review's L9: from the air no blow reaches him, so defence costs nothing),
+ * else Rooted; never Flowing (it keeps HP, the lab's 77.6% of wins). Measured before the pick (`claude/p64-options.md`; the fight lab,
+ * 300 games, 6,227 states): none 79.0%, this rule 85.3%, the best stance per fight 86.0%; Rooted on the rot-ape (the first rule) cost
+ * Careful's Act 1 4.11 Coils against 3.71.
+ */
+export const smartStance = (g) => (g.combat.enemies.some((e) => e.heavy) || (airFights(g) && g.combat.enemies.every((e) => !e.flies)) ? 'striking' : 'rooted');
 /**
  * v0.11.266 (owner pick P34-A, W1; roadmap-retune.md's air stalemate line: "bots that react to the warning"): from the
  * stalemate's warning (AIR_STALL_WARN stuck rounds in a row) to the fight's end the bot fights on the ground: no darts (every

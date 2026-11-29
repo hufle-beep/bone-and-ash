@@ -1,0 +1,135 @@
+[
+ {
+  "id": "R1",
+  "file": "js/core/game.js",
+  "find": "            dmg = Math.max(0, dmg - (yt.dr || 0));",
+  "replace": "            dmg = Math.max(0, stanceHit(g, dmg) - (yt.dr || 0));",
+  "note": "the stance's hit on Yuki's hits too"
+ },
+ {
+  "id": "R2",
+  "file": "js/core/game.js",
+  "find": "                const mood = moodOf(c, tg); // v0.11.113 (DA1, HD)\n",
+  "replace": "                dmg = stanceHit(g, dmg) - 0;\n                const mood = moodOf(c, tg); // v0.11.113 (DA1, HD)\n",
+  "note": "the stance's hit applied twice (again after the foe's armour)"
+ },
+ {
+  "id": "R3",
+  "file": "js/core/game.js",
+  "find": "                dmg = stanceHit(g, dmg); // v0.11.296 (P64-A): Striking ×1.5, Rooted −1 (before the foe's armour, as measured)\n                if (act.pierce && T < 3 && (tg.dr || 0) > 0 && !c.blastPierced) { c.blastPierced = true; lines.push(`  ${QI_BLAST_PIERCE.replace('{foe}', tg.name)}`); }\n                dmg = Math.max(0, dmg - (T >= 3 || act.pierce ? 0 : (tg.dr || 0))); // v0.11.95 (Q1): the Qi blast ignores armour",
+  "replace": "                if (act.pierce && T < 3 && (tg.dr || 0) > 0 && !c.blastPierced) { c.blastPierced = true; lines.push(`  ${QI_BLAST_PIERCE.replace('{foe}', tg.name)}`); }\n                dmg = Math.max(0, dmg - (T >= 3 || act.pierce ? 0 : (tg.dr || 0))); // v0.11.95 (Q1): the Qi blast ignores armour\n                dmg = stanceHit(g, dmg); // v0.11.296 (P64-A): Striking ×1.5, Rooted −1 (before the foe's armour, as measured)",
+  "note": "the stance's hit after the foe's armour"
+ },
+ {
+  "id": "R4",
+  "file": "js/core/game.js",
+  "find": "export const stanceHit = (g, dmg) => { const s = stanceNow(g); return s ? Math.max(0, Math.round(dmg * (s.mul || 1)) + (s.dmg || 0)) : dmg; };",
+  "replace": "export const stanceHit = (g, dmg) => { const s = stanceNow(g); return s ? Math.max(0, Math.floor(dmg * (s.mul || 1)) + (s.dmg || 0)) : dmg; };",
+  "note": "Striking rounds down, not to the nearest"
+ },
+ {
+  "id": "R5",
+  "file": "js/core/game.js",
+  "find": "        if (r.ratio >= 0.5) dmg = Math.floor(dmg / 2);",
+  "replace": "        if (r.ratio >= 0.5) dmg = Math.max(0, Math.floor((dmg + stanceDr(g)) / 2) - stanceDr(g));",
+  "note": "Rooted's DR after the half-land halving"
+ },
+ {
+  "id": "R6",
+  "file": "js/core/game.js",
+  "find": "        let dmg = Math.max(0, insightBlow(g, hitDamage(e.dmg, e.realm, g.james.realm, jamesDr(g))) - stanceDr(g));",
+  "replace": "        let dmg = Math.max(0, insightBlow(g, hitDamage(e.dmg, e.realm, g.james.realm, jamesDr(g) + stanceDr(g))));",
+  "note": "Rooted's DR before the 'blow' Insights (into hitDamage)"
+ },
+ {
+  "id": "R7",
+  "file": "js/core/game.js",
+  "find": "export const stanceOpen = (g) => !!g?.combat && !g.combat.style && stancesKnown(g) && (!STANCE_ACT1 || inAct1(g));",
+  "replace": "export const stanceOpen = (g) => !!g?.combat && !g.combat.style && stancesKnown(g) && (!STANCE_ACT1 || inAct1(g) || (g.stats?.clears || 0) > 0);",
+  "note": "stances in the prologue of a whole-game pass after a won clear"
+ },
+ {
+  "id": "R8",
+  "file": "tests/lib/smartfight.mjs",
+  "find": "(airFights(g) && g.combat.enemies.every((e) => !e.flies))",
+  "replace": "(airFights(g) && g.combat.enemies.some((e) => !e.flies))",
+  "note": "BR: Striking from the air with a flyer among the foes"
+ },
+ {
+  "id": "R9",
+  "file": "js/main.js",
+  "find": "lines.push(`${a.salve ? 'Giving ground' : 'Guarding'}: defence +${n1(guardBonus(g) + stanceDef(g, true))} this round.`);",
+  "replace": "lines.push(`${a.salve ? 'Giving ground' : 'Guarding'}: defence +${n1(guardBonus(g))} this round.`);",
+  "note": "the Guard hold text without the stance"
+ },
+ {
+  "id": "R10",
+  "file": "js/core/news.js",
+  "find": "Rooted (DR +1, Guard +1, his hits 1 less)",
+  "replace": "Rooted (DR +2, Guard +1, his hits 1 less)",
+  "note": "What's new's numbers wrong"
+ },
+ {
+  "id": "R11",
+  "file": "js/core/game.js",
+  "find": "    { const st = stanceNow(g) ? c.stance : null; if (st !== (c.stanceSaid || null)) {",
+  "replace": "    { const st = stanceNow(g) ? c.stance : null; if (st && st !== (c.stanceSaid || null)) {",
+  "note": "no drop line"
+ },
+ {
+  "id": "R12",
+  "file": "js/core/coil.js",
+  "find": "    if (!(c.known || []).includes('stances')) g.flags.stances = true;",
+  "replace": "    if (why !== 'choice' && !(c.known || []).includes('stances')) g.flags.stances = true;",
+  "note": "no stances from a Coil ended by choice"
+ },
+ {
+  "id": "R14",
+  "file": "js/core/game.js",
+  "find": "    const dmg = insightBlow(g, hitDamage(biter.dmg, biter.realm, g.james.realm, jamesDr(g))); // v0.11.288 (P56-A)",
+  "replace": "    const dmg = Math.max(0, insightBlow(g, hitDamage(biter.dmg, biter.realm, g.james.realm, jamesDr(g))) - 2 * stanceDr(g)); // v0.11.288 (P56-A)",
+  "note": "a failed run's bite takes Rooted's DR twice (no pin either way)"
+ },
+ {
+  "id": "R15",
+  "file": "js/core/game.js",
+  "find": "        if (big) dmg *= BIG_BLOW;",
+  "replace": "        if (big) dmg = Math.max(0, dmg * BIG_BLOW - stanceDr(g));",
+  "note": "Rooted's DR taken again off the big blow"
+ },
+ {
+  "id": "R13",
+  "file": "js/core/game.js",
+  "find": "                if (mood === 'proud' && dmg > 0) dmg *= 2;",
+  "replace": "                if (mood === 'proud' && dmg > 0) dmg = stanceHit(g, dmg) * 2;",
+  "note": "the stance's hit taken again on a proud foe's doubling"
+ },
+ {
+  "id": "R16",
+  "file": "js/core/game.js",
+  "find": "                dmg = stanceHit(g, dmg); // v0.11.296 (P64-A): Striking ×1.5, Rooted −1 (before the foe's armour, as measured)",
+  "replace": "                if (!act.pierce) dmg = stanceHit(g, dmg);",
+  "note": "no stance on the Qi blast"
+ },
+ {
+  "id": "R17",
+  "file": "js/core/game.js",
+  "find": "export const stancesKnown = (g) => Array.isArray(g?.coil?.known) && g.coil.known.includes('stances');",
+  "replace": "export const stancesKnown = (g) => !!g?.flags?.stances || (Array.isArray(g?.coil?.known) && g.coil.known.includes('stances'));",
+  "note": "the stances usable in the Coil that finds them (the flag read as known)"
+ },
+ {
+  "id": "R12b",
+  "file": "js/core/coil.js",
+  "find": "    if (!(c.known || []).includes('stances') && !g.flags.stances) {",
+  "replace": "    if (why !== 'choice' && !(c.known || []).includes('stances') && !g.flags.stances) {",
+  "note": "no stances from a Coil ended by choice"
+ },
+ {
+  "id": "R14b",
+  "file": "js/core/game.js",
+  "find": "jamesDr(g))) - stanceDr(g)); // v0.11.288 (P56-A); v0.11.296 (P64 review M1-a)",
+  "replace": "jamesDr(g))) - 2 * stanceDr(g)); // v0.11.288 (P56-A); v0.11.296 (P64 review M1-a)",
+  "note": "the run's bite takes Rooted's DR twice"
+ }
+]

@@ -13,6 +13,7 @@ export const FAQ_YUKI = {
     "Skills and checks": "My Fight may not pass his General Use. So I wait for him. I am used to it.",
     "Yuki's job": "I hunt while he works. Sometimes double, sometimes nothing. Sometimes I eat it; there was no room.",
     "Fights": "When a foe draws up for a speech, say something. It is the one time his mouth helps.",
+    "Stances": "Nobody taught him these. He was hit until they stayed, which is slower, and he calls it remembering.",
     "Flight": "The locals stare regardless. I keep count.",
     "Meditation, Saturation and realms": "He sits still and we both rise. The tribulation finds nothing to burn. I enjoy that part.",
     "Meridians": "Mine open as his do, so I would thank him to get on.",

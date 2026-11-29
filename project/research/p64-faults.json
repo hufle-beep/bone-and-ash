@@ -1,0 +1,79 @@
+[
+ {
+  "id": "F1",
+  "file": "js/core/game.js",
+  "find": "    striking: { mul: 1.5, def: -1 },",
+  "replace": "    striking: { mul: 1.5, def: 0 },",
+  "note": "Striking costs no defence"
+ },
+ {
+  "id": "F2",
+  "file": "js/core/game.js",
+  "find": "export const stanceOpen = (g) => !!g?.combat && !g.combat.style && stancesKnown(g) && (!STANCE_ACT1 || inAct1(g));",
+  "replace": "export const stanceOpen = (g) => !!g?.combat && !g.combat.style && stancesKnown(g);",
+  "note": "stances in the prologue"
+ },
+ {
+  "id": "F3",
+  "file": "js/core/game.js",
+  "find": "export const stanceOpen = (g) => !!g?.combat && !g.combat.style && stancesKnown(g) && (!STANCE_ACT1 || inAct1(g));",
+  "replace": "export const stanceOpen = (g) => !!g?.combat && stancesKnown(g) && (!STANCE_ACT1 || inAct1(g));",
+  "note": "stances in a spar"
+ },
+ {
+  "id": "F4",
+  "file": "js/core/game.js",
+  "find": "export const stanceDef = (g, guard = false) => { const s = stanceNow(g); return s ? (s.def || 0) + (guard ? s.guard || 0 : 0) : 0; };",
+  "replace": "export const stanceDef = (g, guard = false) => { const s = stanceNow(g); return s ? (s.def || 0) + (s.guard || 0) : 0; };",
+  "note": "Rooted's Guard +1 on every round"
+ },
+ {
+  "id": "F5",
+  "file": "js/core/coil.js",
+  "find": "    if (!(c.known || []).includes('stances')) g.flags.stances = true;",
+  "replace": "    if (actOf(g) === 1 && !(c.known || []).includes('stances')) g.flags.stances = true;",
+  "note": "the Insight only at an Act 1 Coil end (SA-A)"
+ },
+ {
+  "id": "F6",
+  "file": "tests/lib/smartfight.mjs",
+  "find": "    if (stanceOpen(g) && g.combat.stance === undefined) setStance(g, smartStance(g));",
+  "replace": "    if (stanceOpen(g)) setStance(g, smartStance(g));",
+  "note": "the bots override a taken stance every move"
+ },
+ {
+  "id": "F7",
+  "file": "js/core/game.js",
+  "find": "                dmg = stanceHit(g, dmg); // v0.11.296",
+  "replace": "                if (band !== 'glance') dmg = stanceHit(g, dmg); // v0.11.296",
+  "note": "no stance on a glancing hit"
+ },
+ {
+  "id": "F8",
+  "file": "js/core/game.js",
+  "find": "    if ((g.coil?.n || 1) > 1 && Array.isArray(g.coil?.known) && !g.coil.known.includes('stances')) g.coil.known.push('stances');",
+  "replace": "",
+  "note": "no old-save fill"
+ },
+ {
+  "id": "F9",
+  "file": "js/main.js",
+  "find": "if (setStance(g, g.combat?.stance === b.dataset.stance ? null : b.dataset.stance)) autosave();",
+  "replace": "if (setStance(g, b.dataset.stance)) autosave();",
+  "note": "a second tap doesn't drop"
+ },
+ {
+  "id": "C10",
+  "file": "js/story/coil_scenes.js",
+  "find": "if (g.coil.stancesNew) { delete g.flags.stances; delete g.coil.stancesNew; }",
+  "replace": "",
+  "note": "Not yet keeps the find (L1)"
+ },
+ {
+  "id": "C11",
+  "file": "js/main.js",
+  "find": "${x.held || x.wait ? '' :",
+  "replace": "${x.held ? '' :",
+  "note": "the Archive's prologue row says from the next Coil (L4)"
+ }
+]

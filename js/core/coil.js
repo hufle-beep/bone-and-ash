@@ -34,7 +34,9 @@ export const REMEMBER = { roots: 'the roots under the hollow', bone_sung: 'the s
     // v0.11.287 (owner pick P55-A, IN-13): three more of design.md's Insights, kept as the others (archive.js INSIGHTS)
     bl_tracker: 'how Ya reads a trail in the moss', told_hearth: 'what a Hearth Tree is, said aloud', grove: 'where the seed took root in Ashfall',
     // v0.11.292 (owner pick P60-A, KM-bs, D1): the 4 with a scene of their own (Fable's words)
-    root_memory: 'what the clearing\'s roots remember', wyrm_lore: 'how the root-wyrm swings its head', drowned_rites: 'how to sit the drowned to rest', cinder_lore: 'how the ashen hills teach you to fall' };
+    root_memory: 'what the clearing\'s roots remember', wyrm_lore: 'how the root-wyrm swings its head', drowned_rites: 'how to sit the drowned to rest', cinder_lore: 'how the ashen hills teach you to fall',
+    // v0.11.296 (owner picks P64-A + SA-C + D1): the stances, set at the end of James's first Coil (endCoil), any act (Fable's words)
+    stances: 'how to stand in fights nobody but Yuki remembers' }; // CN-Y (the P64 review's M3: the Coil screen says Yuki remembers all of it)
 export const KNOW_TEXT = { lore1: 'what the tribute is', lore_realms: 'the realms, from Old Wen', lore_tree: 'the story of the dead tree', saw_lights: 'where the night lights go' };
 export const HEAD_START = 0.25;
 /** v0.11.249 (P19-A, RL): the bar for Mei Lin's remembered line (act1_common.js KISS_MEI; core does not import the story's gates). */
@@ -69,6 +71,7 @@ export const tabWhy = (g) => (g.scene === 'collectors_lost' ? 'tribute' : g.scen
 export function endCoil(g, why, back = null) {
     const c = coil(g);
     c.why = why; c.back = back;
+    if (!(c.known || []).includes('stances') && !g.flags.stances) { g.flags.stances = true; c.stancesNew = true; } // the P64 review's L1: "Not yet" takes it back (coil_scenes.js); v0.11.296 (P64-A + SA-C): James's first Coil end gives the stances (game.js STANCES), remembered at the rewind; usable from Act 1 on
 }
 /** This Coil's finds, as the Coil screen and the rewind see them (REMEMBER and KNOW_TEXT flags set now, in that order). */
 const insightFinds = (g) => [...Object.keys(REMEMBER), ...Object.keys(KNOW_TEXT)].filter((f) => g.flags?.[f]);
@@ -80,6 +83,7 @@ export function remember(g) {
     const c = coil(g);
     if (!Array.isArray(c.known)) c.known = [];
     for (const f of finds(g)) if (!c.known.includes(f)) c.known.push(f);
+    delete c.stancesNew; // the P64 review's L1: kept now, so Not yet has nothing to take back
 }
 
 /** What this Coil gained and what James remembers (the Coil screen). */
@@ -110,10 +114,11 @@ export function coilReport(g) {
     const yuki = Object.entries(g.tasks.fam || {}).filter(([id, f]) => isYukiJob(id) && f > (s.fam[id] || 0)).map(([id, f]) => ({ id, f })).sort((a, b) => a.id.localeCompare(b.id));
     const fresh = finds(g).filter((f) => !(c.known || []).includes(f)).length; // P56-A (UI-p): this Coil's own finds, whose power starts next Coil
     const freshR = recipeFinds(g).filter((f) => !(c.known || []).includes(f)).length; // v0.11.291 (P59-A): this Coil's new recipes, made from the next Coil
-    const freshI = fresh - freshR;
+    const stWait = actOf(g) === 0 && finds(g).includes('stances') && !(c.known || []).includes('stances'); // the P64 review's L4: in the prologue the stances' find waits for Act 1, not the next Coil
+    const freshI = fresh - freshR - (stWait ? 1 : 0);
     const newR = recipeFinds(g).filter((f) => !(c.known || []).includes(f)), isBench = (f) => ACT1_RECIPE_IDS.some((id) => f === `r:${id}`);
     const benchR = newR.some(isBench), shopR = newR.some((f) => !isBench(f)); // v0.11.293 (P61-A): an Act 1 tier recipe is made at a bench, not the Workshop (review L5: both kinds)
-    return { n: c.n, why: c.why, gained, known, fresh: freshI, freshR, benchR, shopR, near: near.slice(0, 3), yuki };
+    return { n: c.n, why: c.why, gained, known, fresh: freshI, stWait, freshR, benchR, shopR, near: near.slice(0, 3), yuki };
 }
 
 /* ---------- v0.11.227 (owner pick KA1 + XW-a): the realm kept for a won game ---------- */
