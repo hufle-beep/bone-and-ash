@@ -1,6 +1,6 @@
 # Changelog, part 7: Bone and Ash
 
-Versions from 0.11.265, newest first, moved word for word from `changelog.md` (the size rule MD: the docs every push changes stay under 20 KB), from v0.11.287 (0.11.265), v0.11.288 (0.11.266), v0.11.289 (0.11.267), v0.11.290 (0.11.268), v0.11.291 (0.11.269), v0.11.292 (0.11.270, 0.11.271), v0.11.293 (0.11.272) and v0.11.294 (0.11.273), when `changelog-6.md` reached 20 KB. Newer versions: `changelog.md`. Older: `changelog-6.md` … `changelog-2.md`.
+Versions from 0.11.265, newest first, moved word for word from `changelog.md` (the size rule MD: the docs every push changes stay under 20 KB), from v0.11.287 (0.11.265), v0.11.288 (0.11.266), v0.11.289 (0.11.267), v0.11.290 (0.11.268), v0.11.291 (0.11.269), v0.11.292 (0.11.270, 0.11.271), v0.11.293 (0.11.272), v0.11.294 (0.11.273) and v0.11.295 (0.11.274), when `changelog-6.md` reached 20 KB. Newer versions: `changelog.md`. Older: `changelog-6.md` … `changelog-2.md`.
 
 | Version | Date | Commit | What changed |
 |---|---|---|---|
