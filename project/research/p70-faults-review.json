@@ -1,0 +1,114 @@
+[
+ {
+  "id": "F1",
+  "file": "js/story/lore_texts.js",
+  "find": "To do, in no fixed order: find out whether bone still comes when I call it, and sit down and taste the Qi before I trust anything else here.",
+  "replace": "The Qi here is poisoned: it tastes of grief and old blood, and the Axiom composts it all the same.",
+  "note": "clearing: the old finding back"
+ },
+ {
+  "id": "F2",
+  "file": "js/story/lore_texts.js",
+  "find": "A forest this size feeds something,",
+  "replace": "The bone field answers my Convergence. A forest this size feeds something,",
+  "note": "wilds: a later find (the bone field) not in NOT"
+ },
+ {
+  "id": "F3",
+  "file": "js/story/lore_texts.js",
+  "find": "I expect it to be thorough.",
+  "replace": "I expect it to be thorough. The scroll names an Elder, and a day.",
+  "note": "fallout: the next screen (fo_envoy) leaked"
+ },
+ {
+  "id": "F4",
+  "file": "js/story/lore_texts.js",
+  "find": "and my Convergence singing louder for it.",
+  "replace": "and my Convergence finding a Hearth Tree in it, with the middle cut out.",
+  "note": "root_road: the hand-on-root find leaked"
+ },
+ {
+  "id": "F5",
+  "file": "js/story/lore_texts.js",
+  "find": "It has no business here.",
+  "replace": "It has no business here. It is a Hearth Tree, and someone killed it.",
+  "note": "root_road: a later finding (the killing)"
+ },
+ {
+  "id": "F6",
+  "file": "js/story/lore_texts.js",
+  "find": "\"A gong at dawn. Ashfall has never had one;",
+  "replace": "\"The Sect has answered what happened at the tribute, and Ashfall's council has met over it. Ashfall has never had one;",
+  "note": "fallout: old opening back"
+ },
+ {
+  "id": "F7",
+  "file": "js/story/act1_blackroot.js",
+  "find": "\"Hill rule,\" Ya says, very low. \"Everything up here hits out of the ash. It kicks up a cloud, then it swings low. So you don't stand in the cloud. When it lands, and it lands, you roll.\"\n\n\"I have meat,\" she adds. \"Smoked. It's greedy. If I draw it off to the side, you can hit it from above while it eats.\"`",
+  "replace": "\"I have meat,\" Ya says, very low. \"Smoked. It's greedy. If I draw it off to the side, you can hit it from above while it eats.\"\n\n\"Hill rule,\" Ya adds. \"Everything up here hits out of the ash. It kicks up a cloud, then it swings low. So you don't stand in the cloud. When it lands, and it lands, you roll.\"`",
+  "note": "ah_ridge_end: swap undone"
+ },
+ {
+  "id": "F8",
+  "file": "js/story/act1_blackroot.js",
+  "find": "\"Hill rule,\" Ya says, very low.",
+  "replace": "\"Hill rule,\" Ya adds.",
+  "note": "hill rule tag"
+ },
+ {
+  "id": "F9",
+  "file": "js/story/act1_blackroot.js",
+  "find": "\"I have meat,\" she adds.",
+  "replace": "\"I have meat,\" Ya says.",
+  "note": "meat tag"
+ },
+ {
+  "id": "F10",
+  "file": "js/story/stomp_act1.js",
+  "find": "'You keep your knees loose. This will hurt.'",
+  "replace": "'You set your feet. This will hurt.'",
+  "note": "ape old line"
+ },
+ {
+  "id": "F11",
+  "file": "js/story/stomp_act1.js",
+  "find": "Ya goes loose in the knees.",
+  "replace": "Ya plants her feet.",
+  "note": "wyrm old line"
+ },
+ {
+  "id": "F12",
+  "file": "js/story/stomp_act1.js",
+  "find": "Ya goes loose in the knees.",
+  "replace": "Ya digs in her heels.",
+  "note": "wyrm: another braced stance"
+ },
+ {
+  "id": "F3b",
+  "file": "js/story/lore_texts.js",
+  "find": "I expect it to be thorough.",
+  "replace": "The scroll names an Elder.",
+  "note": "fallout: the next screen (fo_envoy) leaked, same length"
+ },
+ {
+  "id": "F4b",
+  "file": "js/story/lore_texts.js",
+  "find": "and my Convergence singing louder for it.",
+  "replace": "and my Convergence hearing a Hearth Tree, cut.",
+  "note": "root_road: the hand-on-root find leaked, same length"
+ },
+ {
+  "id": "F5b",
+  "file": "js/story/lore_texts.js",
+  "find": "It has no business here.",
+  "replace": "Someone killed it here.",
+  "note": "root_road: a later finding, same length"
+ },
+ {
+  "id": "F13",
+  "file": "js/story/lore_texts.js",
+  "find": "a young man in crimson silk, two attendants,",
+  "replace": "a rider in crimson, one lacquered tube,",
+  "note": "fallout: another route as the only one (no test on route-neutrality)"
+ }
+]

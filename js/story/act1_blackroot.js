@@ -1457,6 +1457,7 @@ You are putting real effort into not looking pleased. Yuki, next to you, is putt
     ah_ridge_end: {
         id: 'ah_ridge_end', title: 'The Pass', art: 'rot_ape', place: `${P} — the last pass`,
         enter: (g) => { g.flags.cinder_lore = true; return []; }, // v0.11.292 (owner pick P60-A, KM-bs): Cinder lore (a foe's blow −15% from the Coil after)
+        // v0.11.302 (owner picks P70-A, D1; TX-d, the P60 review's L7): the hill rule, then the plan, so the plan sits above its label
         text: `The pass is a notch cut in the last black ridge. Through it, near enough now to be the whole of the sky, stands the dead tree.
 
 The rot-ape sits in the notch. It is as big as a hut. Its fur is moss, alive, with other things growing in it: fungus, small ferns, a bird's nest. Its eyes are a milky, poisoned green. Bones lie all round it: elk, wolf, hawk, and one heap still dressed in the rags of crimson robes.
@@ -1465,9 +1466,9 @@ The rot-ape sits in the notch. It is as big as a hut. Its fur is moss, alive, wi
 
 Mei Lin takes Ya's hand. She simply takes it, and Ya lets her.
 
-"I have meat," Ya says, very low. "Smoked. It's greedy. If I draw it off to the side, you can hit it from above while it eats."
+"Hill rule," Ya says, very low. "Everything up here hits out of the ash. It kicks up a cloud, then it swings low. So you don't stand in the cloud. When it lands, and it lands, you roll."
 
-"Hill rule," Ya adds. "Everything up here hits out of the ash. It kicks up a cloud, then it swings low. So you don't stand in the cloud. When it lands, and it lands, you roll."`,
+"I have meat," she adds. "Smoked. It's greedy. If I draw it off to the side, you can hit it from above while it eats."`,
         choices: [
             { text: 'Ya\'s plan. Lure it with the meat; hit it from above.', check: { skill: 'GU', dc: 6, bonus: (g) => (g.flags.bl_tracker ? 1 : 0) }, time: 30, do: (g) => { g.flags.ape_lured = true; return ['It goes for the bait. A white spike has one of its eyes before it learns you exist.']; }, failDo: () => ['Your smell is on the meat. It comes for the source.'], to: 'ape_lured' },
             { text: 'Straight at it. All of you, together.', combat: apeFight, to: 'ape_won' },

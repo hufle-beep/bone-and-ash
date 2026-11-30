@@ -111,6 +111,19 @@ for (const [ending, lu] of [['fought', 1], ['bluff', 1], ['paid', 1], ['lost', 0
     const g = ensureBars(newGame(1234, { closed: true })); Object.assign(g.flags, { ending, lu_won: lu, long: true, forest_day: 3 });
     SAMPLES.push(ensureBars(g));
 }
+// v0.11.302 (owner pick P70-A, TX-e2; the lint's RD leftovers): the night events, each one set as its scene's `enter` would set it (the text
+// reads the flag the entry draws), so `night_event` (the forest's six) and `bl_night_event` (the Blackroot's eleven, in their region, both
+// companions along) are read too
+for (const ev of ['lights', 'rain', 'crows', 'rats', 'lizard', 'gift']) for (const [form, realm, k] of [['cat', 0, 0], ['human', 7, 0], ['cat', 0, 1]] /* RV-A (the P70 review's L3): the woman's branches and the second night too */) {
+    const g = ensureBars(newGame(1234, { closed: true })); g.yuki.realm = realm; g.james.realm = realm; g.yuki.form = form; Object.assign(g.flags, { long: true, forest_day: 2, night_ev: ev });
+    SAMPLES.push(k ? onDay(ensureBars(g), k) : ensureBars(g));
+}
+for (const [region, evs] of [['rr', ['song', 'wolves', 'lights', 'rut', 'warm']], ['dw', ['drowned', 'rain', 'lights', 'serpent', 'mei']], ['ah', ['hawks', 'stars', 'lights', 'warm', 'mei']]]) for (const ev of evs) {
+    const g = ensureBars(newGame(1234, { closed: true })); Object.assign(g.flags, { bl_day: 2, bl_region: region, bl_ev: ev, mei_party: true, ya_party: true, ya_met: true });
+    g.minutes = 70 * 1440 + 60;
+    SAMPLES.push(ensureBars(g));
+    SAMPLES.push(onDay(ensureBars(JSON.parse(JSON.stringify(g))), 1)); // RV-A (L3): the second night's texts
+}
 // v0.11.234 (owner pick RV1 after P7-A, LS; the cold review's C L2): the roof's later nights on each of their six days (the long calendar's
 // second week), and the firesides' meal texts 2–3 (the Root Road by form, the Ashen Hills by who is warm and, with neither, by form) on a day
 // he cooked and on one he did not, so both versions of the meal lines (`cookedToday`) and the roof's cycle of six are read

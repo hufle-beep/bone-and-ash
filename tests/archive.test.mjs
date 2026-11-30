@@ -35,6 +35,8 @@ import { rootGain, ROOT_SAT } from '../js/story/act1_blackroot.js'; // v0.11.288
 import { FAQ, faqList, faqState } from '../js/core/faq.js';
 import { FAQ_YUKI } from '../js/story/faq_yuki_texts.js'; // v0.11.292 (P60-A, YV)
 import { LORE_TEXT } from '../js/story/lore_texts.js'; // v0.11.292 (P60-A, LB)
+import { STOMP } from '../js/story/power.js'; // v0.11.302 (P70-A, TX-b): the two fight openings
+import { createHash } from 'node:crypto'; // v0.11.302 (RV-A, TG1): the boxes' pins
 const faqText = (q, g) => FAQ.find(([x]) => x === q)[1](g);
 import { NOTES } from '../js/core/news.js';
 import { FED_EXTRA_PER_HOUR } from '../js/core/tasks.js';
@@ -671,7 +673,7 @@ const game = (seed = 5) => G.newGame(seed, { closed: true });
     assert(/never|kind, once/i.test(text('meditate1')) && /reach down for it/.test(text('meditate1')) && text('meditate1').indexOf('reach down') > text('meditate1').indexOf('falls short'), 'R KM: meditate1 carries Root memory after ¶3');
     assert(/Go loose/.test(text('rr_end')) && text('rr_end').indexOf('Go loose') > text('rr_end').indexOf('Antlers first') && text('rr_end').indexOf('Go loose') < text('rr_end').indexOf('something moves'), 'R KM: rr_end carries Wyrm lore after ¶3');
     assert(/a breath for each one/.test(text('dw_after')) && text('dw_after').indexOf('a breath for each one') < text('dw_after').indexOf('"Hold still,"'), 'R KM: dw_after carries Drowned rites before "Hold still"');
-    assert(/Hill rule/.test(text('ah_ridge_end')) && text('ah_ridge_end').indexOf('Hill rule') > text('ah_ridge_end').indexOf('I have meat'), 'R KM: ah_ridge_end carries Cinder lore last');
+    assert(/Hill rule/.test(text('ah_ridge_end')) && text('ah_ridge_end').indexOf('Hill rule') < text('ah_ridge_end').indexOf('I have meat'), 'R KM: ah_ridge_end carries Cinder lore, then the plan (v0.11.302, P70-A TX-d: the plan above its label)');
     // YV: one aside an entry, drawn by faqList
     assert(FAQ.every(([q]) => typeof FAQ_YUKI[q] === 'string' && FAQ_YUKI[q].length > 10) && Object.keys(FAQ_YUKI).length === FAQ.length, `R YV: an aside for every FAQ entry, no stray (${Object.keys(FAQ_YUKI).length} / ${FAQ.length})`);
     assert(Object.values(FAQ_YUKI).every((y) => !/\d/.test(y) && !/[<>]/.test(y) && y.split(/\s+/).length <= 24), 'R YV: no digits, no markup, short');
@@ -738,10 +740,15 @@ const game = (seed = 5) => G.newGame(seed, { closed: true });
     assert(A.noteMemory(mz, new Set(), { text: 'screen', reply: ['said'], moved: true, scene: 'dw_after' }).x === 'said', 'S TG1: found elsewhere than its screen: the reply, as before');
     assert(/noteMemory\(g, snap0\.mem, \{ title: v\.title, text: v\.text, reply: p\.reply, moved: g\.scene !== snap0\.scene, scene: g\.scene \}\)/.test(readFileSync(path.join(ROOT, 'js/main.js'), 'utf8')), 'S TG1: main.js passes the scene');
     // TG2 (M2): what each box may not hold before its scene
-    const NOT = { tribute: /seal/i, ashen_hills: /rot-ape|mother/i, drowned_wood: /hot spring|corrupt/i, shen_qiu: /fly|flies|master/i, heart: /Selene|Wren|founder|murder/i, root_road: /ship/i };
+    const NOT = { tribute: /seal/i, ashen_hills: /rot-ape|mother/i, drowned_wood: /hot spring|corrupt/i, shen_qiu: /fly|flies|master/i, heart: /Selene|Wren|founder|murder/i, root_road: /ship/i,
+        // v0.11.302 (owner picks P70-A, D1; TX-a): the four boxes M2 left, each to the screen it first shows on (the clearing and the wilds from
+        // `arrival`, the Fallout from `fo_start`, the Root Road from `bl_start`)
+        clearing: /grief|old blood|composts|out of nowhere/i, wilds: /honey|mushroom|mire|hollow|wolves|bones|cress|stream/i,
+        fallout: /\bYa\b|council|Shen Qiu|deadline|Outer Elder|gong|scroll|canopy|silk|rider|tube|Lu Han|hairpin|\blie\b|kneel/i /* RV-A (H1): and no route's own morning */, root_road_later: /\bsings\b|\bsong\b|bone-elk|\bcamp/i };
+    NOT.root_road = new RegExp(`${NOT.root_road.source}|${NOT.root_road_later.source}`, 'i'); delete NOT.root_road_later;
     for (const [k, re] of Object.entries(NOT)) assert(!re.test(LORE_TEXT[k]), `S TG2 (M2): the ${k} box holds nothing of a later scene (${re})`);
     // TG4: each box's opening words
-    const OPEN = { clearing: 'Field note one.', wilds: 'Black bark, grey moss,', ashfall: 'People, at last,', tribute: "The Sect's collectors", fallout: 'The Sect has answered', root_road: 'Into the Blackroot', drowned_wood: 'Black still water', ashen_hills: 'Past the drowned wood', heart: 'We are inside the dead tree.', return: 'The log was plain.', shen_qiu: 'Shen Qiu has come to Ashfall' };
+    const OPEN = { clearing: 'Field note one.', wilds: 'Black bark, grey moss,', ashfall: 'People, at last,', tribute: "The Sect's collectors", fallout: 'The morning after the tribute.' /* v0.11.302 (P70-A, RV-A H1) */, root_road: 'Ashfall saw us off' /* v0.11.302 */, drowned_wood: 'Black still water', ashen_hills: 'Past the drowned wood', heart: 'We are inside the dead tree.', return: 'The log was plain.', shen_qiu: 'Shen Qiu has come to Ashfall' };
     assert(Object.entries(OPEN).every(([k, o]) => LORE_TEXT[k].startsWith(o)), 'S TG4: each box opens as drafted');
     // TG3: each aside pinned to its entry by its opening words
     const YOPEN = { 'James and Yuki': 'The doctorate was', 'What is the goal?': 'Survive, then', 'How do I play?': 'Hold a card', 'HP, Convergence and Fed': 'Hungry, he is', 'Days, sleep and the night': 'Whatever comes in the dark', 'Results and the Journal': 'The Journal keeps', 'Saving and settings': 'Download a copy.', 'The Android app': 'The app and the browser', 'Work cards and familiarity': 'What he does badly', 'Skills and checks': 'My Fight may not pass', "Yuki's job": 'I hunt while he works.', 'Fights': 'When a foe draws up', Stances: 'Nobody taught him', 'Flight': 'The locals stare', 'Meditation, Saturation and realms': 'He sits still', 'Meridians': 'Mine open as his do', 'The Coil': 'Ending a Coil by choice', 'What carries over': 'The realm goes back', 'People, friendship and affection': 'Everyone gets two numbers.', 'The Crimson Lotus': 'They form a new', 'The hammerspace': 'Folded space with a ceiling.', 'Bone-work': 'A rewind takes the pieces', "Yuki's forms": 'I gain forms', 'Act 1': 'Another act, another deadline.', 'Limits you have hit': 'The ceilings stay', 'The Long Forest': 'Climb as far as you like.', 'Words': 'He writes a note' };
@@ -757,9 +764,26 @@ const game = (seed = 5) => G.newGame(seed, { closed: true });
     // TG8: each paragraph whole, both ends, and the cuts (M3, L1, L2)
     const scr = (id) => { const w = game(); G.startActCoil(w, 1); goTo(w, SCENES, id); return sceneView(w, SCENES).text; };
     assert(/Under the angry ghosts[^\n]*the longer you sit\./.test(scr('meditate1')), 'S TG8: Root memory whole');
-    assert(/"It doesn't bite to kill\.[^\n]*hold still\."/.test(scr('rr_end')) && !/brace/i.test(scr('rr_end')), 'S TG8 + M3: Wyrm lore whole, no "brace" before "Ya plants her feet"');
+    assert(/"It doesn't bite to kill\.[^\n]*hold still\."/.test(scr('rr_end')) && !/brace/i.test(scr('rr_end')), 'S TG8 + M3: Wyrm lore whole, no "brace" before the wyrm');
+    {   // v0.11.302 (owner picks P70-A, D1; TX-b, the P60 review's M3 rest): the openings after the lessons go loose, never plant or set their feet
+        const w = game(); G.startActCoil(w, 1); const wy = [0, 1, 2, 3].map((d) => STOMP.root_wyrm.posture(w, d)).join('\n'), ap = [0, 1, 2, 3].map((d) => STOMP.rot_ape.posture(w, d)).join('\n');
+        assert(/Ya drops low and loose, the way she told you\./.test(wy) /* RV-A (L1): the reviewer's words */ && !/plants? (her|your) feet/.test(wy) && /You keep your knees loose\. This will hurt\./.test(ap) && !/set your feet|plant/.test(ap), 'TX-b: the wyrm and the ape open loose (D1)');
+    }
+    {   // RV-A (the P70 review's TG1): each box's whole text pinned (a short sha-256 each), so a leak in other words is caught; the ban-lists above keep the intent
+        const PIN = {"clearing":"1e7a371254191a51","wilds":"153906d9113d2e30","ashfall":"3a3c8f572989c21e","tribute":"7f618660c4483a05","fallout":"9ee9f95edecddeb8","root_road":"6ec4583bd7082af9","drowned_wood":"e11c640053de0345","ashen_hills":"3e28986125ea9304","heart":"8e43876b046cb8b6","return":"8880cddb3b53b318","shen_qiu":"68cf8c5c2d17dce5"};
+        const off = Object.keys(LORE_TEXT).filter((k) => createHash('sha256').update(LORE_TEXT[k]).digest('hex').slice(0, 16) !== PIN[k]);
+        assert(!off.length && Object.keys(PIN).length === Object.keys(LORE_TEXT).length, `TG1: the 11 boxes as drafted and picked, word for word (${off.join(', ')})`);
+    }
+    {   // RV-A (the P70 review's TG2, H1): the Fallout box against the Fallout's first screen on every tribute ending: it shows, and names none of any route's own morning
+        const ROUTE = /gong|scroll|canopy|silk|rider|tube|letter|Lu Han|hairpin|\blie\b|kneel|cores|boot/i;
+        for (const [ending, lu] of [['fought', 1], ['bluff', 1], ['paid', 1], ['paid', 0], ['cores', 3], ['lost', 0]]) {
+            const w = game(); G.startActCoil(w, 1); Object.assign(w.flags, { ending, lu_won: lu }); goTo(w, SCENES, 'fo_start');
+            const box = A.loreBoxes(w).find((b) => b.k === 'fallout');
+            assert(box && !ROUTE.test(box.text) && /tribute/.test(sceneView(w, SCENES).text + box.text), `TG2: ${ending}${ending === 'paid' ? ` (lu_won ${lu})` : ''}: the Fallout box shows at fo_start and is true on this route`);
+        }
+    }
     assert(/The drowned get the most of it\.[^\n]*the subject of hands\./.test(scr('dw_after')) && (scr('dw_after').match(/afterwards/gi) || []).length === 1, 'S TG8 + L1: Drowned rites whole; "afterwards" once');
-    assert(/"Hill rule," Ya adds\.[^\n]*you roll\."/.test(scr('ah_ridge_end')) && !/plant|mother planted|sending you/.test(scr('ah_ridge_end')) && (scr('ah_ridge_end').match(/mother/g) || []).length === 1, 'S TG8 + M3 + L2: Cinder lore whole; no feet planted, Ya\'s mother once on the screen');
+    assert(/"Hill rule," Ya says, very low\.[^\n]*you roll\."\n\n"I have meat," she adds\.[^\n]*while it eats\."$/.test(scr('ah_ridge_end')) /* v0.11.302 (P70-A, TX-d): the plan last, right above its label */ && !/plant|mother planted|sending you/.test(scr('ah_ridge_end')) && (scr('ah_ridge_end').match(/mother/g) || []).length === 1, 'S TG8 + M3 + L2: Cinder lore whole; no feet planted, Ya\'s mother once on the screen');
     // TG9 (L6): the blow's ceiling
     const all = game(); all.coil.known = A.INSIGHTS.map((x) => x.f);
     assert(G.insightPct(all, 'blow') <= 90 && G.insightBlow(all, 10) === 1 && G.insightBlow(all, 0.5) >= 0, 'S TG9 (L6): every Insight: −90% at most, never a heal');

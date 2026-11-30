@@ -25,3 +25,12 @@
 - **"Every rewind takes it":** in Act 1 a piece or item held at the crossing is in the act's snapshot and comes back; notes and FAQ lines say which (P59 L2).
 - **A number with no ceiling:** a sum of percents or bonuses that can pass 100% turns a cost into a gain (a negative blow heals); every such sum has a cap and a test at the cap (P60 L6).
 - **Old saves:** a save from before the push that sits past a new find or card: can it still reach the find, or is it reachable only by "The whole game again"? Say which (P60 L5).
+
+## Paths, roads and checks on samples (v0.11.302, owner pick P70-A, CK4: the kinds the P64–P68 reviews found, `project/research/p64-review.md` … `p68-review.md`)
+- **A modifier missing on one path:** a bonus, cut or Insight applied where a fight or card is reached one way and not another (a door, a carried card, task mode, a thread run). Walk every path into the changed code (P64 M1).
+- **Two sentences joined with no space:** a clause or line appended to a text whose end has no space or a new paragraph; render each branch and read the seam (P66 TG6).
+- **A shared next scene read as a road of its own:** two choices that lead to one scene are one road, however their labels differ; a fight's lose scene may also be reached another way. Check each road against every way into its scene (P67 H2).
+- **A branch dead since an older change:** a branch, label or road whose condition no game can meet any more (an older push changed its flag or scene); force it in a test or name it unreachable (P67 M2).
+- **A pattern checked on samples instead of the real texts:** a rule (a word's sense, a mark, a regex) tested on made-up lines can miss what the game's own texts do; run it over every text it will see (P68 M1).
+- **The Archive ahead of a gated offer:** a heard line, place or word listed from a hub before the hub can offer it (a day, a flag, a companion); list it once offered, as seen (P68 M2).
+- **A visit broken by a meta screen:** a first-visit or once-a-visit rule that a Journal, FAQ or Coil screen in between resets or skips; the visit crosses meta screens (P68 L1).

@@ -119,7 +119,7 @@ A shed antler-tine lies in the moss. It lies warm in your fingers, and your Conv
         one: () => 'You ask the elk\'s antlers, civilly, whether they would care to change sides. They would.',
     },
     root_wyrm: {
-        posture: (g, d) => `Out it comes, out of the split in the great root: scaled in bark, eyeless, the length of a village street and still arriving. The Root Road shudders under the weight of it. Ya plants her feet. "That's all of it," she says. "I never saw all of it."
+        posture: (g, d) => `Out it comes, out of the split in the great root: scaled in bark, eyeless, the length of a village street and still arriving. The Root Road shudders under the weight of it. Ya drops low and loose, the way she told you. "That's all of it," she says. "I never saw all of it."
 
 ${meiOn(g) ? 'Mei Lin has her knife out, which is roughly a hairpin drawn on an avalanche. ' : ''}${pick(d, 'This one will be work.', 'It is very large. You have lately got good at large.', 'Your threads ask, tactfully, whether you would like some effort faked, for morale.')}`,
         win: {
@@ -212,10 +212,10 @@ The struggling stops quite soon. For hawks, they give a strong impression of hav
         },
         one: () => 'One umbrella of bone. Three hawks meet it and lie down to think their lives over.',
     },
-    rot_ape: {
+    rot_ape: { // v0.11.302 (owner picks P70-A, D1; TX-b, the P60 review's M3 rest): the even / hard line and the wyrm's goes loose, after the lessons (RV-A, L1: the wyrm's in the reviewer's words)
         posture: (g, d) => `The rot-ape comes on all fours, and the pass jumps under it. Moss for fur; nothing so green or so living in what looks out. It hammers the ash with both fists and screams, and Ya screams straight back. There is no fear in hers. "That's *it*," she says. "That's the one my mother didn't come back from."
 
-${pick(d, 'You set your feet. This will hurt.', 'You breathe in. It is big. It is also, you notice, slow on the turn.', 'You look it over and feel one thing only: a tired wish to make this quick, for her sake.')}`,
+${pick(d, 'You keep your knees loose. This will hurt.', 'You breathe in. It is big. It is also, you notice, slow on the turn.', 'You look it over and feel one thing only: a tired wish to make this quick, for her sake.')}`,
         win: {
             2: () => `It never closes a hand on anyone. Each swing lands on bone where a body was; each charge ends at a white wall. When it goes over, it goes over across the pass, a hillside's worth, and the moss it wore goes on growing with nothing beating underneath.
 

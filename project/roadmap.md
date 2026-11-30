@@ -1,6 +1,6 @@
 # Roadmap: Bone and Ash
 
-Last updated: 2026-11-30 (v0.11.301: the eight dangling items placed (RA-A, docs only): DS-r4 and HO with G7's first push, DS-r2 and CK4 with G7, TP and BL with G8 (2–3), DS-a2 and LF-b at step 7's start; `roadmap-open.md` 42–74, Act 2 after 3–5. Before it, v0.11.300: footnote words and the Long Forest's places.)
+Last updated: 2026-11-30 (v0.11.302: G7's first push (P70-A + D1 + RV-A): the P60 review's text notes (four Journal boxes to their first screen, the Fallout's true on every route; two fight openings; the pass's plan above its label; the lint's night events), the docs at their caps (DS-r4, HO, DS-r2, CK4) and G7's status read (done 9, part 12, open 25); `roadmap-open.md` 41–74, Act 2 after 3–6. Before it, v0.11.301: the dangling items placed.)
 
 *(v0.11.88, owner pick A: this file holds sections 0–2 of the open work; sections 3–6 and Decided are in `roadmap-2.md`; done, stale and moot lines in `roadmap-done.md` and, since v0.11.88, `roadmap-done-2.md`. The two paragraphs on how this file is laid out (v0.11.53, v0.11.65) moved word for word to `roadmap-done-2.md`.)*
 
@@ -10,6 +10,7 @@ Last updated: 2026-11-30 (v0.11.301: the eight dangling items placed (RA-A, docs
 
 *(v0.11.88: section 0 is empty: the FAQ (v0.11.83), the difficulty (v0.11.85), #53 (v0.11.86) and the sitting loop (v0.11.87) are done; their notes moved word for word to `roadmap-done-2.md`. Next: the owner's pick.)*
 
+- *(v0.11.302: G7's first push (P70-A + D1 + RV-A: TX-a … TX-e2, DS-r4, HO, DS-r2, CK4, SR; the review's H1, M1, L1–L3, TG1–TG3; `claude/p70-options.md`, `project/research/p70-status.md`); next: open, options later (G7's rest: where the 25 open items go), `roadmap-open.md`.)*
 - *(v0.11.301: the dangling items placed (RA-A, docs only: DS-r4, HO, DS-r2, CK4 with G7; TP, BL with G8; DS-a2, LF-b at step 7's start; `claude/p69-dangling-options.md`); next: open, options later (G7, with DS-r4 and HO in its first push), `roadmap-open.md`.)*
 - *(v0.11.300: G6's last push (P68-A + SG-h + D1 + YA-a + RV-A: TS-12 with Heaven for spirit grass, MK-f, TL, FQ, LF-a; the review's M1, M2, L1–L7, L9, TG1–TG7); G6 done; next: open, options later (G7, the P60 review's text notes), `roadmap-open.md`.)*
 - *(v0.11.299: G6's first push, the Archive's two folds (P67-A + D1 + RF-s + RV-A: WB + RM; CA closed as accepted; the review's H2, M1–M3, L1–L5, TG1–TG8); next: open, options later (G6's last push, FN), `roadmap-open.md`.)*

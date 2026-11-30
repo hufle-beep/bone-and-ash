@@ -134,6 +134,12 @@ export const STATES = [
     // 0–14), in the three forms, with the fire and without, so the packet draws NF6's six and the old seven to nine (the samples' days 0 and 2 drew two)
     ...[...Array(21) /* v0.11.246 (P16-A, NF6): twenty-one */.keys()].flatMap((k) => [true, false].flatMap((fire) => FORMS.map(([f, r, name]) => ({ base: `the forest's night ${k + 1}${fire ? '' : ', no fire'}`, form: name,
         on: (id) => id === 'night', g: stateOf({ forest_day: 3, ...(fire ? { fire: true } : {}) }, 15 * DAY + 21 * 60, { k, form: [f, r] }) })))),
+    // v0.11.302 (owner pick P70-A, TX-e2): the night events by the flag their entry draws (as textlint's), so the packet draws their texts
+    // RV-A (the P70 review's L3): in the three forms and on the event's first and second showing (`byDay` index 0 and 1)
+    ...['lights', 'rain', 'crows', 'rats', 'lizard', 'gift'].flatMap((ev) => [0, 1].flatMap((k) => FORMS.map(([f, r, name]) => ({ base: `the forest's night event: ${ev}${k ? ', its second night' : ''}`, form: name,
+        on: (id) => id === 'night_event', g: stateOf({ long: true, forest_day: 2, night_ev: ev }, 15 * DAY + 60, { k, form: [f, r] }) })))),
+    ...[['rr', ['song', 'wolves', 'lights', 'rut', 'warm']], ['dw', ['drowned', 'rain', 'lights', 'serpent', 'mei']], ['ah', ['hawks', 'stars', 'lights', 'warm', 'mei']]].flatMap(([region, evs]) => evs.flatMap((ev) => [0, 1].flatMap((k) => FORMS.map(([f, r, name]) => ({ base: `the Blackroot's night event: ${region} ${ev}${k ? ', its second night' : ''}`, form: name,
+        on: (id) => id === 'bl_night_event', g: stateOf({ bl_day: 2, bl_region: region, bl_ev: ev, mei_party: true, ya_party: true, ya_met: true }, 70 * DAY + 60, { k, form: [f, r] }) }))))),
 ];
 /** RV1: the states that draw one text, named shortly: a state in all three forms by its name alone, else with its forms. */
 export function stateNames(states) {

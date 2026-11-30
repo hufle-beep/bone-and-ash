@@ -1,0 +1,58 @@
+[
+ {
+  "id": "C1",
+  "file": "js/story/lore_texts.js",
+  "find": "I suspect the answer concerns me.",
+  "replace": "I suspect the answer concerns me. The scroll names an Elder, and a day.",
+  "note": "F3 again: fallout, the next screen (fo_envoy) leaked"
+ },
+ {
+  "id": "C2",
+  "file": "js/story/lore_texts.js",
+  "find": "We are walking on it already.",
+  "replace": "We are walking on it already. It is a Hearth Tree, and someone killed it.",
+  "note": "F5 again: root_road, a later finding"
+ },
+ {
+  "id": "C3",
+  "file": "js/story/lore_texts.js",
+  "find": "\"The morning after the tribute. The Crimson Lotus has had one night to consider it,",
+  "replace": "\"The Sect has answered what happened at the tribute, and Ashfall's council has met over it. The Crimson Lotus has had one night to consider it,",
+  "note": "F6 again: the old opening back"
+ },
+ {
+  "id": "C4",
+  "file": "js/story/stomp_act1.js",
+  "find": "Ya drops low and loose, the way she told you.",
+  "replace": "Ya plants her feet.",
+  "note": "F11 again: the wyrm's old line"
+ },
+ {
+  "id": "C5",
+  "file": "js/story/stomp_act1.js",
+  "find": "Ya drops low and loose, the way she told you.",
+  "replace": "Ya digs in her heels.",
+  "note": "F12 again: another braced stance"
+ },
+ {
+  "id": "C6",
+  "file": "js/story/lore_texts.js",
+  "find": "I suspect the answer concerns me.",
+  "replace": "The scroll names an Elder.",
+  "note": "F3b again: same length"
+ },
+ {
+  "id": "C7",
+  "file": "js/story/lore_texts.js",
+  "find": "We are walking on it already.",
+  "replace": "Someone killed it here.",
+  "note": "F5b again: same length"
+ },
+ {
+  "id": "C8",
+  "file": "js/story/lore_texts.js",
+  "find": "Now the village waits for the Sect's answer",
+  "replace": "Now the village waits for the rider's lacquered tube",
+  "note": "F13 again: one route's morning as the only one"
+ }
+]
