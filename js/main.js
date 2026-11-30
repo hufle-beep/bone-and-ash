@@ -14,10 +14,11 @@ import { carriesHere, weekHub, cardSpeed, NEW_LENGTH, WEEK_MULT, deadMenuHub, sh
 import { SCENES, ITEMS } from './story/prologue.js';
 import { TASK_HUBS } from './story/task_hubs.js';
 import { landParts, landReply, noteSaid } from './core/replies.js'; // v0.11.68 (A1 + B2 + C1); v0.11.134 (LP2, QR; RQ1): landReply, noteSaid
-import { againView, skipPlan, skipRun, noteRead, noFold, noteLines } from './story/again.js'; // v0.11.35 (P1-a); v0.11.133 (FP2): noteRead, noFold
+import { againView, skipPlan, skipRun, noteRead, noFold, noteLines, META_BACK } from './story/again.js'; // v0.11.35 (P1-a); v0.11.133 (FP2): noteRead, noFold
 import { coilActive, endCoil, targetsText, tabWhy, keptTabText, tlNote, histRows, TL_KINDS, TL_NAMES, WHY_SHORT } from './core/coil.js';
 import { archiveView, ARCHIVE_TEXT, deadlineLine, memKeys, noteMemory, noteRecords, loreBoxes, loreHtml } from './core/archive.js'; // v0.11.287 (owner pick P55-A, AR-t); v0.11.289 (P57-A): DL, FT, MM-k, LH
 import { knowsHtml } from './core/knows.js'; // v0.11.299 (owner pick P67-A, WB + RM): what James knows, the roads taken
+import { markScreen, wordTipHtml, wordName, nextVisit } from './core/words.js'; // v0.11.300 (owner pick P68-A, TS-12 + MK-f + TL): footnote words
 import { gearView, gearHtml, recipesHtml } from './core/gearview.js';
 import { SALVE_HEAL } from './core/gear.js'; // v0.11.295 (P63 review L2): the salve's fight card // v0.11.291 (owner pick P59-A, UI): the Gear rows and the Archive's recipes
 import { GEAR_NAME, GEAR_NOTE } from './story/crafting_texts.js'; // v0.11.291 (P59-A): the pieces' names and notes
@@ -368,6 +369,15 @@ function resultsPaneHtml() {
 /** Any screen in task mode: picture and story on top; everything you can do below, as cards. */
 /** v0.11.35 (P1-a): a scene read in an earlier Coil folds to its first paragraph under a memory line; "Read it all again" opens it. */
 let readAllScene = null;
+/** v0.11.300 (owner pick P68-A, MK-f + TL): footnote words. A word not met on this phone (the FAQ's state `w`) is marked on the first
+ *  screen its prose shows it on, and stays marked while that visit lasts; met, it is plain everywhere after. The story text only. */
+let wordsVisit = null;
+function wordsOn(html) {
+    const st = faqLoad();
+    const r = markScreen(html, st.w || (st.w = {}), wordsVisit.on);
+    if (r.added.length) { faqSave(); faqUpdate(); } // RV-A (L5): the Words entry and the tab's dot at once
+    return r.html;
+}
 function proseHtml(v) {
     const a = againView(g, v, sameVisit && sameVisit.g === g ? sameVisit : null);
     if (a.newVisit) readAllScene = null; // v0.11.152 (RV1, L2; Fable's review): "Read it all again" shuts with each new visit
@@ -375,9 +385,10 @@ function proseHtml(v) {
     if (!noFold(v.id) && !v.end) noteRead(g, v.text); // v0.11.133 (FP2): what the screen shows is read; RF1 (M2): only screens that can fold (their record is what a later Coil's fold reads)
     const mu = v.end ? null : musicLine(g, v, { newVisit: a.newVisit, afterAction: !!(sameVisit && sameVisit.g === g && sameVisit.id === v.id) }); // v0.11.182 (CB1: ML): the day's music or archive line, under the text, folded or not; RV1 (L1): kept back from a meta screen; v0.11.275 (P43-A, L3): a song once a visit (afterAction)
     const muHtml = mu ? `<p class="music">${md(mu.text)}</p>` : '';
-    if (!a.fold) return `<div class="prose">${paras(v.text)}${muHtml}</div>`;
+    wordsVisit = nextVisit(wordsVisit, v.id, a.newVisit, META_BACK); // v0.11.300 (P68-A, MK-f): a word marked stays marked while this visit lasts; RV-A (L1): across a meta screen too
+    if (!a.fold) return `<div class="prose">${wordsOn(paras(v.text))}${muHtml}</div>`;
     const all = readAllScene === `${g.scene}#${g.coil?.n || 1}`; // per scene and Coil (Fable review)
-    return `<div class="prose again">${a.memory ? `<p class="memory">${md(a.memory)}</p>` : ''}${all ? paras(v.text) : `${paras(a.first)}${a.state ? paras(a.state) : ''}`}${all ? '' : '<button class="readall" data-readall="1" aria-expanded="false"><span aria-hidden="true">▸ </span>Read it all again</button>'}${muHtml}</div>`;
+    return `<div class="prose again">${a.memory ? `<p class="memory">${md(a.memory)}</p>` : ''}${wordsOn(all ? paras(v.text) : `${paras(a.first)}${a.state ? paras(a.state) : ''}`)}${all ? '' : '<button class="readall" data-readall="1" aria-expanded="false"><span aria-hidden="true">▸ </span>Read it all again</button>'}${muHtml}</div>`;
 }
 function renderCardScreen() {
     const v = sceneView(g, SCENES);
@@ -1112,7 +1123,7 @@ view.addEventListener('pointerdown', (ev) => {
     holdStart = { x: ev.clientX, y: ev.clientY };
     holdTimer = setTimeout(() => {
         holdTimer = null;
-        try { tipEl.innerHTML = tipFor(b); tipEl.hidden = false; placeTip(b); swallowUntil = Date.now() + 1500; swallowBtn = b; } catch (err) { showError(err); }
+        try { tipEl.setAttribute('aria-label', 'Card details'); tipEl.innerHTML = tipFor(b); tipEl.hidden = false; placeTip(b); swallowUntil = Date.now() + 1500; swallowBtn = b; } catch (err) { showError(err); }
     }, HOLD_MS);
 });
 view.addEventListener('pointermove', (ev) => { if (holdStart && Math.hypot(ev.clientX - holdStart.x, ev.clientY - holdStart.y) > 10) cancelHold(); });
@@ -1121,6 +1132,14 @@ view.addEventListener('contextmenu', (ev) => { if (ev.target.closest('button.car
 // the tap that ends a hold must not run the card
 document.addEventListener('click', (ev) => { if (Date.now() < swallowUntil && swallowBtn && ev.target.closest('button') === swallowBtn) { swallowUntil = 0; swallowBtn = null; ev.stopPropagation(); ev.preventDefault(); } }, true);
 tipEl.addEventListener('click', (ev) => { if (ev.target.closest('[data-tip]')) tipEl.hidden = true; });
+/** v0.11.300 (owner pick P68-A, TL): a footnote word's box, in the hold-tip's place (a tap, or Enter / Space on the word). */
+function openWord(el) {
+    const h = wordTipHtml(el.dataset.fn, esc);
+    if (!h) return;
+    tipEl.setAttribute('aria-label', wordName(el.dataset.fn)); // RV-A (L6)
+    tipEl.innerHTML = h; tipEl.hidden = false; placeTip(el);
+}
+view.addEventListener('keydown', (ev) => { const fn = ev.target?.closest?.('[data-fn]'); if (fn && (ev.key === 'Enter' || ev.key === ' ')) { ev.preventDefault(); ev.stopPropagation(); openWord(fn); } });
 // v0.11.285 (owner pick G3-A, HK-t): the keys, from one table (app.js HOTKEYS): 1–9 the open cards or choices in order, Esc, the tabs
 document.addEventListener('keydown', (ev) => {
     const typing = !!ev.target?.closest?.('input, select, textarea, [contenteditable="true"]');
@@ -1158,7 +1177,7 @@ function faqUpdate() {
 function renderFaq() {
     const st = faqLoad();
     const list = faqList(st, g);
-    const k = `${JSON.stringify(st.u)}|${g?.coil?.n}`;
+    const k = `${JSON.stringify(st.u)}|${g?.coil?.n}|${Object.keys(st.w || {}).length}`; // v0.11.300 (P68-A, FQ): a word met redraws the Words entry
     if (faqKey === k && view.querySelector('#faq-list')) return; // nothing new: keep the page as it is (open entries, the search box's focus)
     faqKey = k;
     const firstNew = list.findIndex((e) => e.isNew);
@@ -1218,8 +1237,10 @@ function render() {
     if (recovery) return renderRecovery();
     faqUpdate(); // v0.11.83: unlock what the game has reached; the tab's dot
     const keep = colScroll(); // v0.11.210 (owner pick N1, SC)
+    const wasKey = drawnKey;
     ({ story: renderStory, sheet: renderSheet, bag: renderBag, journal: renderJournal, archive: renderArchive, faq: renderFaq })[tab]();
     keep();
+    if (drawnKey !== wasKey && !tipEl.hidden) tipEl.hidden = true; // v0.11.300 RV-A (L4): a box shuts when a new screen is drawn
     if (tab === 'story' && g && g.scene !== announcedScene) { announcedScene = g.scene; announce(g.combat ? `A fight: ${sceneTitle(g.scene)}` : val(SCENES[g.scene]?.title) || ''); }
 }
 /** v0.11.11: each tab keeps its scroll; the Story tab starts at the top again on a new scene. */
@@ -1239,6 +1260,8 @@ function setTab(t) {
 }
 
 view.addEventListener('click', (ev) => {
+    const fn = ev.target.closest('[data-fn]'); // v0.11.300 (P68-A, TL): a footnote word's box
+    if (fn) { openWord(fn); return; }
     const b = ev.target.closest('button');
     if (!b) return;
     if (recovery && !menu) { onRecovery(b); return; }

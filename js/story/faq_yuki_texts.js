@@ -27,4 +27,5 @@ export const FAQ_YUKI = {
     "Act 1": "Another act, another deadline. Afterwards you may go round again. He will say it was his idea.",
     "Limits you have hit": "The ceilings stay out of sight until you reach one. He finds them the usual way: at speed.",
     "The Long Forest": "Climb as far as you like. Take your time; I intend to.",
+    "Words": "He writes a note on each new word. Mine is under review, and failing.", // v0.11.300 (P68-A, FQ; YA-a, Fable's words)
 };

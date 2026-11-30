@@ -373,3 +373,6 @@ details.coils th { font-weight: 600; color: var(--ink-dim); }
 .tl-fights { background: repeating-linear-gradient(45deg, var(--red) 0 2px, var(--paper) 2px 4px); }
 .tl-nights { background: var(--ink-dim); opacity: 0.45; }
 details.credits h3 { font-size: 0.92rem; margin: 0.7rem 0 0.2rem; }
+/* v0.11.300 (owner pick P68-A, TL): a footnote word, dotted the first time it shows; a tap opens James's line in the tip box */
+.prose .fn { cursor: pointer; text-decoration: underline dotted; text-decoration-thickness: 1.5px; text-underline-offset: 0.18em; text-decoration-color: var(--ink-2); }
+.prose .fn:focus-visible { outline: 2px solid var(--ink); outline-offset: 1px; border-radius: 2px; }

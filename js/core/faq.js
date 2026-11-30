@@ -19,6 +19,8 @@ const nm = (it) => itemNames[it]?.name || it.replace(/_/g, ' ');
 const needLine = (id) => Object.entries(RECIPES[id].need).map(([it, n]) => `${nm(it)} ×${n}${STAND_IN[it] ? ` (${STAND_IN[it].map(nm).join(', ')} counts too)` : ''}`).join(' and '); // ST-A (SB-d): the stand-ins named
 import { FAQ_YUKI } from '../story/faq_yuki_texts.js'; // v0.11.292 (owner pick P60-A, YV): Yuki's aside under each entry (Fable's words)
 import { SECT_TEXT } from '../story/sect_texts.js'; // v0.11.297 (owner pick P65-A, FR-d)
+import { wordsFaqHtml, wordsMet } from './words.js'; // v0.11.300 (owner pick P68-A, FQ): the Words entry
+const escH = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 import { limitsHit } from './archive.js'; // v0.11.289 (owner pick P57-A, LH): "limits you have hit"
 import { sectState, REL_CATCHUP, REL_MAX, QI_SHIELD_PER_TIER, BLAST_DMG_STEP, BLAST_COST_STEP, FLY_FROM_REALM, FLY_MIN, CARRY_F, CARRY_A, canFly, YUKI_LOST_SHARE, AIR_STALL_WARN, AIR_STALL_END, STANCE_READ_OF, STANCES, STANCE_TEXT, stancesKnown } from './game.js'; // v0.11.267 (P35-A, the review's L1): STANCE_READ_OF
 
@@ -61,6 +63,8 @@ export const FAQ = [
     ['Act 1', (g) => `After the prologue's outcome, <b>Act 1</b> runs from Day ${calStart(g, 8)} with its own deadline, on Day ${calStart(g, 21)}. A Coil in Act 1 wakes James at the start of Act 1, or, if you choose, at the start of the whole game. The Coil count and its bonus carry on from the prologue (one count per save). At the end of Act 1, whatever the outcome, you can go round again.`, 'act1'],
     ['Limits you have hit', (g) => { const l = limitsHit(g); return `The game's ceilings you have reached in this game (the rest stay out of sight until you do; leaving the Long Forest fills the hammerspace to its caps, and that counts):<br>${l.length ? l.join('<br>') : 'None yet.'}`; }, 'limits'], // v0.11.289 (owner pick P57-A, LH)
     ['The Long Forest', () => `In the Long Forest the days aren't counted: the clock just reads The Long Forest. Seclusion (a season at a time), trials and the deep zones let James climb as far up the realms as you like before he walks back into the story; Yuki's forms come with the realms.`, 'forest'],
+    // v0.11.300 (owner pick P68-A, FQ): the footnote words met on this phone, with James's lines (core/words.js; the phone's `w`, never a save)
+    ['Words', (g, st) => wordsFaqHtml(st?.w, escH), 'words'],
 ];
 
 /** The gates. ctx: what only the screen knows ({ meditate: the Meditate group shows here }). */
@@ -79,6 +83,7 @@ export const FAQ_TEST = {
     stance: (g) => stancesKnown(g), // v0.11.296 (P64-A)
     sect: (g) => !!sectState(g), // v0.11.297 (P65-A, FR-d): the row shows
     limits: (g) => limitsHit(g).length > 0, // v0.11.289 (P57-A, LH)
+    words: (g, ctx, st) => wordsMet(st?.w).length > 0, // v0.11.300 (P68-A, FQ): a word met on this phone
     craft: (g) => RECIPE_IDS.some((id) => recipeLearned(g, id)) || GEAR_SLOTS.some((s) => !!gearOf(g, s)), // v0.11.291 (P59-A)
 };
 
@@ -91,23 +96,23 @@ const gateOf = (q) => FAQ.find(([x]) => x === q)?.[2] || 'start';
 export function faqState(raw) {
     let st = null;
     try { st = raw ? JSON.parse(raw) : null; } catch { st = null; }
-    if (st && typeof st === 'object' && st.u && typeof st.u === 'object') return { u: { ...st.u, start: 1 }, seen: st.seen && typeof st.seen === 'object' ? { ...st.seen } : {}, fresh: false };
-    return { u: { start: 1 }, seen: {}, fresh: true };
+    if (st && typeof st === 'object' && st.u && typeof st.u === 'object') return { u: { ...st.u, start: 1 }, seen: st.seen && typeof st.seen === 'object' ? { ...st.seen } : {}, w: st.w && typeof st.w === 'object' && !Array.isArray(st.w) ? { ...st.w } : {}, fresh: false }; // v0.11.300 (P68-A, MK-f): `w`, the footnote words met on this phone
+    return { u: { start: 1 }, seen: {}, w: {}, fresh: true };
 }
 /** What the phone keeps. */
-export const faqText = (st) => JSON.stringify({ u: st.u, seen: st.seen });
+export const faqText = (st) => JSON.stringify({ u: st.u, seen: st.seen, w: st.w || {} });
 
 /** Unlock what this game has reached. True if anything changed (then save). */
 export function faqCheck(st, g, ctx = {}) {
     let changed = false;
-    if (g) for (const k of Object.keys(FAQ_TEST)) if (!st.u[k]) { let ok = false; try { ok = !!FAQ_TEST[k](g, ctx); } catch { ok = false; } if (ok) { st.u[k] = 1; changed = true; } }
+    if (g) for (const k of Object.keys(FAQ_TEST)) if (!st.u[k]) { let ok = false; try { ok = !!FAQ_TEST[k](g, ctx, st); } catch { ok = false; } if (ok) { st.u[k] = 1; changed = true; } }
     if (st.fresh) { for (const [q] of FAQ) if (st.u[gateOf(q)]) st.seen[q] = 1; st.fresh = false; changed = true; } // the first run on this phone: nothing already open counts as new
     for (const [q, , gate] of FAQ) if (gate === 'start' && !st.seen[q]) { st.seen[q] = 1; changed = true; } // the always-there entries are never new
     return changed;
 }
 /** The unlocked entries, in order: { q, a (HTML), isNew }. */
 export function faqList(st, g) {
-    return FAQ.filter(([q]) => st.u[gateOf(q)]).map(([q, a]) => ({ q, a: typeof a === 'function' ? a(g || {}) : a, y: FAQ_YUKI[q] || '', isNew: !st.seen[q] })); // P60-A (YV): `y`, Yuki's aside
+    return FAQ.filter(([q]) => st.u[gateOf(q)]).map(([q, a]) => ({ q, a: typeof a === 'function' ? a(g || {}, st) : a, y: FAQ_YUKI[q] || '', isNew: !st.seen[q] })); // P60-A (YV): `y`, Yuki's aside
 }
 export const faqHasNew = (st) => FAQ.some(([q]) => st.u[gateOf(q)] && !st.seen[q]);
 /** Mark an entry opened. True if it changed. */

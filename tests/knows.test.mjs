@@ -1,6 +1,7 @@
 // Run: node tests/knows.test.mjs — v0.11.299 (owner pick P67-A, WB + RM; `claude/p67-options.md`, `claude/p67-drafts-options.md`):
 // the Archive's two folds (js/core/knows.js; Fable's words in js/story/knows_texts.js).
-// A the data: 41 entries in 5 parts, every scene real, every hub offers its entry (a choice leads there); 11 forks, every fork and
+// A the data: 51 entries in 6 parts (41 in 5 before v0.11.300, P68-A LF-a), every scene real, every hub offers its entry (a choice leads
+//   there, or a door menu of the hub does: the Long Forest's Go deep); 11 forks, every fork and
 //   branch scene real, a branch belongs to one fork only and is reached from its fork in a few choices.
 // B What James knows: nothing before a hub; a hub read shows its entries with "?" and the heard line; the place read shows the known
 //   line; the counts; any Coil counts; any value present reads as read (a junk or 0 Coil: no Coil shown, RV-A L4); pure.
@@ -20,6 +21,7 @@ import * as G from '../js/core/game.js';
 import { endCoil, rewind } from '../js/core/coil.js';
 import { goTo } from '../js/core/story.js';
 import { SCENES } from '../js/story/prologue.js';
+import { TASK_HUBS } from '../js/story/task_hubs.js';
 import { KNOWS, KNOW_PARTS, ROUTES, KNOWS_UI, knowsView, routesView, knowsHtml } from '../js/core/knows.js';
 import { KNOWS_TEXT } from '../js/story/knows_texts.js';
 import { NOTES } from '../js/core/news.js';
@@ -41,11 +43,13 @@ const leadsTo = (from) => { const out = new Set(); for (const c of SCENES[from]?
 const g0 = (seen = {}) => ({ seen: { ...seen }, coil: { n: 3 } });
 
 console.log('\nA the data');
-assert(KNOWS.length === 41, `A: 41 entries (${KNOWS.length})`);
-assert(KNOW_PARTS.length === 5 && KNOWS.every((e) => KNOW_PARTS.some((p) => p.k === e.p)), 'A: every entry in one of the 5 parts');
+assert(KNOWS.length === 51, `A: 51 entries (${KNOWS.length})`);
+assert(KNOW_PARTS.length === 6 && KNOWS.every((e) => KNOW_PARTS.some((p) => p.k === e.p)), 'A: every entry in one of the 6 parts');
+assert(KNOW_PARTS[5].k === 'forest' && KNOW_PARTS[5].name === 'The Long Forest' && KNOWS.filter((e) => e.p === 'forest').length === 10, 'A (P68-A, LF-a): the Long Forest last, with 10 entries');
 assert(new Set(KNOWS.map((e) => e.s)).size === KNOWS.length, 'A: no place twice');
 assert(KNOWS.every((e) => SCENES[e.s] && e.at.length && e.at.every((h) => SCENES[h])), 'A: every place and hub is a scene');
-const noOffer = KNOWS.filter((e) => !e.at.every((h) => leadsTo(h).has(e.s)));
+const viaDoor = (h, s) => Object.keys(TASK_HUBS[h]?.doorMenus || {}).some((dm) => leadsTo(dm).has(s)); // P68-A (LF-a): a door menu's door cards show on its hub's screen
+const noOffer = KNOWS.filter((e) => !e.at.every((h) => h === e.s || leadsTo(h).has(e.s) || viaDoor(h, e.s))); // RV-A (P68 M2): the stag is its own hub (listed once seen)
 assert(!noOffer.length, `A: every hub has a choice that leads to its entry (${noOffer.map((e) => e.s).join(', ') || 'all'})`);
 assert(ROUTES.length === 11, `A: 11 forks (RF-s; ${ROUTES.length})`);
 assert(ROUTES.reduce((a, f) => a + f.b.length, 0) === 47 && ROUTES.reduce((a, f) => a + f.b.filter((x) => !x[2]).length, 0) === 46, 'A: 47 branches, 46 for a new game (RV-A: Ya\'s talk out, the bluff called only once read)');
@@ -110,7 +114,7 @@ assert(knowsView(G.newGame(8)).parts.length === 0, 'D: a new game starts empty')
 console.log('\nE the texts');
 const words = (s) => String(s).trim().split(/\s+/).length;
 const T = Object.entries(KNOWS_TEXT);
-assert(T.length === 41 && KNOWS.every((e) => KNOWS_TEXT[e.s]), 'E: a text for every entry, and no other');
+assert(T.length === 51 && KNOWS.every((e) => KNOWS_TEXT[e.s]), 'E: a text for every entry, and no other');
 assert(T.every(([, x]) => [x.n, x.h, x.k].every((s) => typeof s === 'string' && s.trim() === s && s.length)), 'E: name, heard and known, trimmed');
 assert(T.every(([, x]) => words(x.n) <= 4), 'E: names of at most 4 words');
 assert(T.every(([, x]) => words(x.h) <= 18 && /[.?!]$/.test(x.h)), 'E: heard lines of at most 18 words, a sentence');
@@ -147,7 +151,7 @@ assert(/\.arch-fold summary/.test(read('css/style.css')), 'F: the folds\' styles
 
 console.log('\nG the review (RV-A)');
 // TG1: every scene with a choice into an entry is one of its hubs, but self-loops and the named exceptions
-const EXTRA = { elder: ['rt_elder', 'rt_parley_fail'], mire: ['mire_won'] }; // 'elder' there is an id string (Shen Qiu's), not a way in; the mire after its fight
+const EXTRA = { elder: ['rt_elder', 'rt_parley_fail'], mire: ['mire_won'], lf_thunder_ridge: ['lf_storm'], lf_white_stag: ['lf_hub'] }; // P68-A: the ridge after its storm, as the mire after its fight; // 'elder' there is an id string (Shen Qiu's), not a way in; the mire after its fight
 const missing = KNOWS.flatMap((e) => Object.keys(SCENES).filter((id) => id !== e.s && leadsTo(id).has(e.s) && !e.at.includes(id) && !(EXTRA[e.s] || []).includes(id)).map((id) => `${e.s}<-${id}`));
 assert(!missing.length, `G TG1: every scene that offers a place is among its hubs (${missing.join(', ') || 'all'})`);
 // TG2: no branch leads straight to another branch of its fork, but the named stages

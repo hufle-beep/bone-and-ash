@@ -69,6 +69,7 @@ const jobs = [
     { name: 'the stances (P64-A + SA-C: when they open, what they do, the Insight, the bots\' rule, the texts and the UI)', key: 'stances', cmd: node('tests/stances.test.mjs') }, // v0.11.296 (owner picks P64-A + SA-C + D1)
     { name: 'the Crimson Lotus row and the perk shapes (P65-A: the state, its flags, the texts, the UI, every Insight\'s shape and story line)', key: 'sect', cmd: node('tests/sect.test.mjs') }, // v0.11.297 (owner pick P65-A)
     { name: 'the Archive\'s two folds (P67-A: what James knows, the roads taken; the data, the views, the real engine and the rewinds, the texts, the UI)', key: 'knows', cmd: node('tests/knows.test.mjs') }, // v0.11.299 (owner pick P67-A)
+    { name: 'footnote words (P68-A: the words, the marks on the first screen, the phone\'s state, the tap box, the FAQ\'s Words, the texts)', key: 'words', cmd: node('tests/words.test.mjs') }, // v0.11.300 (owner pick P68-A)
     { name: "engine's own formula tests", key: 'engine', cmd: node('tests/engine.test.mjs') },
     { name: 'old saves (saves/)', key: 'saves', cmd: node('tests/saves.test.mjs') },
     { name: 'data integrity (ids, markers)', key: 'data', cmd: node('tests/data.test.mjs') },

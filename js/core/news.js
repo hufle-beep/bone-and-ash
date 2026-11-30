@@ -124,6 +124,7 @@ export const NOTES = [
     ['0.11.297', 'The James tab has a Crimson Lotus row after the people: a few words for how the Sect sees James in this Coil, from what he has done to Gao Feng, at the tribute and with Shen Qiu. It has no number and changes nothing in play; the FAQ explains it.'],
     ['0.11.298', 'At the tribute, after you win the fight, there is a fourth way out: pay Ashfall\'s due with the two murky beast cores the collectors left behind. The Sect counts cores like grain, so the due is met, and the Crimson Lotus row and Act 1\'s first morning remember how it was paid. The Archive lists it as an ending of its own.'],
     ['0.11.299', 'Two new folds at the top of the Archive. What James knows: the places and people he can visit, by part of the story, each with a line in his own words once he has been there, and a "?" with what he has heard while he has not. The roads taken: the story\'s forks, with the Coil each road was first taken and a "?" for the roads not taken yet. Both remember every Coil.'],
+    ['0.11.300', 'A few of the world\'s words (Qi, the tribute, face, Heaven and others) are dotted the first time they come up in the story: tap one for James\'s note on it. Every word met is kept in the FAQ, under Words. And What James knows in the Archive now has the Long Forest\'s places.'],
 ];
 
 const parts = (v) => (/^\d+(\.\d+)*$/.test(String(v ?? '')) ? String(v).split('.').map(Number) : null);

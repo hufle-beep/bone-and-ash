@@ -1,6 +1,6 @@
 /**
  * v0.11.299 (owner pick P67-A, 2026-11-30: WB + RM; G6, the knowledge pages): two folded sections at the top of the Archive.
- *  - **What James knows** (WB, research #104): one entry per optional place or person (41), by part. An entry shows once its hub
+ *  - **What James knows** (WB, research #104): one entry per optional place or person (41; 51 with the Long Forest's, v0.11.300, P68-A LF-a), by part. An entry shows once its hub
  *    (a scene that offers it) has been read in any Coil: its name, "?" and the heard line; once the place itself has been read, the
  *    known line instead. Fable's words (js/story/knows_texts.js).
  *  - **The roads taken** (RM, research #116): the act's forks (11, from scenes), each shown once its scene has been read; a branch
@@ -14,6 +14,7 @@ import { KNOWS_TEXT } from '../story/knows_texts.js';
 export const KNOW_PARTS = [
     { k: 'prologue', name: 'Ashfall and the wilds' }, { k: 'fallout', name: 'The Fallout' }, { k: 'blackroot', name: 'The Blackroot' },
     { k: 'heart', name: 'The Heart' }, { k: 'return', name: 'The Return' },
+    { k: 'forest', name: 'The Long Forest' }, // v0.11.300 (owner pick P68-A, LF-a; the P67 review's note): the Long Forest's part
 ];
 /** The entries: the place's scene, the part, the hubs that offer it (any one read shows the entry). */
 export const KNOWS = [
@@ -38,6 +39,12 @@ export const KNOWS = [
     { s: 'rt_wen', p: 'return', at: ['rt_arrive'] }, { s: 'rt_mother', p: 'return', at: ['rt_arrive'] },
     { s: 'rt_grove', p: 'return', at: ['rt_ashfall'] }, { s: 'rt_selene', p: 'return', at: ['rt_camp'] },
     { s: 'rt_hunters', p: 'return', at: ['rt_ashfall'] }, { s: 'rt_council', p: 'return', at: ['rt_ashfall'] },
+    // v0.11.300 (owner pick P68-A, LF-a): the Long Forest (from Coil 2), all offered on its camp's screen (the deep zones as Go deep's door cards, lf_trials a door menu)
+    { s: 'lf_falls', p: 'forest', at: ['lf_hub'] }, { s: 'lf_seclusion', p: 'forest', at: ['lf_hub'] },
+    { s: 'lf_tree_view', p: 'forest', at: ['lf_hub'] }, { s: 'lf_bathe', p: 'forest', at: ['lf_hub'] },
+    { s: 'lf_white_stag', p: 'forest', at: ['lf_white_stag'] } /* RV-A (M2): offered from day 3, once: listed only once seen */, { s: 'lf_wanderers', p: 'forest', at: ['lf_hub'] },
+    { s: 'lf_bone_depths', p: 'forest', at: ['lf_hub', 'lf_trials'] }, { s: 'lf_black_mire', p: 'forest', at: ['lf_hub', 'lf_trials'] },
+    { s: 'lf_thunder_ridge', p: 'forest', at: ['lf_hub', 'lf_trials'] }, { s: 'lf_old_roots', p: 'forest', at: ['lf_hub', 'lf_trials'] },
 ];
 /** The forks (RF-s): the scene that is the fork, and its branches (each a scene that only that branch reads; 'old': no way in any
  *  more, shown only once read). Claude's words. Stages, not alternatives (one Coil can read both; the note says so): the bluff called

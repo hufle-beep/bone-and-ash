@@ -2,6 +2,16 @@
 
 Started in v0.11.278, when `roadmap-done-6.md` would have passed about 45 KB with this move. Newer than `roadmap-done-6.md` … `roadmap-done.md`. Every line here moved word for word; newest first. Each push that finishes a roadmap line moves it here; a new part past about 45 KB.
 
+## Moved in v0.11.300 (owner picks P68-A, 2026-11-30 13:52; SG-h + D1, 14:07; YA-a and RV-A, the afternoon; `claude/p68-options.md`, `claude/p68-drafts-options.md`, `claude/p68-review-options.md`)
+
+- *(new in v0.11.75, from group i round 2; `research.md` #103, #104, #116, #118)* **Knowledge pages from the visual novels and dating sims (each its own pick):** the act's calendar filled in by past Coils (a row per person or place, the deadline, events at their day and hour; with #73); what James knows as a web of facts and "?" leads (Map / Archive); a route map of the act's forks, no jumping (Map, with #80); footnote words in James's voice (FAQ). *(v0.11.299, owner picks P67-A + D1 + RF-s + RV-A: done: what James knows (WB, "What James knows", 41 places and people from their hubs) and the route map (RM, "The roads taken", 11 forks from scenes, each road with the Coil first taken), as two folds at the Archive's top (no Map tab), both reading `g.seen`; the act's calendar (CA) closed as accepted (`roadmap-done-7.md`). Still open on this line: footnote words (FN), G6's next push, with the review's note that the Long Forest's places have no entries in What James knows.)* *(v0.11.300, owner picks P68-A + SG-h + D1 + YA-a + RV-A: done: footnote words (FN): 12 of the world's words (Heaven for spirit grass, which no prose holds) dotted the first time they show in the story on this phone, a tap for James's line, the FAQ's Words; and the Long Forest's 10 places in What James knows. The line is done.)*
+
+## Closed as accepted in v0.11.300
+
+- **The P68 review's L2 for the realms:** the realms' line ("filed under \"mortal\"") can show on Day 1, before any local; kept as James's own reading of how he will be filed (the owner's pick RV-A).
+- **The P68 review's L8:** the Long Forest's nits (the bone field's capitals in the depths' heard line, the Old Roots' "still hold the tune", the high spur's "not going yet" after the Heart), acceptable as written.
+- **Spirit grass as a footnote word (SG-x, not picked):** no story prose holds it (result lines and the hammerspace only); Heaven took its place (SG-h).
+
 ## Closed as accepted in v0.11.299 (owner picks P67-A, 2026-11-30 11:09, and RV-A, 11:59; `claude/p67-options.md`, `claude/p67-review-options.md`)
 
 - **The act's calendar filled in by past Coils (CA, research #103):** a game lives 25–28 of its 29 dated events anyway (Careful 26.9, the Completionist 27.7, the Rusher 25.2, the Sociable 26.9, 100 games each), a later Coil misses 0.1–1.4 of those it lived before, and the deadline line (#73) and the Journal's Coils table already exist; the prologue's days move with its counters (the Rusher's tribute on story day 5–7), so its rows could not be dates.

@@ -7335,9 +7335,9 @@ if (!FULL) console.log(`  coverage (quick, log only): ${Object.keys(SCENES).leng
       againView(b, { id: 'bl_camp', text: t }); b.minutes += D; linesOf(b).at = 'bl_morning'; const [story, stock] = paras(t), t2 = `${story}\n\n${/^In the/.test(stock) ? 'The hammerspace holds no food. Infinite space, zero snacks.' : 'In the hammerspace: 1 Ash-deer venison.'}`;
       const f = againView(b, { id: 'bl_camp', text: t2 }), ss = A.sentencesOf(story);
       assert(paras(t).length === 2 && A.STATE_PARA.test(stock) && t2 !== t && ss.length >= 2 && f.fold && f.split && f.first === ss[0] && f.rest === ss.slice(1).join(' ') && f.state === paras(t2)[1], `${T} (RV1, TG5; P10-A HS1): bl_camp folds by sentence, the stock shown (${f.fold}, ${f.split}, ${String(f.state).slice(0, 30)})`); }
-    // main.js opens the paragraph whole; the FAQ and What's new say it
+    // main.js opens the paragraph whole; the FAQ and What's new say it (v0.11.300, P68-A: with the footnote words' marks around it)
     { const src = readFileSync(new URL('../js/main.js', import.meta.url), 'utf8');
-      assert(src.includes('${all ? paras(v.text) : `${paras(a.first)}${a.state ? paras(a.state) : \'\'}`}${all ? \'\' : \'<button'), `${T}: main.js opens a fold whole (a split fold as one paragraph); P10-A (HS1): the food stock under the first part`);
+      assert(src.includes('${wordsOn(all ? paras(v.text) : `${paras(a.first)}${a.state ? paras(a.state) : \'\'}`)}${all ? \'\' : \'<button'), `${T}: main.js opens a fold whole (a split fold as one paragraph); P10-A (HS1): the food stock under the first part`);
       const Fq = await import('../js/core/faq.js'); const h = Fq.FAQ.find(([q]) => q === 'How do I play?')?.[1]; const t = typeof h === 'function' ? h({}) : String(h);
       assert(t.includes('or a one-paragraph scene to its first sentence'), `${T}: the FAQ says it`);
       const Nw = await import('../js/core/news.js'); const n = Nw.NOTES.find(([v]) => v === '0.11.229')?.[1] || '';

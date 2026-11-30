@@ -1,0 +1,12 @@
+[
+ {"id":"R3b","file":"js/core/words.js","find":"            todo.splice(todo.indexOf(t), 1);\n","replace":"","note":"marks every match"},
+ {"id":"R4b","file":"js/main.js","find":"    if (r.added.length) { faqSave(); faqUpdate(); }","replace":"    if (r.added.length) { faqUpdate(); }","note":"met not stored"},
+ {"id":"R10b","file":"js/core/words.js","find":"|\\b[Ff]ace(?= (?:is|was) (?:saved|lost|owed)\\b)/ },","replace":"|\\b[Ff]ace\\b/ },","note":"face marks any face"},
+ {"id":"R11b","file":"js/story/words_texts.js","find":"The villages pay the Sect in kind","replace":"The villages pay the Sect in chickens","note":"tribute line changed"},
+ {"id":"R12","file":"js/story/knows_texts.js","find":"It is not Yuki, and does not run from me.","replace":"It is Yuki, and does not run from me.","note":"stag heard line changed"},
+ {"id":"R13b","file":"js/core/knows.js","find":"{ s: 'lf_white_stag', p: 'forest', at: ['lf_white_stag'] }","replace":"{ s: 'lf_white_stag', p: 'forest', at: ['lf_hub'] }","note":"stag shown from the camp"},
+ {"id":"R14","file":"js/core/words.js","find":"{ k: 'qi', n: 'Qi', re: /\\bQi\\b/ },","replace":"{ k: 'qi', n: 'Qi', re: /Qi/ },","note":"Qi without word boundaries"},
+ {"id":"C1","file":"js/main.js","find":"wordsVisit = nextVisit(wordsVisit, v.id, a.newVisit, META_BACK);","replace":"wordsVisit = nextVisit(wordsVisit, v.id, true, META_BACK);","note":"every draw a new visit"},
+ {"id":"C2","file":"js/core/words.js","find":"        const from = i === first && /^<p[\\s>]/.test(parts[i - 1] || '') ? 1 : 0;","replace":"        const from = 0;","note":"marks the dropped capital"},
+ {"id":"C3","file":"js/main.js","find":"    if (drawnKey !== wasKey && !tipEl.hidden) tipEl.hidden = true;","replace":"","note":"the box outlives its screen"}
+]

@@ -1,0 +1,20 @@
+[
+ {"id":"R1","file":"js/core/words.js","find":"for (let i = 0; i < parts.length && todo.length; i += 2) {","replace":"for (let i = 0; i < parts.length && todo.length; i += 1) {","note":"marks inside tags"},
+ {"id":"R2","file":"js/core/words.js","find":"const r = markWords(html, (k) => !met[k] || on.has(k));","replace":"const r = markWords(html, (k) => !met[k]);","note":"visit does not keep marks"},
+ {"id":"R3","file":"js/core/words.js","find":"            todo.splice(todo.indexOf(w), 1);\n","replace":"","note":"marks every match"},
+ {"id":"R4","file":"js/main.js","find":"    if (r.added.length) faqSave();\n","replace":"","note":"met words never stored on the phone"},
+ {"id":"R5","file":"js/main.js","find":"const r = markScreen(html, st.w || (st.w = {}), wordsVisit.on);","replace":"const r = markScreen(html, {}, wordsVisit.on);","note":"met never kept: every word marked on every screen"},
+ {"id":"R6","file":"js/main.js","find":"    tipEl.innerHTML = h; tipEl.hidden = false; placeTip(el);","replace":"    tipEl.innerHTML = h; placeTip(el);","note":"box never shown"},
+ {"id":"R7","file":"js/main.js","find":"    if (fn) { openWord(fn); return; }","replace":"    if (fn) { return; }","note":"tap does nothing"},
+ {"id":"R8","file":"js/core/faq.js","find":"ok = !!FAQ_TEST[k](g, ctx, st);","replace":"ok = !!FAQ_TEST[k](g, ctx);","note":"Words gate never opens"},
+ {"id":"R9","file":"js/core/faq.js","find":"export const faqText = (st) => JSON.stringify({ u: st.u, seen: st.seen, w: st.w || {} });","replace":"export const faqText = (st) => JSON.stringify({ u: st.u, seen: st.seen });","note":"w not written"},
+ {"id":"R10","file":"js/core/words.js","find":"|\\bface(?= (?:is|was) (?:saved|lost)\\b)/ },","replace":"|\\bface\\b/ },","note":"body face marked"},
+ {"id":"R11","file":"js/story/words_texts.js","find":"Grass, grain and children go to the Sect","replace":"Grass, grain and chickens go to the Sect","note":"D1 text changed (tribute)"},
+ {"id":"R12","file":"js/story/knows_texts.js","find":"It is not Yuki, and does not run from me.","replace":"It is Yuki, and does not run from me.","note":"D1 text changed (stag heard)"},
+ {"id":"R13","file":"js/core/knows.js","find":"{ s: 'lf_white_stag', p: 'forest', at: ['lf_hub'] }","replace":"{ s: 'lf_white_stag', p: 'forest', at: ['lf_tree_view'] }","note":"stag entry offered from a scene that does not offer it"},
+ {"id":"R14","file":"js/core/words.js","find":"{ k: 'qi', n: 'Qi', re: /\\bQi\\b/ },","replace":"{ k: 'qi', n: 'Qi', re: /Qi/ },","note":"Qi matched inside words"},
+ {"id":"R15","file":"js/core/words.js","find":"    return `<div class=\"tiphead\"><b>${esc(n)}</b><button class=\"btn\" data-tip=\"close\" aria-label=\"Close\">✕</button></div><p>${esc(l)}</p>","replace":"    return `<div class=\"tiphead\"><b>${esc(n)}</b></div><p>${esc(l)}</p>","note":"box has no close button"},
+ {"id":"R16","file":"js/main.js","find":"view.addEventListener('keydown', (ev) => { const fn = ev.target?.closest?.('[data-fn]'); if (fn && (ev.key === 'Enter' || ev.key === ' ')) { ev.preventDefault(); ev.stopPropagation(); openWord(fn); } });","replace":"view.addEventListener('keydown', (ev) => { const fn = ev.target?.closest?.('[data-fn]'); if (fn && (ev.key === 'Enter' || ev.key === ' ')) { ev.preventDefault(); openWord(fn); } });","note":"Enter also runs hotkeys (no stopPropagation)"},
+ {"id":"R17","file":"js/core/words.js","find":"export const wordsMet = (met) => WORDS.filter((w) => met && typeof met === 'object' && met[w.k] && WORDS_TEXT[w.k]);","replace":"export const wordsMet = (met) => WORDS.filter((w) => met && typeof met === 'object' && WORDS_TEXT[w.k]);","note":"Words entry lists every word"},
+ {"id":"R18","file":"js/core/knows.js","find":"{ s: 'lf_bone_depths', p: 'forest', at: ['lf_hub', 'lf_trials'] }","replace":"{ s: 'lf_bone_depths', p: 'forest', at: ['lf_trials'] }","note":"deep zone shown only from the never-drawn door menu"}
+]

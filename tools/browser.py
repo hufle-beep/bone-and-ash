@@ -454,14 +454,49 @@ def faq(pg, url):
     if not pg.evaluate("document.querySelector('details[data-faq=\"How do I play?\"]')?.open"): fails.append('FAQ: opened from the Story tab, "How do I play?" is not open')
     # a phone new to the FAQ: what the save reached is there, none of it new, no dot
     fresh(pg, url, "a => { localStorage.clear(); localStorage.setItem('boneash.auto', a); }", save)
-    if pg.query_selector('#tabs button[data-tab="faq"].new'): fails.append('FAQ: a phone new to the FAQ shows the dot')
     pg.click('#tabs [data-tab="faq"]'); on_tab(pg, 'faq')
-    if pg.query_selector('.fnew'): fails.append('FAQ: a phone new to the FAQ tags entries as new')
+    tagged = pg.eval_on_selector_all('details[data-faq]', "els => els.filter(e => e.querySelector('.fnew')).map(e => e.dataset.faq)")
+    if [q for q in tagged if q != 'Words']: fails.append(f'FAQ: a phone new to the FAQ tags entries as new: {tagged}')  # v0.11.300 (P68-A): Words opens with the first screen's words, after the FAQ's first run: new is right
     # the review's #1: on a new game the James tab's button finds its entry
     fresh(pg, url, "localStorage.clear()")
     pg.click('#tabs [data-tab="sheet"]'); on_tab(pg, 'sheet'); pg.click('#view button[data-tab-go="faq"]'); on_tab(pg, 'faq')
     if not pg.evaluate("document.querySelector('details[data-faq=\"Skills and checks\"]')?.open"): fails.append('FAQ: on a new game, the James tab\'s button does not open Skills and checks')
     elif not fails or not any(f.startswith(('FAQ', 'R1')) for f in fails): notes.append(f'the FAQ: seven tabs in a row, {len(ents)} entries unfold with a dot and new tags, search, per-tab entries, kept on the phone')
+
+def words_ui(pg, url):
+    """v0.11.300 (owner picks P68-A + RV-A; the P68 review's TG2): footnote words. A new game on a phone new to them, played on by
+    its story cards until a screen shows a dotted word: a tap opens the box with James's line (labelled with the word) and runs
+    nothing; ✕ shuts it; Enter on the word opens it again, Esc shuts it; the phone keeps the word met (`boneash.faq.v1` `w`); after
+    a reload the same screen's word is plain; the FAQ's Words entry holds it."""
+    fresh(pg, url, "localStorage.clear()")
+    for _ in range(12):
+        if pg.query_selector('.prose .fn'): break
+        bt = [e for e in pg.query_selector_all('button.card:not([disabled])[data-story]') if e.is_visible()]
+        if not bt: break
+        try: tap(pg, bt[0])
+        except Exception: pass
+    el = pg.query_selector('.prose .fn')
+    if not el: fails.append('words: no dotted word in a new game\'s first 12 story screens'); return
+    k = el.get_attribute('data-fn')
+    r0 = len(pg.query_selector_all('.res'))
+    pg.click(f'.prose .fn[data-fn="{k}"]')
+    if not until(pg, '#tip', 2000, 'visible'): fails.append(f'words: a tap on {k} does not open its box'); return
+    head = pg.inner_text('#tip .tiphead b')
+    if not head or pg.get_attribute('#tip', 'aria-label') != head: fails.append(f'words: the box is not labelled with its word ({head})')
+    if len(pg.query_selector_all('.res')) != r0: fails.append('words: a tap on a word ran something')
+    pg.click('#tip [data-tip="close"]')
+    if pg.is_visible('#tip'): fails.append('words: ✕ does not shut the box')
+    pg.focus(f'.prose .fn[data-fn="{k}"]'); pg.keyboard.press('Enter')
+    if not until(pg, '#tip', 2000, 'visible'): fails.append('words: Enter on a word does not open its box')
+    pg.keyboard.press('Escape')
+    if pg.is_visible('#tip'): fails.append('words: Esc does not shut the box')
+    if not pg.evaluate("k => (JSON.parse(localStorage.getItem('boneash.faq.v1') || '{}').w || {})[k] === 1", k): fails.append(f'words: the phone does not keep {k} as met')
+    pg.goto(url.replace('index.html', 'art/bg/CREDITS.md')); pg.goto(url); until(pg, '.main-menu', 10000, 'attached'); enter(pg)
+    if pg.query_selector(f'.prose .fn[data-fn="{k}"]'): fails.append(f'words: {k} is still dotted after a reload')
+    pg.click('#tabs [data-tab="faq"]'); on_tab(pg, 'faq')
+    d = pg.query_selector('details[data-faq="Words"]')
+    if not d or f'<b>{head}</b>' not in d.inner_html(): fails.append(f'words: the FAQ has no Words entry with {head}')
+    elif not any(f.startswith('words') for f in fails): notes.append(f'footnote words ({head}): dotted once, the box by tap and by Enter, kept on the phone, plain after a reload, in the FAQ')
 
 def rest_places(pg, url):
     fresh(pg, url, "localStorage.clear()")
@@ -1579,6 +1614,7 @@ def main(part=0):
                 g3_ui(b, url)  # v0.11.285 (G3-A: PF-g, SB-h, HK-t, CH-t, OS-a, CR-p)
                 # 12. the FAQ (v0.11.83)
                 faq(pg, url)
+                words_ui(pg, url)  # v0.11.300 (P68-A + RV-A: TG2)
             if three:
                 # 11. the art cache across an update (v0.11.39, Z2-b): its own server and a service worker that runs
                 update_test(b)
