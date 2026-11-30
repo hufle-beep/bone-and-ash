@@ -10,7 +10,7 @@ import { NO_DICE_TUNE } from './nodice_tune.js';
 import { setNoDiceTune, yukiFightSkill } from '../core/game.js'; // v0.11.118 (YK1 review, SB)
 setNoDiceTune(NO_DICE_TUNE);
 import { forestScale, villageScale, grow, NEW_ITEMS, byForm, byDay, preserveChoice, longStep, LONG_STEPS } from './common.js';
-import { TT, withNetFree, bluffWinText, paidText } from './tribute_texts.js'; // v0.11.251 (owner pick P21-E, TX): Fable's texts for the tribute
+import { TT, TC, withNetFree, bluffWinText, paidText, coresText } from './tribute_texts.js'; // v0.11.251 (owner pick P21-E, TX): Fable's texts for the tribute
 import './power.js';
 import './stomp_prologue.js';
 import './stomp_act1.js';
@@ -906,6 +906,13 @@ Lu Han does not take it. He looks at it for as long as courtesy requires, the wa
         text: paidText, // v0.11.251 (MT): after the won fight (Fable's); RV-A (SM): its degree-3 sentence
         choices: [{ text: 'Breathe out.', to: 'epilogue' }],
     },
+    /** v0.11.298 (owner pick P66-A, TW + CT-d): Ashfall's due paid with the collectors' own two cores (the Sect weighs cores like grain). */
+    tribute_cores: {
+        id: 'tribute_cores', title: TC.title, art: 'collectors_down', place: 'Ashfall Hamlet — the tribute post',
+        enter: (g) => { addItem(g, 'beast_core', -2); g.flags.ending = 'cores'; bumpRel(g, 'Village', 25, 0); return ['−2 Murky beast cores.']; },
+        text: coresText,
+        choices: [{ text: 'Breathe out.', to: 'epilogue' }],
+    },
     collectors_won: {
         id: 'collectors_won', title: 'Red Snow', art: 'collectors_down', place: 'Ashfall Hamlet — the tribute post',
         // v0.11.251 (owner pick P21-E, MT): the fight's end only; the speech moved word for word to collectors_sent, the Village's +25 with it;
@@ -918,6 +925,7 @@ Your hands are shaking. It isn't fear. It is that the thing worked.`),
             { text: TT.labels.send, to: 'collectors_sent' },
             { text: TT.labels.bluff, show: (g) => g.flags.tribute_fail !== 'bluff' /* RV-A (OS): an old save's called bluff */, qi: 4, check: { skill: 'GU', dc: 7, bonus: bluffBonus }, failDo: (g) => { g.flags.lu_fail = 'bluff'; return []; } /* RV-A (FL): the line opens collectors_sent */, to: 'bluff_win', fail: 'collectors_sent' },
             { text: TT.labels.pin, qi: 8, whole: () => true /* v0.11.252 (P22-A, PN; review C L2; RV-A): no thin haul, no double */, check: { skill: 'Convergence Use', dc: 5, bonus: (g) => -Math.floor((forestScale(g) + villageScale(g)) / 2) }, show: (g) => g.flags.tribute_fail !== 'hairpin' /* RV-A (OS) */, do: (g) => { addItem(g, 'hairpin', 1); return []; }, failDo: (g) => { g.flags.lu_fail = 'pin'; return []; } /* RV-A (FL) */, to: 'tribute_paid', fail: 'collectors_sent' },
+            { text: TC.label, show: (g) => hasItem(g, 'beast_core', 2) /* v0.11.298 (owner pick P66-A, TW): the fight's own two; last, so the bots' first picks stay */, to: 'tribute_cores' },
         ],
     },
     /** v0.11.251 (MT): the victory's own screen, the old win texts' speech word for word by the degree of the won fight. */

@@ -66,3 +66,18 @@ const BLUFF_P5 = 'He rises and goes without hurry, as a man leaves a lesson. Far
 const bluffGao = (g, t) => (g.flags.gao_broken || g.flags.gao_turned ? t : t.replace(BLUFF_P5, TT.bluffGao));
 export const bluffWinText = (g) => bluffGao(g, g.flags.lu_won === 3 ? TT.bluffWin.replace('Lu Han kneels alone in the dust, his disciples gone, and you do not send him anywhere.', TT.bluffOpen3).replace('He bows from where he kneels: not deep, exactly deep enough.', TT.bluffBow3) : TT.bluffWin);
 export const paidText = (g) => (g.flags.lu_won === 3 ? TT.paid.replace('Lu Han is still on his knees when you begin to sing,', TT.paidOpen3) : TT.paid);
+/**
+ * v0.11.298 (owner pick P66-A, TW + CT-d; roadmap-2.md's crafting line, "cores for bribes and the tribute"): after the won fight, a
+ * fourth way: Ashfall's due paid with the two murky cores the fight just gave (the Sect counts cores toward the due, like grass and
+ * grain). Fable's (rule 10): the label, the screen's title and text, its degree-3 first sentence, Act 1's opening.
+ */
+export const TC = {
+    label: "Pay the due in cores: the two murky ones his men left behind.",
+    title: "Legal Tender",
+    text: "Lu Han is still kneeling when you go through what his disciples dropped on their way out, and it does not take long: two beast cores, murky, warm from somebody else's belt. You set them on the lid of the nearest tribute basket, where he can see them, and wait.\n\nHe looks at the cores. He knows them, down to which of his men carried which. The still face holds, at some cost.\n\n\"I'm told the Sect counts these toward a village's due,\" you say.\n\n\"It does.\" He weighs them by eye, as he would weigh grass and grain, because the law leaves him nothing else to do. \"Two cores, murky grade. They outweigh the baskets.\" A breath. \"Ashfall's due is met. This one will set it down so. The law does not ask where a core has been.\"\n\nBehind you somebody's grandmother begins, very quietly, to count on her fingers. Nobody carries a basket anywhere. All of Ashfall stands in the lane and watches the Crimson Lotus be paid.",
+    open3: "Lu Han is still sitting in the dust between the halves of his sword when you go through what his disciples dropped on their way out, and it does not take long: two beast cores, murky, warm from somebody else's belt.",
+    face3: "What is left of the still face holds, at some cost.", // the P66 review's M1, the reviewer's words: after the degree-3 fight, the face has cracked
+    opening: "The morning after the cores, Ashfall cannot decide what it is. A village that struck the Sect keeps its doors shut. A village whose due is met opens them. By sunrise most doors stand half open, which is as far as anyone will commit.\n\nThe baskets have gone back indoors, full, and nobody has eaten from them. Old Wen has asked you twice whether a due can be paid and owed at once. \"Yes,\" you said, both times. He did not thank you.\n\nA rider in crimson comes down the road before the dew is off. He does not dismount. He leans from the saddle, puts a lacquered tube into Old Wen's hands, gives exactly the bow a paid-up headman is owed, and turns his horse.\n\nThe lane watches until he is gone. After that it looks at you.",
+};
+/** The screen after the most lopsided win (lu_won 3): its first sentence replaced, and the still face's (the P66 review's M1). */
+export const coresText = (g) => (g.flags.lu_won === 3 ? TC.text.replace(/^[^.!?]*[.!?]/, TC.open3).replace('The still face holds, at some cost.', TC.face3) : TC.text); // M1: and the face, which has cracked

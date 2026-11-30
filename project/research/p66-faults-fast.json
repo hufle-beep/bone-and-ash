@@ -1,0 +1,37 @@
+[
+ {
+  "id": "A1",
+  "file": "js/core/archive.js",
+  "find": "const WON_T = ['fought', 'bluff', 'paid', 'cores'];",
+  "replace": "const WON_T = ['fought', 'bluff', 'paid'];",
+  "note": "cores not a won tribute (tribute_c1)"
+ },
+ {
+  "id": "A2",
+  "file": "js/core/archive.js",
+  "find": "WON_T3.every(",
+  "replace": "WON_T.every(",
+  "note": "all three ways needs the cores"
+ },
+ {
+  "id": "A3",
+  "file": "js/core/archive.js",
+  "find": "    { k: 't:cores', name: 'The tribute: the cores' },",
+  "replace": "",
+  "note": "no 9th ending"
+ },
+ {
+  "id": "A4",
+  "file": "js/core/game.js",
+  "find": "SECT_STATES.slice(4, 8)",
+  "replace": "SECT_STATES.slice(4, 7)",
+  "note": "no cores row state"
+ },
+ {
+  "id": "A5",
+  "file": "js/core/archive.js",
+  "find": "'tribute_paid', 'tribute_cores', 'collectors_won'",
+  "replace": "'tribute_paid', 'collectors_won'",
+  "note": "tribute_cores not a tribute scene"
+ }
+]

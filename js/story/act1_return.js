@@ -695,11 +695,11 @@ Behind you Mei Lin's hand closes on her knife. Ya's lips peel back from her teet
 
 Then you talk. About the Ouroboros Axiom, carefully. About Selene, more carefully still. About the grove, and what clean Qi would be worth to a sect that loses one disciple in thirty to tribulation: no threat in it, only a merchant turning a jewel in the light.
 
-${g.flags.ending === 'bluff' ? 'He has not forgotten the bluff at the tribute post; Lu Han\'s report was thorough. It costs you.' : ''}${luBeaten(g) ? 'He knows you bled his disciples. He leaves it unmentioned, which is worse.' : ''}${g.flags.council_unity ? ' At your back stand the elders of Ashfall, all eight in a row, and their silence says everything for them.' : ''}`,
+${g.flags.ending === 'bluff' ? 'He has not forgotten the bluff at the tribute post; Lu Han\'s report was thorough. It costs you.' : ''}${g.flags.ending === 'bluff' && luBeaten(g) ? ' ' /* v0.11.298 (owner pick SP-f): the space the bluff's sentence lacked before the next */ : ''}${luBeaten(g) ? 'He knows you bled his disciples. He leaves it unmentioned, which is worse.' : ''}${g.flags.council_unity ? ' At your back stand the elders of Ashfall, all eight in a row, and their silence says everything for them.' : ''}`,
         choices: [
             {
                 text: 'Make your offer: the grove stays, Ashfall stays, and the Sect may send one disciple a season to learn what clean cultivation is.',
-                check: { skill: 'GU', dc: 9, band: 'major', bonus: (g) => (g.flags.grove ? 1 : 0) + (g.flags.grove === 'strong' ? 1 : 0) + (g.flags.a1_palisade ? 1 : 0) + (g.flags.a1_militia ? 1 : 0) + (g.flags.council_unity ? 1 : 0) + (g.flags.sky_witness || g.flags.a1_sky_seen ? 1 : 0) /* v0.11.190 (N1, SW): Act 1's Ashfall saw it too, as the texts read */ + (hasItem(g, 'hearth_log') ? 1 : 0) + (g.flags.ending === 'paid' || g.flags.ending === 'bluff' ? 1 : 0) - (g.flags.ending === 'fought' ? 1 : 0) },
+                check: { skill: 'GU', dc: 9, band: 'major', bonus: (g) => (g.flags.grove ? 1 : 0) + (g.flags.grove === 'strong' ? 1 : 0) + (g.flags.a1_palisade ? 1 : 0) + (g.flags.a1_militia ? 1 : 0) + (g.flags.council_unity ? 1 : 0) + (g.flags.sky_witness || g.flags.a1_sky_seen ? 1 : 0) /* v0.11.190 (N1, SW): Act 1's Ashfall saw it too, as the texts read */ + (hasItem(g, 'hearth_log') ? 1 : 0) + (g.flags.ending === 'paid' || g.flags.ending === 'bluff' || g.flags.ending === 'cores' /* v0.11.298 (P66-A) */ ? 1 : 0) - (g.flags.ending === 'fought' ? 1 : 0) },
                 to: 'rt_accord', fail: 'rt_parley_fail',
             },
         ],

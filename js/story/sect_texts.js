@@ -13,6 +13,7 @@ export const SECT_TEXT = {
         fought: 'a mortal who cannot have won',
         bluff: 'a hidden Senior, per the report',
         paid: 'paid in full, with heavenly material',
+        cores: 'paid, in the Sect\'s own cores', // v0.11.298 (P66-A): Fable's
         broken: 'one cultivator short; the cousin remembers', // RV-A (L6-f, D3): was "in debt by one cultivator"
         turned: 'owed a life; Gao said so', // RV-A (CN-T, D3): spared, then "Go home, Gao" on night 5
         spared: 'a grudge Gao Feng carried home',

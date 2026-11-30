@@ -2,6 +2,14 @@
 
 Started in v0.11.278, when `roadmap-done-6.md` would have passed about 45 KB with this move. Newer than `roadmap-done-6.md` … `roadmap-done.md`. Every line here moved word for word; newest first. Each push that finishes a roadmap line moves it here; a new part past about 45 KB.
 
+## Closed as accepted in v0.11.298 (owner picks P66-A, 2026-11-30 06:10, and SP-f, 09:11; `claude/p66-options.md`, `claude/p66-review-options.md`)
+
+- **Gao Feng's face-money (GB):** a core instead of the talk or the fight at the herb slope; the bots paying every time: the Rusher's prologue clears 92% → 86% (lost tributes 97 → 122), the Completionist's whole game on Coil 1 22% → 19%, Careful +0.00; it would have needed a new Crimson Lotus state and Mei Lin's reaction.
+- **Pock-Face's bribe on night 5 (PF):** the arson was reached 0 times in 120 games (40 each, Careful, the Completionist, the Rusher).
+- **Paying before the tribute fight (TB):** not picked: 3 cores took the Completionist's whole game on Coil 1 22% → 83%, 5 cores to 69%; against the scene (Lu Han comes for Yuki).
+- **The P66 review's L1:** an old save that reached all 8 endings keeps "every ending" while the Archive shows 8 of 9 (AR-k as picked: earned records stay).
+- **The P66 review's L4 and L5:** the cores are counted on the fight screen before the text finds them (reads as fetching them); at degree 3 with the sky witness a grandmother shows on three screens in a row.
+
 ## Closed as accepted in v0.11.297 (owner picks P65-A + RV-A, 2026-11-29 19:05 and 22:56; `claude/p65-options.md`, `claude/p65-review-options.md`)
 
 - **The threads' standing rules (#47; SR-x):** eat, reserves, rest before a fight at low HP, a salve under an HP share. The day's meals already eat (v0.11.204); Eat card taps 0.8–1.0 a game where threads exist, rests below 60% HP 0, deaths 0 (the bots already play the rules); built for all play about 6 of 898 taps (0.7%). Struck on `roadmap-2.md`'s threads line.

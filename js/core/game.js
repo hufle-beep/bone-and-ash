@@ -1000,12 +1000,12 @@ export const REL_HIDDEN = ['Old Hu'];
  * nothing in play reads it. The first that holds, top down: Act 1's ending (`a1_outcome`), the tribute's (`ending`, not `lost`), then
  * Gao Feng's (`gao_*`: broken, turned, spared, shamed, his win); null before anything the Sect would hear of (no row). It starts over with the Coil, as the flags do.
  */
-export const SECT_STATES = ['revelation', 'accord', 'victory', 'taken', 'fought', 'bluff', 'paid', 'broken', 'turned', 'spared', 'shamed', 'beat']; // 'turned' (RV-A, CN-T): spared, then sent home on night 5
+export const SECT_STATES = ['revelation', 'accord', 'victory', 'taken', 'fought', 'bluff', 'paid', 'cores', 'broken', 'turned', 'spared', 'shamed', 'beat']; // 'turned' (RV-A, CN-T): spared, then sent home on night 5
 export function sectState(g) {
     if (!g?.flags) return null;
     const a1 = g.flags.a1_outcome, end = g.flags.ending;
     if (SECT_STATES.slice(0, 4).includes(a1)) return a1;
-    if (SECT_STATES.slice(4, 7).includes(end)) return end;
+    if (SECT_STATES.slice(4, 8).includes(end)) return end; // v0.11.298 (P66-A): 'cores'
     if (g.flags.gao_broken) return 'broken';
     if (g.flags.gao_turned) return 'turned'; // RV-A (CN-T): "Go home, Gao" on night 5 (a spared Gao only); warned stays spared
     if (g.flags.gao_spared) return 'spared';

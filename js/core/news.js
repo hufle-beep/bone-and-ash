@@ -122,6 +122,7 @@ export const NOTES = [
     ['0.11.295', 'The hunters\' bracket salve: on a later good drill the hunters (Old Hu in Act 1) teach it; from the Coil after, make two at the Workshop from 10 jade bracket, or trade the hunters a murky beast core for two. In a fight, Put on the salve: once a fight, it heals 15% of max HP while you give ground. Any armour piece now braces once every 4 rounds, halving the blows that land that round.'],
     ['0.11.296', 'Stances: from James\'s first rewind he remembers three, and from Act 1 on he can take one in any fight (not a spar or a brawl), free, from the new Stance row: Rooted (DR +1, Guard +1, his hits 1 less), Flowing (defence +1, his attacks 1 harder) or Striking (his hits ×1.5, defence −1). Tap it again to drop it. The Archive lists it as an Insight, and the FAQ explains them.'],
     ['0.11.297', 'The James tab has a Crimson Lotus row after the people: a few words for how the Sect sees James in this Coil, from what he has done to Gao Feng, at the tribute and with Shen Qiu. It has no number and changes nothing in play; the FAQ explains it.'],
+    ['0.11.298', 'At the tribute, after you win the fight, there is a fourth way out: pay Ashfall\'s due with the two murky beast cores the collectors left behind. The Sect counts cores like grain, so the due is met, and the Crimson Lotus row and Act 1\'s first morning remember how it was paid. The Archive lists it as an ending of its own.'],
 ];
 
 const parts = (v) => (/^\d+(\.\d+)*$/.test(String(v ?? '')) ? String(v).split('.').map(Number) : null);

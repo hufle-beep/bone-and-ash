@@ -106,6 +106,11 @@ for (const [form, realm] of [['cat', 0], ['tiger', 2], ['human', 7]]) {
     Object.assign(g.flags, { forest_day: 1, fire: true }); g.inventory.hare_raw = 1;
     SAMPLES.push(ensureBars(g));
 }
+// v0.11.298 (the P66 review's TG6): one sample per tribute ending, so Act 1's openings and the cores screen's degree-3 lines are read
+for (const [ending, lu] of [['fought', 1], ['bluff', 1], ['paid', 1], ['lost', 0], ['cores', 3]]) {
+    const g = ensureBars(newGame(1234, { closed: true })); Object.assign(g.flags, { ending, lu_won: lu, long: true, forest_day: 3 });
+    SAMPLES.push(ensureBars(g));
+}
 // v0.11.234 (owner pick RV1 after P7-A, LS; the cold review's C L2): the roof's later nights on each of their six days (the long calendar's
 // second week), and the firesides' meal texts 2–3 (the Root Road by form, the Ashen Hills by who is warm and, with neither, by form) on a day
 // he cooked and on one he did not, so both versions of the meal lines (`cookedToday`) and the roof's cycle of six are read

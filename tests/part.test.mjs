@@ -44,7 +44,7 @@ const seen = new Set(); const fights = {};
 let rs = 4242; const rnd = (n) => { rs = (rs * 1103515245 + 12345) >>> 0; return (rs >>> 8) % n; };
 function seedState(g, run) {
     g.minutes = calMinutes(g, { fallout: 8, blackroot: 11, heart: 16, return: 19 }[part], 6); // v0.11.253 (LB): the part's first day, 06:00
-    g.flags = { long: true, forest_day: 3, vday: 3, ending: ['fought', 'bluff', 'paid', 'lost'][run % 4], romance: run % 3 === 0, healed: true, boar: run % 2 === 0, sky_witness: run % 5 === 0 ? 1 : 0,
+    g.flags = { long: true, forest_day: 3, vday: 3, ending: ['fought', 'bluff', 'paid', 'lost', 'cores' /* v0.11.298 (the P66 review's TG7) */][run % 5], romance: run % 3 === 0, healed: true, boar: run % 2 === 0, sky_witness: run % 5 === 0 ? 1 : 0,
         gao_broken: run % 6 === 1, gao_spared: run % 6 === 2, gao_humiliated: run % 6 > 2, militia: run % 3, mei_party: part !== 'fallout', ya_party: part !== 'fallout' && run % 7 !== 0, ya_met: part !== 'fallout',
         ya_romance: run % 4 === 1, trio: part === 'return' ? run % 5 : part === 'heart' ? run % 4 : 0,
         ...(part === 'return' ? { log_heard: run % 3 !== 2, seed: run % 6 !== 5, mei_carried_seed: run % 4 === 3 } : {}) }; // v0.11.174 (P7A): the Return comes after the log (the Selene story), the seed in his hammerspace or Mei Lin's sleeve, now and then none

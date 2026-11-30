@@ -117,7 +117,7 @@ const game = (seed = 5) => G.newGame(seed, { closed: true });
 
 // C: the endings and the old save's fill (SV)
 {
-    assert(A.ENDINGS.length === 8 && new Set(A.ENDINGS.map((x) => x.k)).size === 8, 'C: 8 endings');
+    assert(A.ENDINGS.length === 9 && new Set(A.ENDINGS.map((x) => x.k)).size === 9, 'C: 9 endings (t:cores, P66-A)');
     const g = game(); g.flags.ending = 'bluff'; goTo(g, SCENES, 'epilogue');
     assert(g.stats.ends.join() === 't:bluff', 'C: the tribute\'s ending noted at the next scene');
     g.flags.a1_outcome = 'accord'; goTo(g, SCENES, 'a1_end'); goTo(g, SCENES, 'a1_end');
@@ -125,7 +125,7 @@ const game = (seed = 5) => G.newGame(seed, { closed: true });
     g.coil.why = 'clear'; rewind(g);
     assert(g.stats.ends.join() === 't:bluff,a:accord', 'C: kept by a rewind');
     const v = A.archiveView(g);
-    assert(v.endings.join() === 'The tribute: the bluff,Act 1: the accord' && v.endingsOf === 8 && !v.wonOld, 'C: the view');
+    assert(v.endings.join() === 'The tribute: the bluff,Act 1: the accord' && v.endingsOf === 9 && !v.wonOld, 'C: the view');
     const n = game(); n.flags.ending = 'lost';
     assert(A.archiveView(n).endings.join() === 'The tribute: lost', 'C: the view shows one the flags show before it is noted');
     // the fill
@@ -428,7 +428,11 @@ const game = (seed = 5) => G.newGame(seed, { closed: true });
     e.stats.ends.push('t:paid'); e.stats.ends.push('a:victory', 'a:accord'); A.noteRecords(e);
     assert(e.stats.feats.tribute_3 === 1 && e.stats.feats.act1_won === 1 && e.stats.feats.act1_3 == null && e.stats.feats.ends_all == null, 'P FT: the tribute all three ways; Act 1 won, not yet all three');
     e.stats.ends.push('a:revelation', 't:lost', 'a:taken'); A.noteRecords(e);
-    assert(e.stats.feats.act1_3 === 1 && e.stats.feats.ends_all === 1, 'P FT: Act 1 all three ways; every ending');
+    assert(e.stats.feats.act1_3 === 1 && e.stats.feats.ends_all == null, 'P FT: Act 1 all three ways; every ending but the cores: not yet (P66-A)');
+    e.stats.ends.push('t:cores'); A.noteRecords(e);
+    assert(e.stats.feats.ends_all === 1, 'P FT: every ending, the cores too (P66-A)');
+    { const c = game(); c.flags.ending = 'cores'; A.noteRecords(c); const f = game(); f.stats.ends = ['t:fought', 't:bluff', 't:cores']; A.noteRecords(f);
+      assert(c.stats.feats.tribute_c1 === 1 && f.stats.feats.tribute_3 == null, 'P FT (P66-A, AR-k): the cores win the tribute on Coil 1; the three ways stay the three named'); }
     const o = game(); o.stats.ends = ['a:won']; A.noteRecords(o);
     assert(o.stats.feats.act1_won === 1, 'P FT: an old save\'s "Act 1 won" counts');
     const m = game(); m.stats.marks = 255; A.noteRecords(m);
@@ -534,16 +538,16 @@ const game = (seed = 5) => G.newGame(seed, { closed: true });
     const mv = A.archiveView(rp);
     assert(mv.mems.length === 1 && mv.mems[0].what.join() === 'Coil mark: the Wilds' && mv.mems[0].c === 1 && mv.mems[0].text === v.text, 'P MM: the view');
     const full = game(); const fb = A.memKeys(full); full.stats.marks = 511; full.stats.ends = A.ENDINGS.map((x) => x.k); full.coil.known = A.INSIGHTS.map((x) => x.f);
-    assert(A.memKeys(full).size === 35 && A.noteMemory(full, fb, { text: 'x' }).k.length === 35, 'P MM: 35 keys at most (9 marks, 8 endings, 18 Insights)');
+    assert(A.memKeys(full).size === 36 && A.noteMemory(full, fb, { text: 'x' }).k.length === 36, 'P MM: 36 keys at most (9 marks, 9 endings, 18 Insights)');
     // TG4 (the review's M2, RV-A, M2-s): Act 1's snapshot holds no second copy
     const sn = game(); for (let i = 0; i < 12; i++) sn.stats.mem.push({ k: [`i:x${i}`], c: 1, t: 'T', x: 'x'.repeat(800) }); sn.stats.feats.kills_100 = 1; sn.stats.limits.item = 1;
     const sb = JSON.stringify(sn).length; G.startActCoil(sn, 1);
     assert(!('mem' in sn.coil.snap.stats) && !('feats' in sn.coil.snap.stats) && !('limits' in sn.coil.snap.stats) && sn.stats.mem.length === 12 && JSON.stringify(sn).length < sb + 3000, `P MM (TG4): the snapshot leaves the records out (${sb} → ${JSON.stringify(sn).length})`);
     sn.coil.why = 'choice'; rewind(sn);
     assert(sn.stats.mem.length === 12 && sn.stats.feats.kills_100 === 1 && !('mem' in sn.coil.snap.stats), 'P MM (TG4): an Act 1 rewind keeps the game\'s own');
-    const KEY_SCREENS = ['village', 'tribute', 'fo_start', 'bl_start', 'dw_enter', 'ah_enter', 'ht_start', 'rt_start', 'a1_end', 'bluff_win', 'tribute_paid', 'collectors_won', 'collectors_lost', 'rt_truth_won', 'rt_accord', 'rt_duel_won', 'rt_taken'];
+    const KEY_SCREENS = ['village', 'tribute', 'fo_start', 'bl_start', 'dw_enter', 'ah_enter', 'ht_start', 'rt_start', 'a1_end', 'bluff_win', 'tribute_paid', 'collectors_won', 'collectors_lost', 'tribute_cores' /* the P66 review's TG5 */, 'rt_truth_won', 'rt_accord', 'rt_duel_won', 'rt_taken'];
     const ks = KEY_SCREENS.reduce((n, id) => { const t0 = SCENES[id].text; return n + String(typeof t0 === 'function' ? t0(game()) : t0).length; }, 0);
-    assert(ks < 17000, `P MM (TG4): the 9 marks' and 8 endings' screens, all kept: ${ks} characters (the Insights' replies add about 4–5 KB more)`);
+    assert(ks < 17000, `P MM (TG4): the 9 marks' and 9 endings' screens, all kept: ${ks} characters (the Insights' replies add about 4–5 KB more)`);
     const avg = Object.keys(SCENES).reduce((n, id) => { try { const t0 = SCENES[id].text; return n + String(typeof t0 === 'function' ? t0(game()) : t0 || '').length; } catch { return n; } }, 0) / Object.keys(SCENES).length;
     assert(avg * 30 < 20000, `P MM: 30 scenes at the average length stay under 20 KB (${Math.round(avg * 30)})`);
 

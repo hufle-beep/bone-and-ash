@@ -2,7 +2,8 @@
 import { deadMenuOk, DEAD_MENUS } from './lib/deadmenus.mjs'; // v0.11.177 (P9A): the emptied menu texts
 // Incremental Mode since v0.11.34 (D1: Story Mode dropped from the game)
 import { SCENES, START_SCENE } from '../js/story/prologue.js';
-import { TT } from '../js/story/tribute_texts.js'; // v0.11.251 (owner pick P21-E)
+import { TT, TC } from '../js/story/tribute_texts.js'; // v0.11.251 (owner pick P21-E); v0.11.298 (P66-A): TC
+import { SECT_TEXT } from '../js/story/sect_texts.js'; // v0.11.298 (P66-A)
 import { flipFill, newGame, ensureBars, startCombat, combatStep, combatFlee, COMBAT_ACTIONS, itemCap, yukiSitsOut, migrate, REL_HIDDEN, REL_MAX, serialize, deserialize, sleepUntil, startActCoil, jamesHpMax, jamesQiMax, clockParts } from '../js/core/game.js'; // v0.11.172 (P5A RV1, TG1): jamesHpMax, jamesQiMax, clockParts; v0.11.166 (RV1, M2): startActCoil // v0.11.127 (LQ2, TG): yukiSitsOut, migrate; v0.11.137 (HV1): REL_HIDDEN, REL_MAX
 import { sceneView, choose, goTo, wasPicked, threatOf, enterHook } from '../js/core/story.js'; // v0.11.136 (RV2, TG): threatOf; v0.11.287 (P55-A): enterHook
 import { actionOpen } from '../js/core/forms.js';
@@ -1231,7 +1232,7 @@ for (const form of ['cat', 'human']) {
             if (!/\s/.test(c)) out += c; i++; } return out; }; return code(false); };
       const hash = (t) => createHash('sha256').update(t).digest('hex').slice(0, 16);
       const LABELS = Object.values(RETURN).flatMap((sc) => (sc.choices || []).map((c) => (typeof c.text === 'string' ? c.text : '(fn)')));
-      const PIN = { 'act1_return.js': 'a146b6b380223066' /* v0.11.282 (P50-A, A1): re-pinned: FW2's import and the three sky_flew branches */ /* was '576dc7cc57abd1d6' */ /* v0.11.275 (P43-A, L1-s): re-pinned: rt_trio's second answer at 10 min */ /* v0.11.274 (P42-A, TL-a): re-pinned: rt_trio's first answer at 10 min */ /* v0.11.260 (P28-A, OC2): re-pinned: the old calendar's branches gone (rt_dawn's title, the mother's "nine days") */ /* v0.11.251 (RV-A, HL): luBeaten (Lu Han stays away and the two bled lines once beaten, lu_won) */, labels: '86034c548a005e88' /* v0.11.293 (P61-A, SB-r): re-pinned: the three craft cards appended last on rt_ashfall; was '58e59f4e08e64332' */ }; // v0.11.250 (P20-A, FR; RV-A FY): the code re-pinned (rt_taken reads final_night for Ya's line, a1_end for Yuki's when neither woman likes him; FR_TEXT imported; the labels unchanged) // v0.11.224 (TX2, DN14; RV1 L1, MC): the code re-pinned (the days since the start for the tree from the calendar, the old line kept for the old calendar, rt_dawn's title; the labels unchanged) // v0.11.198 (S1, D1, SX; RV1 L1, M3): the code re-pinned (rt_start, rt_road and rt_ambush read party_flew; the SX block; sxRide; partyCarry imported; the labels unchanged); v0.11.190 (N1, SW): the code re-pinned (the parley's +1 reads a1_sky_seen too); v0.11.179 (LB1): the labels re-pinned (the label pass); v0.11.181 (KG1): again, the mother's card label on rt_ashfall became a function (by the kitchen's stage); v0.11.188 (N1, RV1 M4): again, rt_wen's and rt_elder's sky lines by sky_witness / a1_sky_seen; v0.11.185 (BR1, RV1 M2): the code re-pinned (the street reads a1_sky_seen too)
+      const PIN = { 'act1_return.js': 'a34054f7b84335df' /* v0.11.298 (P66-A, SP-f): re-pinned: the parley counts the cores as paid; the bluff's space */ /* was 'a146b6b380223066' */ /* v0.11.282 (P50-A, A1): re-pinned: FW2's import and the three sky_flew branches */ /* was '576dc7cc57abd1d6' */ /* v0.11.275 (P43-A, L1-s): re-pinned: rt_trio's second answer at 10 min */ /* v0.11.274 (P42-A, TL-a): re-pinned: rt_trio's first answer at 10 min */ /* v0.11.260 (P28-A, OC2): re-pinned: the old calendar's branches gone (rt_dawn's title, the mother's "nine days") */ /* v0.11.251 (RV-A, HL): luBeaten (Lu Han stays away and the two bled lines once beaten, lu_won) */, labels: '86034c548a005e88' /* v0.11.293 (P61-A, SB-r): re-pinned: the three craft cards appended last on rt_ashfall; was '58e59f4e08e64332' */ }; // v0.11.250 (P20-A, FR; RV-A FY): the code re-pinned (rt_taken reads final_night for Ya's line, a1_end for Yuki's when neither woman likes him; FR_TEXT imported; the labels unchanged) // v0.11.224 (TX2, DN14; RV1 L1, MC): the code re-pinned (the days since the start for the tree from the calendar, the old line kept for the old calendar, rt_dawn's title; the labels unchanged) // v0.11.198 (S1, D1, SX; RV1 L1, M3): the code re-pinned (rt_start, rt_road and rt_ambush read party_flew; the SX block; sxRide; partyCarry imported; the labels unchanged); v0.11.190 (N1, SW): the code re-pinned (the parley's +1 reads a1_sky_seen too); v0.11.179 (LB1): the labels re-pinned (the label pass); v0.11.181 (KG1): again, the mother's card label on rt_ashfall became a function (by the kitchen's stage); v0.11.188 (N1, RV1 M4): again, rt_wen's and rt_elder's sky lines by sky_witness / a1_sky_seen; v0.11.185 (BR1, RV1 M2): the code re-pinned (the street reads a1_sky_seen too)
       const got = { 'act1_return.js': hash(skel(RSRC)), labels: hash(JSON.stringify(LABELS)) };
       for (const [k, v] of Object.entries(PIN)) assert(got[k] === v, `P7A (RV1, TG1): ${k}'s code and ids as pinned in v0.11.174 (${got[k]}; update the pin only with a push that means to change them)`); }
     // TG2: the mechanical parts of the Return's result lines, exactly
@@ -3769,7 +3770,7 @@ if (!FULL) console.log(`  coverage (quick, log only): ${Object.keys(SCENES).leng
                 if (g.scene === 'collectors_lost' && n % 4 === 0) { SCENES.collectors_lost.choices[0].do(g); goTo(g, SCENES, 'epilogue'); } // v0.11.251 (P21-E, TK): a quarter of the games go on as an old save's accepted loss did ("Get up.", now hidden), so the low-friendship Fallout lines keep their players
                 const v = sceneView(g, SCENES); if (v.end) break;
                 const av = againView(g, v); // RV1 (TG3): newVisit passed as main.js does
-                const r0 = M.musicLine(g, v, { newVisit: av?.newVisit }); const k = `${coilStamp(g)}|${textDay(g)}`;
+                const r0 = M.musicLine(g, v, { newVisit: av?.newVisit }); const k = `${coilStamp(g)}|${g.flags.lf_active ? 'lf' : ''}${textDay(g)}`; // v0.11.298 (owner pick WK-a): the Long Forest's uncounted days apart (leaving restores the day, music.js's record too)
                 const e = per[k] || (per[k] = new Set());
                 // v0.11.183 (SG2): a song is counted apart (any screen, any hour), once a game (ON-S); no line after an evening one that day (DU-A)
                 if (r0 && r0.key.startsWith('song.')) { const evening = M.MUSIC_SCREENS[g.scene] && clockHour(g) >= 15; if (!e.has(r0.key)) { songsSeen[r0.key] = (songsSeen[r0.key] || 0) + 1; gameSongs.push(r0.key); if (evening && [...e].some((x) => x !== 'song' && !x.startsWith('song.'))) beforeSong[r0.key] = (beforeSong[r0.key] || 0) + 1; } e.add(r0.key); if (evening) e.add('song'); } // DU-A: an evening song takes the day; RV1 (TG1): and no line before it that evening
@@ -9142,7 +9143,7 @@ console.log(`  ${GAMES} games in ${WORKERS} worker${WORKERS > 1 ? 's' : ''}${FUL
         const out = SCENES.collectors_won.enter(g); g.scene = 'collectors_won'; const v = sceneView(g, SCENES);
         const free = { cat: TT.netFree.cat, tiger: TT.netFree.great, human: TT.netFree.woman }[form];
         assert(g.flags.ending === 'fought' && g.flags.lu_won === 1 && (g.rel.Village?.f || 0) === v0 && out.includes('+2 Murky beast cores.') && v.text.endsWith(free) && !/Go home|hope/.test(v.text), `${T} (MT): collectors_won ${form}: the fight's end, the net off, no speech, no Village gain yet`);
-        assert(v.choices.map((c) => c.label).join(' | ') === [TT.labels.send, TT.labels.bluff, TT.labels.pin].join(' | '), `${T} (MT): collectors_won's three ways (${form})`);
+        assert(v.choices.map((c) => c.label).join(' | ') === [TT.labels.send, TT.labels.bluff, TT.labels.pin, TC.label].join(' | '), `${T} (MT; P66-A): collectors_won's four ways, the cores last (${form})`);
     }
     for (const [deg, re] of [[1, /^"Go home," you tell him\. "Tell your Sect Master/], [2, /^"Go home," you say\. "Let your Sect Master/], [3, /^"Home," you tell him\./]]) {
         const g = mk(99903 + deg); g.lastWin = { id: 'collectors', degree: deg, next: 'collectors_won' }; SCENES.collectors_won.enter(g); g.scene = 'collectors_won';
@@ -9164,6 +9165,34 @@ console.log(`  ${GAMES} games in ${WORKERS} worker${WORKERS > 1 ? 's' : ''}${FUL
         const r = choose(no, SCENES, i);
         assert(no.scene === 'collectors_sent' && no.flags.ending === 'fought' && !r.lines.includes(fl) && sceneView(no, SCENES).text.startsWith(`${fl}\n\n"Go home,"`) && !(no.inventory.hairpin > 0), `${T} (MT; RV-A FL): a failed ${ending} ends as the victory, its line opening the screen (${no.scene})`);
     }
+    // v0.11.298 (owner pick P66-A, TW + CT-d): the due paid with the fight's own two cores; the ending 'cores' through Act 1
+    for (const deg of [1, 2, 3] /* the P66 review's TG2 */) {
+        const g = mk(99940 + deg); g.lastWin = { id: 'collectors', degree: deg, next: 'collectors_won' }; SCENES.collectors_won.enter(g); g.scene = 'collectors_won';
+        const c0 = g.inventory.beast_core || 0, v0 = g.rel.Village?.f || 0, i = sceneView(g, SCENES).choices.find((c) => c.label === TC.label)?.index;
+        assert(c0 >= 2 && i === 3, `${T} (P66-A): the cores are the fourth way, shown with the fight's two (${c0})`);
+        const r = choose(g, SCENES, i); const v = sceneView(g, SCENES);
+        assert(g.scene === 'tribute_cores' && g.flags.ending === 'cores' && g.flags.lu_won === deg && (g.inventory.beast_core || 0) === c0 - 2 && (g.rel.Village.f - v0) === 25 && r.lines.includes('−2 Murky beast cores.') && v.title === TC.title, `${T} (P66-A): degree ${deg}: the screen, −2 cores, ending cores, Village +25`);
+        assert(deg === 3 ? v.text === TC.open3 + TC.text.slice(TC.text.indexOf('belt.') + 5).replace('The still face holds, at some cost.', TC.face3) : v.text === TC.text, `${T} (P66-A; the review's TG1): degree ${deg}: ${deg === 3 ? 'the first sentence and the still face replaced, the rest word for word' : 'the text word for word'}`);
+        assert(v.text.split("warm from somebody else's belt").length === 2 && (deg === 3) === !v.text.includes('The still face holds') && (deg === 3) === v.text.includes(TC.face3), `${T} (P66 review TG1, TG8, M1): degree ${deg}: the cores found once; the still face holds only where it never cracked`);
+        assert(G.sectState(g) === 'cores' && SECT_TEXT.row.cores === "paid, in the Sect's own cores", `${T} (P66-A): the Crimson Lotus row`);
+        choose(g, SCENES, 0); assert(g.scene === 'epilogue', `${T} (P66-A): on to the epilogue`);
+    }
+    { const g = mk(99944); g.lastWin = { id: 'collectors', degree: 1, next: 'collectors_won' }; SCENES.collectors_won.enter(g); g.scene = 'collectors_won'; g.inventory.beast_core = 1;
+      assert(!sceneView(g, SCENES).choices.some((c) => c.label === TC.label), `${T} (P66-A): no cores way with fewer than two`); }
+    for (const fl of [{}, { sky_witness: 1 }, { gao_broken: true }, { gao_turned: true }, { sky_witness: 1, gao_broken: true }]) { // the P66 review's TG3
+        const g = mk(99947); Object.assign(g.flags, { ending: 'cores', lu_won: 1 }, fl); goTo(g, SCENES, 'fo_start'); const v = sceneView(g, SCENES);
+        assert(v.text.startsWith(TC.opening) && !/undefined|\$\{/.test(v.text) && !v.text.includes(TT.openingPaid), `${T} (P66 review TG3): the cores' morning with ${JSON.stringify(fl)}`); }
+    // the P66 review's TG4: Fable's words (D1) and Claude's cut, pinned
+    assert(TC.label === 'Pay the due in cores: the two murky ones his men left behind.' && TC.title === 'Legal Tender' && TC.text.startsWith('Lu Han is still kneeling when you go through what his disciples dropped')
+        && TC.text.endsWith('watches the Crimson Lotus be paid.') && TC.open3.startsWith('Lu Han is still sitting in the dust between the halves of his sword') && TC.opening.startsWith('The morning after the cores, Ashfall cannot decide what it is.')
+        && TC.opening.endsWith('The lane watches until he is gone. After that it looks at you.') && TC.face3 === 'What is left of the still face holds, at some cost.', `${T} (P66 review TG4): D1's words and the cut as picked`);
+    { const g = mk(99945); g.flags.ending = 'cores'; g.flags.lu_won = 1; goTo(g, SCENES, 'fo_start'); const v = sceneView(g, SCENES);
+      assert(v.text.startsWith(TC.opening) && !v.text.includes(TT.openingPaid), `${T} (P66-A): Act 1 opens with the cores' morning`);
+      choose(g, SCENES, v.choices[0].index); assert(g.scene === 'fo_letter', `${T} (P66-A): then the Sect's letter, as fought (${g.scene})`);
+      const bon = (e) => { const h = mk(99946); h.flags.ending = e; h.flags.lu_won = 1; return SCENES.rt_parley.choices.find((c) => c.check?.skill === 'GU').check.bonus(h); };
+      for (const [e, lw] of [['bluff', 1], ['bluff', 0], ['fought', 1], ['cores', 1]]) { const h = mk(99948); Object.assign(h.flags, { ending: e, lu_won: lw }); goTo(h, SCENES, 'rt_parley'); const t = sceneView(h, SCENES).text;
+          assert(!/[a-z][.!?]["”’*]?[A-Z][a-z]/.test(t) && (e !== 'bluff' || !lw || t.includes('It costs you. He knows you bled his disciples.')), `${T} (SP-f): the parley's sentences spaced (${e}, lu_won ${lw})`); }
+      assert(bon('cores') === bon('paid') && bon('cores') === bon('fought') + 2, `${T} (P66-A): the parley counts the cores as paid (+1), not fought (−1)`); }
     // TK: taken; no accepting it; the Coil screen's own opening
     { const g = mk(99930); goTo(g, SCENES, 'collectors_lost'); const cs = sceneView(g, SCENES).choices;
       assert(cs.length === 1 && /^Bite the tail/.test(cs[0].label) && g.flags.ending === 'lost', `${T} (TK): collectors_lost: the bite only`);

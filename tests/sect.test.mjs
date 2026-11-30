@@ -38,10 +38,10 @@ console.log('A the state');
 {
     assert(S(game()) === null && S(null) === null && S({}) === null, 'A: none on a new game (no row)');
     const one = { revelation: { a1_outcome: 'revelation' }, accord: { a1_outcome: 'accord' }, victory: { a1_outcome: 'victory' }, taken: { a1_outcome: 'taken' },
-        fought: { ending: 'fought' }, bluff: { ending: 'bluff' }, paid: { ending: 'paid' }, broken: { gao_broken: true }, spared: { gao_spared: true },
+        fought: { ending: 'fought' }, bluff: { ending: 'bluff' }, paid: { ending: 'paid' }, cores: { ending: 'cores' } /* v0.11.298 (P66-A) */, broken: { gao_broken: true }, spared: { gao_spared: true },
         turned: { gao_spared: true, gao_turned: true }, shamed: { gao_humiliated: true }, beat: { gao_won_fight: true } };
     for (const k of G.SECT_STATES) assert(S(game(one[k])) === k, `A: ${k} from its flag alone`);
-    assert(G.SECT_STATES.length === 12 && Object.keys(one).every((k) => G.SECT_STATES.includes(k)), 'A: the 12 states (turned: RV-A, CN-T)');
+    assert(G.SECT_STATES.length === 13 && Object.keys(one).every((k) => G.SECT_STATES.includes(k)), 'A: the 13 states (turned: RV-A, CN-T; cores: P66-A)');
     assert(S(game({ gao_beaten: true })) === 'shamed', 'A: Gao beaten, not yet broken or spared: shamed');
     assert(S(game({ ending: 'lost', gao_broken: true })) === 'broken' && S(game({ ending: 'lost' })) === null, 'A: a lost tribute is not a state (it falls through)');
     assert(S(game({ a1_outcome: 'accord', ending: 'fought', gao_broken: true })) === 'accord', 'A: Act 1\'s ending first');
@@ -144,15 +144,15 @@ console.log('F the real paths, the pins (RV-A)');
     endCoil(g, 'clear'); rewind(g, { to: 'act' }); assert(S(g) === 'bluff' && !g.flags.a1_outcome, 'F: an Act 1 rewind: the tribute\'s words again, no Act 1 ending');
     g.flags.a1_outcome = 'taken'; endCoil(g, 'shen'); rewind(g, { to: 'game' }); assert(S(g) === null, 'F: a whole-game rewind: no row');
     // Fable's words pinned (D1 + D3)
-    const W = { revelation: 'in a grove the Elder guards', accord: 'the Outer Court\'s quiet arrangement', victory: 'at war; the Sect Master comes', taken: 'an honoured guest who cannot leave', fought: 'a mortal who cannot have won', bluff: 'a hidden Senior, per the report', paid: 'paid in full, with heavenly material', broken: 'one cultivator short; the cousin remembers', turned: 'owed a life; Gao said so', spared: 'a grudge Gao Feng carried home', shamed: 'an insolent mortal on a slope', beat: 'beaten; the cat is another matter' };
-    assert(G.SECT_STATES.every((k) => SECT_TEXT.row[k] === W[k]) && SECT_TEXT.beatHuman === 'beaten; the woman is another matter', 'F: the 13 lines as picked (D1, D3)');
+    const W = { revelation: 'in a grove the Elder guards', accord: 'the Outer Court\'s quiet arrangement', victory: 'at war; the Sect Master comes', taken: 'an honoured guest who cannot leave', fought: 'a mortal who cannot have won', bluff: 'a hidden Senior, per the report', paid: 'paid in full, with heavenly material', cores: 'paid, in the Sect\'s own cores', broken: 'one cultivator short; the cousin remembers', turned: 'owed a life; Gao said so', spared: 'a grudge Gao Feng carried home', shamed: 'an insolent mortal on a slope', beat: 'beaten; the cat is another matter' };
+    assert(G.SECT_STATES.every((k) => SECT_TEXT.row[k] === W[k]) && SECT_TEXT.beatHuman === 'beaten; the woman is another matter', 'F: the 14 lines as picked (D1, D3; P66-A)');
     assert(FAQ_YUKI['The Crimson Lotus'] === 'They form a new opinion of him every Coil. It is wrong at the same speed each time.', 'F: Yuki\'s whole aside');
     assert(/only the tribute's outcome carries into Act 1/.test(SECT_TEXT.faq) && /after the people/.test(SECT_TEXT.faq), 'F: the FAQ\'s claims (pinned; walked by the rewinds above)');
     assert(/<b>Village<\/b>, after the people,/.test(FAQ.find((x) => x[0] === 'People, friendship and affection')[1](game())), 'F: the People entry: the Village after the people (RV-A, L1)');
     // a stored form she can't hold
     g = game({ gao_won_fight: true }); g.yuki.realm = 1; g.yuki.form = 'human'; assert(sectWords(g, 'beat') === SECT_TEXT.row.beat, 'F: a stored human form at a realm that can\'t hold it: the cat\'s line');
     // the gate for every state, with no Gao flag where it can be
-    const only = { revelation: { a1_outcome: 'revelation' }, accord: { a1_outcome: 'accord' }, victory: { a1_outcome: 'victory' }, taken: { a1_outcome: 'taken' }, fought: { ending: 'fought' }, bluff: { ending: 'bluff' }, paid: { ending: 'paid' } };
+    const only = { revelation: { a1_outcome: 'revelation' }, accord: { a1_outcome: 'accord' }, victory: { a1_outcome: 'victory' }, taken: { a1_outcome: 'taken' }, fought: { ending: 'fought' }, bluff: { ending: 'bluff' }, paid: { ending: 'paid' }, cores: { ending: 'cores' } };
     for (const k of G.SECT_STATES) { const h = game(only[k] || { broken: { gao_broken: true }, turned: { gao_spared: true, gao_turned: true }, spared: { gao_spared: true }, shamed: { gao_humiliated: true }, beat: { gao_won_fight: true } }[k]); assert(FAQ_TEST.sect(h) === !!S(h) && FAQ_TEST.sect(h), `F: the FAQ entry opens with ${k}`); }
     assert(FAQ_TEST.sect(game({ ending: 'lost' })) === false, 'F: not on a lost tribute alone');
     // the text lint's pool

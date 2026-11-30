@@ -46,13 +46,14 @@ export const ENDINGS = [
     { k: 't:fought', name: 'The tribute: Lu Han beaten' },
     { k: 't:bluff', name: 'The tribute: the bluff' },
     { k: 't:paid', name: 'The tribute: the hairpin' },
+    { k: 't:cores', name: 'The tribute: the cores' }, // v0.11.298 (P66-A)
     { k: 't:lost', name: 'The tribute: lost' },
     { k: 'a:victory', name: 'Act 1: victory' },
     { k: 'a:accord', name: 'Act 1: the accord' },
     { k: 'a:revelation', name: 'Act 1: the revelation' },
     { k: 'a:taken', name: 'Act 1: taken' },
 ];
-/** An old save's won Act 1 whose ending wasn't kept (archiveFill); shown, not counted among the 8. */
+/** An old save's won Act 1 whose ending wasn't kept (archiveFill); shown, not counted among the 9. */
 export const END_WON = 'a:won';
 /** The fights by id (game.js meetFoe's ids), as the Archive names them. */
 export const FOE_NAMES = {
@@ -166,7 +167,8 @@ export const ARCHIVE_TEXT = {
  * it holds at its first check (marked 0), and memories only of the firsts after it was loaded (the earlier words were not kept). */
 
 /** The 12 feats, in the story's order (Claude's words; no power rewards). */
-const WON_T = ['fought', 'bluff', 'paid'];
+const WON_T = ['fought', 'bluff', 'paid', 'cores']; // v0.11.298 (P66-A): a won tribute
+const WON_T3 = ['fought', 'bluff', 'paid']; // v0.11.298 (P66-A, AR-k): the record's three ways, as named
 const WON_A = ['a:victory', 'a:accord', 'a:revelation'];
 const endsOf = (g) => new Set([...(g.stats?.ends || []), g.flags?.ending && `t:${g.flags.ending}`, g.flags?.a1_outcome && `a:${g.flags.a1_outcome}`].filter(Boolean));
 const knownOf = (g) => { const k = new Set(g.coil?.known || []); return new Set(INSIGHTS.filter((x) => k.has(x.f) || g.flags?.[x.f]).map((x) => x.f)); }; // v0.11.291 (P59-A): Insights only (`coil.known` holds the recipes' `r:` keys too)
@@ -174,7 +176,7 @@ const foesMet = (g) => Object.values(g.stats?.foes || {}).filter((n) => n > 0).l
 export const FEAT_FOES = 20, FEAT_KILLS = 100, FEAT_MEALS = 100;
 export const FEATS = [
     { k: 'tribute_c1', name: 'The tribute won on the first Coil', ok: (g) => (g.coil?.n || 1) === 1 && WON_T.includes(g.flags?.ending) },
-    { k: 'tribute_3', name: 'The tribute won all three ways', ok: (g) => WON_T.every((w) => endsOf(g).has(`t:${w}`)) },
+    { k: 'tribute_3', name: 'The tribute won all three ways', ok: (g) => WON_T3.every((w) => endsOf(g).has(`t:${w}`)) },
     { k: 'foundation', name: 'Foundation reached', ok: (g) => (g.james?.realm || 0) >= 1 },
     { k: 'long_forest', name: 'Into the Long Forest', ok: (g) => !!g.flags?.longforest },
     { k: 'act1_won', name: 'Act 1 won', ok: (g) => WON_A.some((k) => endsOf(g).has(k)) || endsOf(g).has(END_WON) },
@@ -264,7 +266,7 @@ export function noteMemory(g, before, { title = '', text = '', reply = [], moved
 }
 
 /** The scenes of the tribute itself: its day, until the ending is set (the review's M1). */
-export const TRIBUTE_SCENES = new Set(['tribute', 'bluff_fail', 'bluff_win', 'tribute_paid', 'collectors_won', 'collectors_sent', 'collectors_lost']);
+export const TRIBUTE_SCENES = new Set(['tribute', 'bluff_fail', 'bluff_win', 'tribute_paid', 'tribute_cores', 'collectors_won', 'collectors_sent', 'collectors_lost']);
 /** Scene `id` shown this Coil (lines.js's per-Coil record of the days each scene showed; read only). */
 export const shownThisCoil = (g, id) => !!g?.lines && typeof g.lines === 'object' && g.lines.c === coilStamp(g) && Array.isArray(g.lines.d?.[id]);
 /** DL: the deadline and its progress, one line for the status bar (a fight's too); '' where there is none (after it, the Long Forest).

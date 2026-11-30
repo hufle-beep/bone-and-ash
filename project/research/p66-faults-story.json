@@ -1,0 +1,79 @@
+[
+ {
+  "id": "S1",
+  "file": "js/story/prologue.js",
+  "find": "hasItem(g, 'beast_core', 2) /*",
+  "replace": "hasItem(g, 'beast_core', 1) /*",
+  "note": "the choice shows with one core"
+ },
+ {
+  "id": "S2",
+  "file": "js/story/prologue.js",
+  "find": "addItem(g, 'beast_core', -2); g.flags.ending = 'cores';",
+  "replace": "addItem(g, 'beast_core', -1); g.flags.ending = 'cores';",
+  "note": "only one core taken"
+ },
+ {
+  "id": "S3",
+  "file": "js/story/prologue.js",
+  "find": "g.flags.ending = 'cores'; bumpRel(g, 'Village', 25, 0);",
+  "replace": "g.flags.ending = 'paid'; bumpRel(g, 'Village', 25, 0);",
+  "note": "the ending recorded as paid"
+ },
+ {
+  "id": "S4",
+  "file": "js/story/act1_return.js",
+  "find": "|| g.flags.ending === 'cores' /* v0.11.298 (P66-A) */",
+  "replace": "/* removed */",
+  "note": "the parley loses the cores +1"
+ },
+ {
+  "id": "S5",
+  "file": "js/story/act1_fallout.js",
+  "find": "cores: 'fo_letter' /*",
+  "replace": "cores: 'fo_lu_han' /*",
+  "note": "the cores morning goes to Lu Han"
+ },
+ {
+  "id": "S6",
+  "file": "js/story/tribute_texts.js",
+  "find": "TC.text.replace(/^[^.!?]*[.!?]/, TC.open3)",
+  "replace": "TC.text.replace(/^[^:]*:/, TC.open3)",
+  "note": "the degree-3 cut takes only the first clause (a doubled sentence)"
+ },
+ {
+  "id": "S7",
+  "file": "js/story/tribute_texts.js",
+  "find": "g.flags.lu_won === 3 ? TC.text",
+  "replace": "g.flags.lu_won >= 2 ? TC.text",
+  "note": "degree 2 gets the broken-sword sentence"
+ },
+ {
+  "id": "S8",
+  "file": "js/story/prologue.js",
+  "find": "g.flags.ending = 'cores'; bumpRel(g, 'Village', 25, 0);",
+  "replace": "g.flags.ending = 'cores'; bumpRel(g, 'Village', 20, 0);",
+  "note": "Village +20"
+ },
+ {
+  "id": "S9",
+  "file": "js/story/act1_fallout.js",
+  "find": "ending(g) === 'cores' ? TC.opening",
+  "replace": "ending(g) === 'cores' && !g.flags.sky_witness ? TC.opening",
+  "note": "a sky-witness cores morning reads undefined"
+ },
+ {
+  "id": "S10",
+  "file": "js/story/tribute_texts.js",
+  "find": "title: \"Legal Tender\"",
+  "replace": "title: \"Legal Tinder\"",
+  "note": "Fable's title changed"
+ },
+ {
+  "id": "S11",
+  "file": "js/story/tribute_texts.js",
+  "find": "The lane watches until he is gone.",
+  "replace": "The lane watches him out of sight.",
+  "note": "Claude's cut reverted"
+ }
+]

@@ -1,6 +1,6 @@
 # Roadmap: Bone and Ash
 
-Last updated: 2026-11-29 (v0.11.297: G5's tenth and last push (P65-A + D1 + RV-A + D3; cold review on Opus, 0 High): the Crimson Lotus row in the James tab, the perk rule and the five Insight shapes in `design.md`, the threads' standing rules closed as accepted; no balance change; G5 done. Before it, v0.11.296: G5's ninth push, the stances.)
+Last updated: 2026-11-30 (v0.11.298: the tribute paid in cores (P66-A + D1 + NX-l + AR-k + WK-a + SP-f; cold review on Opus, 0 High): after the won tribute fight Ashfall's due can be paid with the collectors' own two cores, an ending of its own; Gao Feng's face-money and Pock-Face closed, a parley gift parked with Act 2; the bluff parley's missing space fixed; no balance change. Before it, v0.11.297: G5's tenth and last push.)
 
 *(v0.11.88, owner pick A: this file holds sections 0–2 of the open work; sections 3–6 and Decided are in `roadmap-2.md`; done, stale and moot lines in `roadmap-done.md` and, since v0.11.88, `roadmap-done-2.md`. The two paragraphs on how this file is laid out (v0.11.53, v0.11.65) moved word for word to `roadmap-done-2.md`.)*
 
@@ -10,6 +10,7 @@ Last updated: 2026-11-29 (v0.11.297: G5's tenth and last push (P65-A + D1 + RV-A
 
 *(v0.11.88: section 0 is empty: the FAQ (v0.11.83), the difficulty (v0.11.85), #53 (v0.11.86) and the sitting loop (v0.11.87) are done; their notes moved word for word to `roadmap-done-2.md`. Next: the owner's pick.)*
 
+- *(v0.11.298: the tribute paid in cores (P66-A + D1 + NX-l + AR-k + WK-a + SP-f: TW + CT-d; PF and GB closed, AP parked with Act 2; the review's M1, L2, L3, TG1–TG8); cores for bribes and the tribute done; next: open, options later (step 6: G6–G8), `roadmap-open.md`.)*
 - *(v0.11.297: G5's tenth and last push (P65-A + D1 + RV-A + D3: FR-d, PS-r, SR-x; the review's M1-s, CN-T, L6-f, the Lows and TG1–TG8 (RV-A)); G5 done; next: open, options later (step 6: G6–G8, with cores for bribes and the tribute first, canon calls), `roadmap-open.md`.)*
 - *(v0.11.296: G5's ninth push (P64-A + SA-C + D1 + RV-A + CN-Y: ST-a1 + BR + PK; SA-C, the stances from the first rewind; the review's M1-a, M2, the Lows and L6-f, TG1–TG11 (RV-A), M3 → CN-Y); next: open, options later (step 6: G5's last pushes; then G6–G8), `roadmap-open.md`.)*
 - *(v0.11.295: G5's eighth push (P63-A + SH-H + D1 + RV-A + CN-H + C1: SV-15, CC-s, GM-a, MT, PK; the review's H1, H2, M1, M2 and Lows fixed (RV-A), M3 → CN-H, L4-k); next: open, options later (step 6: G5's next pushes; then G6–G8), `roadmap-open.md`.)*

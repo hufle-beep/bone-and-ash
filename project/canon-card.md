@@ -36,7 +36,7 @@
 
 ## People and places
 - **Ashfall**: Old Wen (elder, 90, one milky eye); Mei Lin (26, herb-gatherer, sharp tongue, ivory hairpin with a red tassel; no spirit root, tested at seven; her father had one); her mother (60, stern); the hunters. **Pock-Face** is not a villager: Gao Feng's lackey, who torches Mei Lin's herb loft on night 5 (met only when Gao is neither broken nor spared; v0.11.185, RV1 M1).
-- **Crimson Lotus**: Gao Feng (outer disciple, about 20, haughty; Lu Han's cousin; can be killed or spared); Lu Han (inner disciple, about 30, still face, long sword); Outer Elder **Shen Qiu** (Core Formation, about three hundred years lived; Ashfall, Day 21).
+- **Crimson Lotus**: Gao Feng (outer disciple, about 20, haughty; Lu Han's cousin; can be killed or spared); Lu Han (inner disciple, about 30, still face, long sword); Outer Elder **Shen Qiu** (Core Formation, about three hundred years lived; Ashfall, Day 21). The Sect counts beast cores toward a village's due, weighed like grass and grain (CT-d, the owner's canon call, v0.11.298); Ashfall's due can be paid in the collectors' own cores.
 - **Realms as locals see them**: Mortal Vessel nearly everyone; Foundation the disciples ("Disciple", "young master"); Core Formation the outer elders ("Elder", "Senior"); Golden Core sect masters, the first who fly.
 - **The wilds** (prologue Days 1–3): black bark, grey moss, a bruise-coloured sky; the bone field, the mire, the hollow.
 - **The Blackroot** (Act 1): the root road, the drowned wood, the ashen hills, the Heart. **Ya**: 27, feral huntress, tall and rangy, barefoot, a necklace of teeth, a bone-tipped spear, a red scar under one eye; the second romance (a throuple can form). She can't read letters (v0.11.182, R1); James is "scholar" to her.
