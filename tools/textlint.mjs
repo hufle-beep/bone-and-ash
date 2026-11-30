@@ -296,6 +296,9 @@ POOLS.results = resultLines;
 // v0.11.297 (owner pick P65-A, RV-A TG8): the Crimson Lotus row's lines, its FAQ entry and Yuki's aside under it, as the pool `sect`
 { const SX = await import(js('story/sect_texts.js')); const FY = await import(js('story/faq_yuki_texts.js'));
   POOLS.sect = [...Object.values(SX.SECT_TEXT.row), SX.SECT_TEXT.beatHuman, SX.SECT_TEXT.faq.replace(/<[^>]+>/g, ''), FY.FAQ_YUKI['The Crimson Lotus']]; }
+// v0.11.299 (owner pick P67-A, WB): What James knows (knows_texts.js), the heard and known lines, as the pool `knows`: the Archive's, no scene draws them
+{ const KX = await import(js('story/knows_texts.js'));
+  POOLS.knows = Object.values(KX.KNOWS_TEXT).flatMap((x) => [x.h, x.k]); }
 // v0.11.239 (owner pick P12-A, RC; p12's measure CR1–CR3): every text, label and pool line the lint reads, as JSON ({ id, t, label }), for the
 // draft check's runs (tools/packet.mjs lintCorpus): a result line by its scene, a pool line as `pool:<name>`; nothing counted or printed
 if (CORPUS) {

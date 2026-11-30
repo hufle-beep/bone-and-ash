@@ -1,0 +1,7 @@
+[
+ { "id": "R4n", "file": "js/core/knows.js", "find": "const coilOf = (g, id) => { const c = read(g, id) ? g.seen[id] : 0;", "replace": "const coilOf = (g, id) => { const c = read(g, id) ? (g.coil?.n || 1) : 0;", "note": "this Coil shown, not the first (on the new code)" },
+ { "id": "R15n", "file": "js/core/knows.js", "find": "g.seen[id] != null;", "replace": "!!g.seen[id];", "note": "0 (read before the record) read as unread (on the new code)" },
+ { "id": "M1n", "file": "js/core/knows.js", "find": "['bluff_fail', 'bluffed, and called', 'old'], ['collectors_lost', 'lost']]", "replace": "['bluff_fail', 'bluffed, and called', 'old']]", "note": "collectors_lost dropped from the tribute" },
+ { "id": "M2n", "file": "js/core/knows.js", "find": "roads: f.b.filter(([s, , old]) => !old || read(g, s))", "replace": "roads: f.b.filter(() => true)", "note": "the old bluff shown to every save" },
+ { "id": "L4n", "file": "js/core/knows.js", "find": "${x.name && x.c ? esc(U.coil(x.c)) : ''}", "replace": "${x.name ? esc(U.coil(x.c || 1)) : ''}", "note": "an unknown Coil drawn as Coil 1" }
+]

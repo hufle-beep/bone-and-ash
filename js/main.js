@@ -17,6 +17,7 @@ import { landParts, landReply, noteSaid } from './core/replies.js'; // v0.11.68 
 import { againView, skipPlan, skipRun, noteRead, noFold, noteLines } from './story/again.js'; // v0.11.35 (P1-a); v0.11.133 (FP2): noteRead, noFold
 import { coilActive, endCoil, targetsText, tabWhy, keptTabText, tlNote, histRows, TL_KINDS, TL_NAMES, WHY_SHORT } from './core/coil.js';
 import { archiveView, ARCHIVE_TEXT, deadlineLine, memKeys, noteMemory, noteRecords, loreBoxes, loreHtml } from './core/archive.js'; // v0.11.287 (owner pick P55-A, AR-t); v0.11.289 (P57-A): DL, FT, MM-k, LH
+import { knowsHtml } from './core/knows.js'; // v0.11.299 (owner pick P67-A, WB + RM): what James knows, the roads taken
 import { gearView, gearHtml, recipesHtml } from './core/gearview.js';
 import { SALVE_HEAL } from './core/gear.js'; // v0.11.295 (P63 review L2): the salve's fight card // v0.11.291 (owner pick P59-A, UI): the Gear rows and the Archive's recipes
 import { GEAR_NAME, GEAR_NOTE } from './story/crafting_texts.js'; // v0.11.291 (P59-A): the pieces' names and notes
@@ -880,10 +881,12 @@ ${rel || sectRow ? `<h2>People</h2>${rel}${sectRow}` : ''}
 </section>`;
 }
 /** v0.11.287 (owner pick P55-A, AR-t): the Archive tab: Insights, the Coil marks, foes met, endings seen (archive.js archiveView). */
+const archOpen = new Set(); // v0.11.299 (owner pick P67-A): the Archive's folds drawn open (kept until a reload)
 function renderArchive() {
     const a = archiveView(g), T = ARCHIVE_TEXT, cap = (x) => x.charAt(0).toUpperCase() + x.slice(1);
     view.innerHTML = `<section class="page archive"><h1>Archive</h1>
 <p class="lede">${esc(T.lede)}</p>
+${knowsHtml(g, esc, archOpen)}
 <h2>${esc(T.insights(a.insights.length, a.insightsOf))}</h2>
 ${a.insights.length ? `<p class="note">${esc(T.power(a.power, a.fedAll, a.held, a.fedCapped))}${a.power.length ? ` ${esc(T.powerNote)}` : ''}</p>` : ''}
 ${a.insights.map((x) => `<div class="row${x.held ? '' : ' dim'}"><span>${esc(x.name)}</span><span>${esc(T.gives(x.kind, a.step))}</span><span class="sub">${esc(cap(x.line))}${x.held || x.wait ? '' : ` · ${esc(T.next)}`}</span></div>`).join('') || `<p class="note">${esc(T.noInsights)}</p>`}
@@ -1135,6 +1138,7 @@ view.addEventListener('toggle', (ev) => {
     if (d.matches?.('[data-wnew]') && d.isConnected) wnewOpen = d.open; // v0.11.150 (RW1, KO)
     if (d.dataset?.rid) { const id = Number(d.dataset.rid); if (d.open) openResults.add(id); else openResults.delete(id); }
     if (d.dataset?.grp != null && d.isConnected) setGroupOpen(d.dataset.grp, d.open, d.dataset.dflt === '1'); // v0.11.67 (D2)
+    if (d.dataset?.arch && d.isConnected) { if (d.open) archOpen.add(d.dataset.arch); else archOpen.delete(d.dataset.arch); } // v0.11.299 (owner pick P67-A): the Archive's two folds
     if (d.dataset?.faq && d.isConnected) { if (d.open) { faqOpen.add(d.dataset.faq); if (faqSeen(faqLoad(), d.dataset.faq)) { faqSave(); faqUpdate(); } d.querySelector('.fnew')?.remove(); } else faqOpen.delete(d.dataset.faq); } // v0.11.83
 }, true);
 

@@ -151,6 +151,10 @@ button { font: inherit; color: inherit; }
 .memory-row { border-bottom: 1px solid rgba(35,33,30,0.12); }
 /* v0.11.292 (owner pick P60-A, LB + YV): the Journal's lore boxes; Yuki's aside under a FAQ entry */
 .lore-box { border-bottom: 1px solid rgba(35,33,30,0.12); }
+/* v0.11.299 (owner pick P67-A, WB + RM): the Archive's two folds, What James knows and The roads taken */
+.arch-fold summary { display: list-item; cursor: pointer; }
+.arch-fold summary h2 { display: inline-block; }
+.arch-fold h3 { font-family: var(--display); font-weight: 600; font-size: 1rem; margin: 1rem 0 0.2rem; color: var(--ink-dim); }
 .lore-box summary { display: list-item; padding: 0.55rem 0; cursor: pointer; }
 .lore-box p { margin: 0 0 0.7rem; }
 .faq-yuki { margin-top: 0.4rem; opacity: 0.85; }

@@ -1,0 +1,128 @@
+[
+ {
+  "id": "R1",
+  "file": "js/core/knows.js",
+  "find": "{ s: 'elder', p: 'prologue', at: ['village', 'ashfall'] }",
+  "replace": "{ s: 'elder', p: 'prologue', at: ['ashfall'] }",
+  "note": "a hub missing (village)"
+ },
+ {
+  "id": "R2",
+  "file": "js/core/knows.js",
+  "find": "at: ['heart_hub', 'roots_dark', 'roots_won'] }",
+  "replace": "at: ['heart_hub'] }",
+  "note": "the ship's two other hubs missing"
+ },
+ {
+  "id": "R3",
+  "file": "js/core/knows.js",
+  "find": "line: isKnown ? t.k : t.h",
+  "replace": "line: isKnown ? t.h : t.k",
+  "note": "heard/known switched"
+ },
+ {
+  "id": "R4",
+  "file": "js/core/knows.js",
+  "find": "roads: f.b.map(([s, name]) => (seenC(g, s) > 0 ? { name, c: seenC(g, s) } : { name: null })),",
+  "replace": "roads: f.b.map(([s, name]) => (seenC(g, s) > 0 ? { name, c: g.coil?.n || 1 } : { name: null })),",
+  "note": "this Coil shown, not the first"
+ },
+ {
+  "id": "R5",
+  "file": "js/core/knows.js",
+  "find": "['ya_won', 'fought, and won'], ['ya_lost', 'fought, and lost']",
+  "replace": "['ya_won', 'fought, and lost'], ['ya_lost', 'fought, and won']",
+  "note": "labels swapped"
+ },
+ {
+  "id": "R6",
+  "file": "js/core/knows.js",
+  "find": "['tribute_dawn_sleep', 'asleep by the stove']] },",
+  "replace": "['tribute_dawn_sleep', 'asleep by the stove'], ['collectors_lost', 'lost']] },",
+  "note": "a branch in the wrong fork (eve gets collectors_lost)"
+ },
+ {
+  "id": "R6b",
+  "file": "js/core/knows.js",
+  "find": "['bluff_fail', 'bluffed, and called'], ['collectors_lost', 'lost']] },",
+  "replace": "['bluff_fail', 'bluffed, and called']] },",
+  "note": "(paired with R6: done as one in R7)"
+ },
+ {
+  "id": "R8",
+  "file": "js/core/knows.js",
+  "find": "<details class=\"arch-fold\" data-arch=\"roads\"${open.has('roads') ? ' open' : ''}>",
+  "replace": "<details class=\"arch-fold\" data-arch=\"roads\"${open.has('knows') ? ' open' : ''}>",
+  "note": "roads fold open state read from knows"
+ },
+ {
+  "id": "R9",
+  "file": "js/core/knows.js",
+  "find": "<span>${x.known ? '' : esc(U.unknown)}</span>",
+  "replace": "<span>${esc(U.unknown)}</span>",
+  "note": "? shown on a known place"
+ },
+ {
+  "id": "R10",
+  "file": "js/core/knows.js",
+  "find": "<h3>${esc(f.name)}</h3>",
+  "replace": "<h3>${f.name}</h3>",
+  "note": "fork name unescaped"
+ },
+ {
+  "id": "R11",
+  "file": "js/core/knows.js",
+  "find": "`<div class=\"row${x.name ? '' : ' dim'}\">",
+  "replace": "`<div class=\"row\">",
+  "note": "untaken road not dimmed"
+ },
+ {
+  "id": "R12",
+  "file": "js/main.js",
+  "find": "if (d.dataset?.arch && d.isConnected) {",
+  "replace": "if (d.dataset?.arch) {",
+  "note": "a detached fold's toggle counted"
+ },
+ {
+  "id": "R13",
+  "file": "sw.js",
+  "find": "'js/core/knows.js', ",
+  "replace": "",
+  "note": "knows.js not cached"
+ },
+ {
+  "id": "R14",
+  "file": "js/core/knows.js",
+  "find": "h += '</details>';\n    }\n    if (r.forks.length) {",
+  "replace": "h += '</details>';\n    }\n    if (r.forks.length && w.parts.length) {",
+  "note": "roads hidden without a place"
+ },
+ {
+  "id": "R15",
+  "file": "js/core/knows.js",
+  "find": "const seenC = (g, id) => { const c = g?.seen && typeof g.seen === 'object' ? g.seen[id] : null; return Number.isInteger(c) && c > 0 ? c : (c != null ? 1 : 0); };",
+  "replace": "const seenC = (g, id) => { const c = g?.seen && typeof g.seen === 'object' ? g.seen[id] : null; return Number.isInteger(c) && c > 0 ? c : 0; };",
+  "note": "0 (before the record) read as unread"
+ },
+ {
+  "id": "R16",
+  "file": "css/style.css",
+  "find": ".arch-fold summary { display: list-item; cursor: pointer; }",
+  "replace": ".arch-fold summary { display: block; cursor: pointer; }",
+  "note": "the fold loses its marker"
+ },
+ {
+  "id": "M1",
+  "file": "js/core/knows.js",
+  "find": "['tribute_dawn_sleep', 'asleep by the stove']] },\n    { k: 'tribute', name: 'The tribute', at: 'tribute', b: [['collectors_sent', 'fought, and sent them home'], ['tribute_paid', 'fought, and paid in bone'], ['tribute_cores', 'fought, and paid in cores'], ['bluff_win', 'bluffed, and believed'], ['bluff_fail', 'bluffed, and called'], ['collectors_lost', 'lost']] },",
+  "replace": "['tribute_dawn_sleep', 'asleep by the stove'], ['collectors_lost', 'lost']] },\n    { k: 'tribute', name: 'The tribute', at: 'tribute', b: [['collectors_sent', 'fought, and sent them home'], ['tribute_paid', 'fought, and paid in bone'], ['tribute_cores', 'fought, and paid in cores'], ['bluff_win', 'bluffed, and believed'], ['bluff_fail', 'bluffed, and called']] },",
+  "note": "collectors_lost moved from the tribute to the eve"
+ },
+ {
+  "id": "M2",
+  "file": "js/core/knows.js",
+  "find": "['ya_won', 'fought, and won'], ['ya_lost', 'fought, and lost'], ['ya_talk', 'talked down']] },\n    { k: 'farewell', name: 'The last night in Ashfall', at: 'fo_last_night', b: [['fo_mei_night', 'with Mei Lin'], ['fo_ya_night', 'with Ya'], ['yk_night_fo', 'with Yuki']] },",
+  "replace": "['ya_won', 'fought, and won'], ['ya_lost', 'fought, and lost']] },\n    { k: 'farewell', name: 'The last night in Ashfall', at: 'fo_last_night', b: [['fo_mei_night', 'with Mei Lin'], ['fo_ya_night', 'with Ya'], ['yk_night_fo', 'with Yuki'], ['ya_talk', 'talked down']] },",
+  "note": "ya_talk moved to the farewell"
+ }
+]

@@ -400,6 +400,15 @@
    "tics": 0,
    "broken": 0,
    "spacing": 0
+  },
+  "knows": {
+   "lines": 82,
+   "words": 1820,
+   "dupes": 0,
+   "sceneShared": 0,
+   "tics": 0,
+   "broken": 0,
+   "spacing": 0
   }
  }
 }

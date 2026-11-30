@@ -2,6 +2,12 @@
 
 Started in v0.11.278, when `roadmap-done-6.md` would have passed about 45 KB with this move. Newer than `roadmap-done-6.md` … `roadmap-done.md`. Every line here moved word for word; newest first. Each push that finishes a roadmap line moves it here; a new part past about 45 KB.
 
+## Closed as accepted in v0.11.299 (owner picks P67-A, 2026-11-30 11:09, and RV-A, 11:59; `claude/p67-options.md`, `claude/p67-review-options.md`)
+
+- **The act's calendar filled in by past Coils (CA, research #103):** a game lives 25–28 of its 29 dated events anyway (Careful 26.9, the Completionist 27.7, the Rusher 25.2, the Sociable 26.9, 100 games each), a later Coil misses 0.1–1.4 of those it lived before, and the deadline line (#73) and the Journal's Coils table already exist; the prologue's days move with its counters (the Rusher's tribute on story day 5–7), so its rows could not be dates.
+- **The night 5 and Wren's log forks (RF-p, not picked):** their roads are choices that go on to one scene, and `g.picked` keeps no Coil; The roads taken is built from scenes (RF-s).
+- **The P67 review's L8:** Old Wen, Mei Lin's mother and the clinic each show under two parts of What James knows (the part headings tell them apart).
+
 ## Closed as accepted in v0.11.298 (owner picks P66-A, 2026-11-30 06:10, and SP-f, 09:11; `claude/p66-options.md`, `claude/p66-review-options.md`)
 
 - **Gao Feng's face-money (GB):** a core instead of the talk or the fight at the herb slope; the bots paying every time: the Rusher's prologue clears 92% → 86% (lost tributes 97 → 122), the Completionist's whole game on Coil 1 22% → 19%, Careful +0.00; it would have needed a new Crimson Lotus state and Mei Lin's reaction.

@@ -180,7 +180,7 @@ const game = (seed = 5) => G.newGame(seed, { closed: true });
 {
     const fed = faqText('HP, Convergence and Fed', game());
     assert(/Every <b>Coil mark<\/b>.*5% slower, up to 45% with all 9/.test(fed), 'F: the FAQ: the marks\' drain');
-    assert(/the Archive \(Insights, Coil marks, foes met, endings seen(, feats and memories)?[;)]/.test(faqText('What carries over', game())), 'F: the FAQ: what carries over');
+    assert(/the Archive \((what James knows, the roads taken, )?Insights, Coil marks, foes met, endings seen(, feats and memories)?[;)]/.test(faqText('What carries over', game())), 'F: the FAQ: what carries over');
     const note = NOTES.find(([v]) => v === '0.11.287');
     assert(!!note && /Archive/.test(note[1]) && /5% slower, up to 45%/.test(note[1]), 'F: What\'s new');
 }
