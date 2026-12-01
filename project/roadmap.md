@@ -1,6 +1,6 @@
 # Roadmap: Bone and Ash
 
-Last updated: 2026-11-30 (v0.11.302: G7's first push (P70-A + D1 + RV-A): the P60 review's text notes (four Journal boxes to their first screen, the Fallout's true on every route; two fight openings; the pass's plan above its label; the lint's night events), the docs at their caps (DS-r4, HO, DS-r2, CK4) and G7's status read (done 9, part 12, open 25); `roadmap-open.md` 41–74, Act 2 after 3–6. Before it, v0.11.301: the dangling items placed.)
+Last updated: 2026-11-30 (v0.11.303: G7's second push (P71-A + SF-a + D1 + RV-A + LD1): G7's 25 open items placed (five areas, A1 done; the balance 7 and the Act 2 3 with Act 2), the Coil screen (Yuki's numbered lessons, the short endings, the "Short of:" row; two optional save fields) and #130 in `canon-card.md`; `roadmap-open.md` 46–77, Act 2 after 6–7. Before it, v0.11.302: G7's first push.)
 
 *(v0.11.88, owner pick A: this file holds sections 0–2 of the open work; sections 3–6 and Decided are in `roadmap-2.md`; done, stale and moot lines in `roadmap-done.md` and, since v0.11.88, `roadmap-done-2.md`. The two paragraphs on how this file is laid out (v0.11.53, v0.11.65) moved word for word to `roadmap-done-2.md`.)*
 
@@ -10,6 +10,7 @@ Last updated: 2026-11-30 (v0.11.302: G7's first push (P70-A + D1 + RV-A): the P6
 
 *(v0.11.88: section 0 is empty: the FAQ (v0.11.83), the difficulty (v0.11.85), #53 (v0.11.86) and the sitting loop (v0.11.87) are done; their notes moved word for word to `roadmap-done-2.md`. Next: the owner's pick.)*
 
+- *(v0.11.303: G7's second push (P71-A + SF-a + D1 + RV-A + LD1: PL-tx, PL-bal-a2, PL-ca, DC, A1; the review's M1-r, M2-d, F-r, L1, L3-h, L4–L6, TG1–TG5; `claude/p71-options.md`); next: open, options later (G7's A2–A5), `roadmap-open.md`.)*
 - *(v0.11.302: G7's first push (P70-A + D1 + RV-A: TX-a … TX-e2, DS-r4, HO, DS-r2, CK4, SR; the review's H1, M1, L1–L3, TG1–TG3; `claude/p70-options.md`, `project/research/p70-status.md`); next: open, options later (G7's rest: where the 25 open items go), `roadmap-open.md`.)*
 - *(v0.11.301: the dangling items placed (RA-A, docs only: DS-r4, HO, DS-r2, CK4 with G7; TP, BL with G8; DS-a2, LF-b at step 7's start; `claude/p69-dangling-options.md`); next: open, options later (G7, with DS-r4 and HO in its first push), `roadmap-open.md`.)*
 - *(v0.11.300: G6's last push (P68-A + SG-h + D1 + YA-a + RV-A: TS-12 with Heaven for spirit grass, MK-f, TL, FQ, LF-a; the review's M1, M2, L1–L7, L9, TG1–TG7); G6 done; next: open, options later (G7, the P60 review's text notes), `roadmap-open.md`.)*

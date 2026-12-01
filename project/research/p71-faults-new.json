@@ -1,0 +1,15 @@
+[
+ {"id":"C1","file":"js/story/coil_scenes.js","find":"`${t.need && t.qi < t.need ? `Qi ${t.qi} of ${t.need}; ` : ''}","replace":"`${''}","note":"R8 again: the truth's Qi part never shows"},
+ {"id":"C2","file":"js/story/coil_scenes.js","find":"Math.min(t.v / t.dc, t.need ? t.qi / t.need : 1)","replace":"t.v / t.dc","note":"R16 again: the truth ranked without its Qi"},
+ {"id":"C3","file":"js/story/coil_scenes.js","find":"    if (p) ways.push(","replace":"    if (p && false) ways.push(","note":"R17 again: the parley never offered"},
+ {"id":"C4","file":"js/story/coil_scenes.js","find":"(g.coil?.n || 1) >= SHORT_FROM && seen","replace":"(g.coil?.n || 1) > SHORT_FROM && seen","note":"R15 again: short from the fifth screen"},
+ {"id":"C5","file":"js/story/coil_scenes.js","find":"if (why === 'tribute') return lost ? `**Short of:** the fight: ${foesLeft(lost)}.` : '';","replace":"if (why === 'tribute') return `**Short of:** beast cores 2 of 2${lost ? ` · the fight: ${foesLeft(lost)}` : ''}.`;","note":"M2-d undone: the cores back"},
+ {"id":"C6","file":"js/story/coil_scenes.js","find":"const seen = !Array.isArray(list) || list.some((r) => r && r.why === k);","replace":"const seen = true;","note":"L3-h undone: short by count alone"},
+ {"id":"C7","file":"js/story/coil_scenes.js","find":"const [v, dc, qi] = Array.isArray(kept) ? kept : [","replace":"const [v, dc, qi] = false ? kept : [","note":"M1-r undone: the kept numbers ignored"},
+ {"id":"C8","file":"js/story/coil_scenes.js","find":"if (w) g.coil.tried = {","replace":"if (false) g.coil.tried = {","note":"M1-r: the screens never keep their numbers"},
+ {"id":"C9","file":"js/story/coil_scenes.js","find":"return best.r >= 1 ?","replace":"return best.r > 99 ?","note":"L1 undone: Short of when it would have passed"},
+ {"id":"C10","file":"js/core/coil.js","find":"    delete base.coil.tried;\n","replace":"","note":"the rewind keeps coil.tried"},
+ {"id":"C11","file":"js/story/coil_scenes.js","find":"const hp = lost.foes.reduce((a, f) => a + f[1], 0)","replace":"const hp = lost.foes[0][1]","note":"the duel by Shen Qiu's HP alone"},
+ {"id":"C12","file":"js/story/coil_scenes.js","find":"skill: actingName(g, c.check.skill)","replace":"skill: c.check.skill","note":"L5 undone: the raw skill name"},
+ {"id":"C13","file":"js/story/coil_texts.js","find":"Day 7's tribute is a fight first.","replace":"Day 7's tribute has more than one answer.","note":"M3 undone"}
+]

@@ -4,11 +4,13 @@
  * Every new choice checks coilActive (Incremental Mode, the only mode since v0.11.34).
  */
 import { TT } from './tribute_texts.js'; // v0.11.251 (owner pick P21-E, TK)
-import { advance, startActCoil, combatHooks, PEOPLE_FIGHTS, coilMult, coilMultNext, fmtMult, realmName } from '../core/game.js';
+import { advance, startActCoil, combatHooks, PEOPLE_FIGHTS, coilMult, coilMultNext, fmtMult, realmName, checkValue, noDiceDc, actingName } from '../core/game.js';
 import { setDeathHook, goTo } from '../core/story.js';
 import { coilActive, endCoil, rewind, coilReport, actOf, actWon, willUnwind, noteClear, targetsText, keptRealm, keptAfterClear, keptLine } from '../core/coil.js';
 import { threadsLine } from '../core/threads.js'; // v0.11.286 (owner picks G4-A, WR-a): the threads' line
 import { yukiJobLabel, yukiSpeedLine } from '../core/tasks.js'; // v0.11.159 (owner pick NX2, CL)
+import { LESSONS, LESSON_ACT1, SHORT_FROM, COIL_SHORT } from './coil_texts.js'; // v0.11.303 (owner picks P71-A + D1): Fable's
+import { byForm } from './common.js';
 
 const WHY = {
     collapse: `Halfway between standing and the dark, the Ouroboros Axiom turns.
@@ -51,6 +53,65 @@ function bite(g, to) {
     return out;
 }
 
+/** v0.11.303 (owner pick P71-A, #51's rest; RV-A L3-h): the ending's paragraph, short from the fourth Coil screen on, and only once
+ *  that ending is already in the Coil history (`stats.hist.list`), so a first won Act 1 or a first Shen Qiu reads long; a save with
+ *  no history goes by the count alone. */
+export function whyText(g, why) {
+    const k = WHY[why] ? why : 'choice';
+    const list = g.stats?.hist?.list;
+    const seen = !Array.isArray(list) || list.some((r) => r && r.why === k);
+    return (g.coil?.n || 1) >= SHORT_FROM && seen && COIL_SHORT[k] ? COIL_SHORT[k] : WHY[k];
+}
+
+/** v0.11.303 (owner picks P71-A + D1, #105 + #109): Yuki's lesson N on the screen ending Coil N, once in a save (the Coil number
+ *  only goes up); 9–11 only on an Act 1 screen; past 12 none. Italics through the bond, quotes once she speaks aloud (human form). */
+export function lessonLine(g) {
+    const n = g.coil?.n || 1;
+    const t = LESSONS[n - 1];
+    if (!t || (LESSON_ACT1.has(n) && actOf(g) !== 1)) return '';
+    return `**Yuki's lesson ${n}:** ${byForm(g, `*${t}*`, `*${t}*`, `"${t}"`)}`;
+}
+
+/** v0.11.303 (owner picks P71-A + SF-a, #131): the lost deadline fights whose foes the Coil screen names (`coil.lost`, an optional
+ *  save field: written when the fight is lost, deleted by the rewind). RV-A (M1-r): and the ways past Shen Qiu as they stood when
+ *  their screen opened (`coil.tried`: { parley: [value, DC], truth: [value, DC, Qi] }, the second optional field, deleted the same way). */
+export const LOST_FIGHTS = { collectors: 'tribute', elder: 'shen' };
+export const TRIED_AT = { rt_parley: 'parley', rt_truth: 'truth' };
+const foesLeft = (lost) => lost.foes.map(([name, hp, max]) => (hp > 0 ? `${name} ${hp} of ${max} HP` : `${name} down`)).join(', ');
+const wayCheck = (scene) => cardScenes[scene]?.choices?.find((c) => c.check);
+const storyCheck = (g, ck) => ({ v: checkValue(g, ck.skill, ck.bonus ? ck.bonus(g) : 0), dc: noDiceDc(typeof ck.dc === 'function' ? ck.dc(g) : ck.dc) });
+/** RV-A (M1-r): a way's numbers, as tried (kept when its screen opened) or as they stand now. */
+export function wayNow(g, scene) {
+    const c = wayCheck(scene);
+    if (!c) return null;
+    const kept = g.coil?.tried?.[TRIED_AT[scene]];
+    const now = storyCheck(g, c.check);
+    const [v, dc, qi] = Array.isArray(kept) ? kept : [now.v, now.dc, Math.floor(g.james?.qi || 0)];
+    return { skill: actingName(g, c.check.skill), v, dc, qi, need: c.qi || 0, tried: Array.isArray(kept) };
+}
+
+/** v0.11.303 (owner picks P71-A + SF-a, #131; RV-A M2-d, L1): the "Short of:" row after a lost tribute or Shen Qiu ('' otherwise).
+ *  The tribute: the collectors' fight as it ended (none for a save that didn't keep it). Shen Qiu: the nearest of the three ways
+ *  (the duel by the HP taken off them all, the parley and the truth by check ÷ DC, the truth's Qi too), with what it lacked; when
+ *  the nearest would have passed (never tried), it says so. */
+export function shortOf(g, why) {
+    const lost = g.coil?.lost && LOST_FIGHTS[g.coil.lost.id] === why ? g.coil.lost : null;
+    if (why === 'tribute') return lost ? `**Short of:** the fight: ${foesLeft(lost)}.` : '';
+    if (why !== 'shen') return '';
+    const ways = [];
+    if (lost) {
+        const hp = lost.foes.reduce((a, f) => a + f[1], 0), max = lost.foes.reduce((a, f) => a + f[2], 0);
+        ways.push({ r: max ? 1 - hp / max : 0, name: 'the duel', nums: foesLeft(lost) });
+    }
+    const p = wayNow(g, 'rt_parley');
+    if (p) ways.push({ r: p.v / p.dc, name: 'the parley', nums: `${p.skill} ${p.v} against ${p.dc}` });
+    const t = wayNow(g, 'rt_truth');
+    if (t) ways.push({ r: Math.min(t.v / t.dc, t.need ? t.qi / t.need : 1), name: 'the truth', nums: `${t.need && t.qi < t.need ? `Qi ${t.qi} of ${t.need}; ` : ''}${t.skill} ${t.v} against ${t.dc}` });
+    if (!ways.length) return '';
+    const best = ways.reduce((a, w) => (w.r > a.r ? w : a));
+    return best.r >= 1 ? `**Short of:** nothing on the nearest way: ${best.name} would have passed, ${best.nums}.` : `**Short of:** the nearest way past Shen Qiu, ${best.name}: ${best.nums}.`;
+}
+
 /** v0.11.227 (owner pick KA1, KT): the Coil screen's kept realm, in plain words: the floor the next Coil wakes at (after a won clear, the new one). */
 function keptNext(g) {
     const k = g.coil?.why === 'clear' ? keptAfterClear(g) : keptRealm(g);
@@ -65,7 +126,9 @@ export function installCoil(SCENES) {
         id: 'coil_end', title: (g) => `${actOf(g) === 1 ? 'Act 1 · ' : ''}Coil ${g.coil?.n || 1}`, art: 'meditation', place: 'The Ouroboros Axiom',
         text: (g) => {
             const r = coilReport(g);
-            return `${WHY[r.why] || WHY.choice}
+            return `${whyText(g, r.why)}${shortOf(g, r.why) ? `
+
+${shortOf(g, r.why)}` : ''}
 
 **This Coil:** ${r.gained.length ? r.gained.join(' · ') : 'nothing you can measure. Yet.'}
 
@@ -79,9 +142,9 @@ ${r.near.length ? `
 
 **Targets:** ${targetsText(g)}
 
-**Threads at work:** ${threadsLine(g)}
+**Threads at work:** ${threadsLine(g)}${lessonLine(g) ? `
 
-Yuki remembers all of it, through the bond, as she always has. Expect to hear it quoted.
+${lessonLine(g)}` : ''}
 
 **Next Coil:** your realm, skills and meridians start over${keptNext(g)}. ${g.coil?.why === 'clear' ? `Act 1 is won, and a bite from a won act counts like a hard one: you will learn ×${fmtMult(coilMultNext(g, false))} as fast.` : g.coil?.why === 'choice' ? `A Coil you end by choice adds nothing to the faster learning: you will learn as fast as now${coilMultNext(g, true) > 1 ? ` (×${fmtMult(coilMultNext(g, true))})` : ''}.` : `What you remember makes them come back faster: you will learn ×${fmtMult(coilMultNext(g, false))} as fast.`}${willUnwind(g) ? `
 
@@ -129,11 +192,22 @@ Yuki is standing on your sternum, on all four feet. The look says: *we have been
         return ['The day outlasts your body. You fold up where you stand, joint by joint, and the last thing you see is Yuki\'s face, very close and not at all impressed.', ...goTo(g, scenes, 'coil_end')];
     });
     combatHooks.lose = (g, c) => {
+        if (LOST_FIGHTS[c.id] && coilActive(g) && g.coil) g.coil.lost = { id: c.id, foes: c.enemies.map((e) => [e.name, Math.max(0, Math.ceil(e.hp)), e.hpMax ?? e.hp]) }; // v0.11.303 (P71-A + SF-a, #131; RV-A L6: HP rounded up, a foe at 0.4 still stands)
         if (PEOPLE_FIGHTS.has(c.id) || !coilActive(g)) return null;
         if (g.tasks) g.tasks.queue.length = 0;
         endCoil(g, 'beast');
         return 'coil_end';
     };
+    // v0.11.303 (owner pick RV-A, M1-r): each way past Shen Qiu as it stands when its screen opens (the truth spends its Qi first)
+    for (const [scene, way] of Object.entries(TRIED_AT)) {
+        const enter0 = SCENES[scene].enter;
+        SCENES[scene].enter = (g) => {
+            const lines = enter0 ? (enter0(g) || []) : [];
+            const w = coilActive(g) && g.coil ? wayNow(g, scene) : null;
+            if (w) g.coil.tried = { ...(g.coil.tried || {}), [way]: way === 'truth' ? [w.v, w.dc, w.qi] : [w.v, w.dc] };
+            return lines;
+        };
+    }
     // Act 1 begins (v0.9.6): its Coil's rewind point is Day 8 dawn, taken after fo_start's enter (a rewind skips it)
     const foEnter = SCENES.fo_start.enter;
     SCENES.fo_start.enter = (g) => { const lines = foEnter ? (foEnter(g) || []) : []; if (actOf(g) !== 1) { lines.push(...noteClear(g, 0)); startActCoil(g, 1); } return lines; }; // v0.11.72 (T1): the prologue cleared

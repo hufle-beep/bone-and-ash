@@ -25,7 +25,7 @@ import { ARCS, ARC_AT } from '../js/core/threads.js';
 import { rewind, endCoil, REMEMBER, KNOW_TEXT, KEEP_FLAGS, coilReport, remember } from '../js/core/coil.js';
 import { goTo, enterHook, choose, sceneView } from '../js/core/story.js';
 import { landParts } from '../js/core/replies.js'; // v0.11.289 (P57 review, TG3)
-import { tabWhy } from '../js/core/coil.js';
+import { tabWhy, histEnsure } from '../js/core/coil.js';
 import * as T from '../js/core/tasks.js';
 import { mayAutosave, COPY_TEXT } from '../js/core/app.js'; // v0.11.290 (P58-A, SC-g)
 import { TASK_HUBS } from '../js/story/task_hubs.js'; // v0.11.290 (P58-A, MT-j)
@@ -37,6 +37,8 @@ import { FAQ_YUKI } from '../js/story/faq_yuki_texts.js'; // v0.11.292 (P60-A, Y
 import { LORE_TEXT } from '../js/story/lore_texts.js'; // v0.11.292 (P60-A, LB)
 import { STOMP } from '../js/story/power.js'; // v0.11.302 (P70-A, TX-b): the two fight openings
 import { createHash } from 'node:crypto'; // v0.11.302 (RV-A, TG1): the boxes' pins
+import { whyText, lessonLine, shortOf, LOST_FIGHTS, TRIED_AT, wayNow } from '../js/story/coil_scenes.js'; // v0.11.303 (P71-A + D1 + SF-a)
+import { LESSONS, LESSON_ACT1, SHORT_FROM, COIL_SHORT } from '../js/story/coil_texts.js';
 const faqText = (q, g) => FAQ.find(([x]) => x === q)[1](g);
 import { NOTES } from '../js/core/news.js';
 import { FED_EXTRA_PER_HOUR } from '../js/core/tasks.js';
@@ -788,6 +790,126 @@ const game = (seed = 5) => G.newGame(seed, { closed: true });
     const all = game(); all.coil.known = A.INSIGHTS.map((x) => x.f);
     assert(G.insightPct(all, 'blow') <= 90 && G.insightBlow(all, 10) === 1 && G.insightBlow(all, 0.5) >= 0, 'S TG9 (L6): every Insight: −90% at most, never a heal');
     assert(/const pct = Math\.min\(90, insightPct\(g, 'blow'\)\)/.test(readFileSync(path.join(ROOT, 'js/core/game.js'), 'utf8')), 'S TG9: the ceiling in insightBlow');
+}
+
+// U (v0.11.303, owner picks P71-A + D1 + SF-a): the Coil screen. Yuki's lesson N (#105 + #109) once in a save, 9–11 on an Act 1
+// screen only, none past 12, by form; each ending short from the fourth Coil screen (#51's rest); "Short of:" after a lost tribute or
+// Shen Qiu (#131) from `coil.lost` (the lost fight's foes, written by the Coil's lose hook, deleted by the rewind) and the save's own state.
+{
+    const screen = (n, why = 'choice', act1 = false, form = null) => {
+        const w = game(); if (act1) G.startActCoil(w, 1); w.coil.n = n;
+        if (form) { w.yuki.realm = form === 'human' ? 7 : 2; w.yuki.form = form; }
+        endCoil(w, why, w.scene); goTo(w, SCENES, 'coil_end'); return { w, t: sceneView(w, SCENES).text };
+    };
+    assert(LESSONS.length === 12 && LESSONS.every((l) => l.split(/\s+/).length >= 12 && l.split(/\s+/).length <= 25), 'U: 12 lessons, 12–25 words each');
+    assert(/a fight first/.test(LESSONS[4]) && !/more than one answer|pay, bluff/.test(LESSONS[4]) && /needs only 12 Qi/.test(LESSONS[10]) && !/and a strong grove/.test(LESSONS[10]), 'U RV-A (M3, L2, LD1): lesson 5 the fight first; lesson 11 only the Qi gates');
+    assert(!/Expect to hear it quoted/.test(readFileSync(path.join(ROOT, 'js/story/coil_scenes.js'), 'utf8')), 'U: the fixed Yuki line gone');
+    for (let n = 1; n <= 13; n++) {
+        const pro = screen(n).t, a1 = screen(n, 'choice', true).t;
+        const want = LESSONS[n - 1];
+        if (!want) assert(!/Yuki's lesson/.test(pro + a1), `U: Coil ${n}: no lesson past 12`);
+        else if (LESSON_ACT1.has(n)) assert(!/Yuki's lesson/.test(pro) && a1.includes(`**Yuki's lesson ${n}:** *${want}*`), `U D1: lesson ${n} only on an Act 1 screen`);
+        else assert(pro.includes(`**Yuki's lesson ${n}:** *${want}*`) && (pro.match(/Yuki's lesson/g) || []).length === 1, `U: lesson ${n} on the screen ending Coil ${n}, once`);
+    }
+    assert(screen(2, 'choice', false, 'tiger').t.includes(`*${LESSONS[1]}*`) && screen(2, 'choice', false, 'human').t.includes(`"${LESSONS[1]}"`) && !screen(2, 'choice', false, 'human').t.includes(`*${LESSONS[1]}*`), 'U: through the bond in italics, aloud in quotes in human form');
+    {   // the Coil number only goes up, so no lesson twice in a save: three rewinds, three lessons
+        const w = game(); const seen = [];
+        for (let i = 0; i < 3; i++) { endCoil(w, 'choice', w.scene); goTo(w, SCENES, 'coil_end'); seen.push((sceneView(w, SCENES).text.match(/Yuki's lesson (\d+)/) || [])[1]); rewind(w, { to: 'act' }); }
+        assert(seen.join() === '1,2,3', `U #109: three Coils, lessons 1, 2, 3 (${seen})`);
+    }
+    // RV-A (TG1): the picked numbers as literals, not the module's own constants
+    assert(SHORT_FROM === 4 && [...LESSON_ACT1].join() === '9,10,11', 'U TG1: short from the fourth Coil screen; lessons 9, 10, 11 Act 1 only');
+    for (const why of ['collapse', 'tribute', 'beast', 'shen', 'clear', 'choice']) {
+        const w3 = screen(3, why).w, w4 = screen(4, why).w; histEnsure(w3); histEnsure(w4);   // a Coil history with no rows yet
+        assert(whyText(w3, why) !== COIL_SHORT[why] && whyText(w4, why) !== COIL_SHORT[why], `U L3-h: ${why}: long on Coil 3, and on Coil 4 while the history has no ${why} yet`);
+        w4.stats.hist.list = [{ n: 2, why }];
+        assert(whyText(w4, why) === COIL_SHORT[why] && sceneView(w4, SCENES).text.startsWith(COIL_SHORT[why]), `U #51 + L3-h: ${why}: short from Coil 4 once it is in the Coil history`);
+        w3.stats.hist.list = [{ n: 2, why }];
+        assert(whyText(w3, why) !== COIL_SHORT[why], `U #51: ${why}: never short before Coil 4`);
+        delete w4.stats.hist;
+        assert(whyText(w4, why) === COIL_SHORT[why], `U L3-h: ${why}: a save with no Coil history goes by the count`);
+    }
+    { const w = screen(5, 'clear').w; histEnsure(w); w.stats.hist.list = [{ n: 2, why: 'beast' }, { n: 3, why: 'tribute' }]; assert(whyText(w, 'clear') !== COIL_SHORT.clear, 'U L3-h: the first won Act 1 reads long, whatever else is in the history'); }
+    { const w = screen(5).w; delete w.stats.hist; assert(whyText(w, 'nonsense') === COIL_SHORT.choice, 'U: an unknown cause reads as the choice'); }
+    // RV-A (TG5): lessons over real rewinds: the prologue to Coil 12, then Act 1 after a whole-game rewind; 9–11 skipped in the prologue
+    {
+        const w = game(); const got = [];
+        for (let i = 0; i < 12; i++) { endCoil(w, 'choice', w.scene); goTo(w, SCENES, 'coil_end'); got.push((sceneView(w, SCENES).text.match(/Yuki's lesson (\d+)/) || [])[1] || '-'); rewind(w, { to: 'act' }); }
+        assert(got.join() === '1,2,3,4,5,6,7,8,-,-,-,12', `U TG5: 12 prologue Coils, each its own lesson, 9–11 skipped (${got})`);
+        const a = game(); for (let i = 0; i < 8; i++) rewind(a, { to: 'act' }); G.startActCoil(a, 1); endCoil(a, 'choice', a.scene); goTo(a, SCENES, 'coil_end');
+        const t9 = sceneView(a, SCENES).text; rewind(a, { to: 'game' }); G.startActCoil(a, 1); endCoil(a, 'choice', a.scene); goTo(a, SCENES, 'coil_end');
+        assert(t9.includes(`**Yuki's lesson 9:** *${LESSONS[8]}*`) && sceneView(a, SCENES).text.includes(`**Yuki's lesson 10:** *${LESSONS[9]}*`), `U TG5: Act 1's Coil 9, then Coil 10 after a whole-game rewind (${a.coil.n})`);
+    }
+    // #131: the real collectors' fight lost at 1 HP writes coil.lost; the row names it; the rewind deletes it
+    {
+        const w = game(); w.coil.n = 2; w.james.hp = 1; w.inventory.beast_core = 3;
+        const enc = Object.values(SCENES).flatMap((s) => s.choices || []).find((c) => c.combat && c.to === 'collectors_won').combat(w);
+        G.startCombat(w, enc); let o = null;
+        for (let i = 0; i < 40 && w.combat; i++) { w.james.hp = Math.min(w.james.hp, 1); o = G.combatStep(w, 'blade'); if (o?.done) break; }
+        assert(o?.done === 'lose' && o.next === 'collectors_lost' && w.coil.lost?.id === 'collectors' && w.coil.lost.foes.length === enc.enemies.length, `U #131: the lost collectors' fight kept (${o?.done}, ${o?.next}, ${JSON.stringify(w.coil.lost)})`);
+        goTo(w, SCENES, 'collectors_lost'); endCoil(w, 'tribute', 'collectors_lost'); goTo(w, SCENES, 'coil_end');
+        const t = sceneView(w, SCENES).text;
+        assert(/\*\*Short of:\*\* the fight: Lu Han (\d+ of \d+ HP|down)[^\n]*\.\n/.test(t) && !/beast cores/.test(t), `U #131 + M2-d: the tribute's row, the fight alone (3 cores held) (${(t.match(/\*\*Short of:\*\*[^\n]*/) || [])[0]})`);
+        w.coil.tried = { parley: [1, 7] };
+        rewind(w, { to: 'act' });
+        assert(!('lost' in w.coil) && !('tried' in w.coil), 'U SF-a + M1-r: the rewind deletes coil.lost and coil.tried');
+    }
+    // RV-A (TG4): the real elder fight lost writes coil.lost with Shen Qiu first
+    {
+        const w = game(); G.startActCoil(w, 1); w.james.hp = 1;
+        const enc = Object.values(SCENES).flatMap((s) => s.choices || []).find((c) => c.combat && c.to === 'rt_duel_won').combat(w);
+        G.startCombat(w, enc); let o = null;
+        for (let i = 0; i < 40 && w.combat; i++) { w.james.hp = Math.min(w.james.hp, 1); o = G.combatStep(w, 'blade'); if (o?.done) break; }
+        assert(o?.done === 'lose' && w.coil.lost?.id === 'elder' && /Shen Qiu/.test(w.coil.lost.foes[0][0]), `U TG4: the lost elder fight kept, Shen Qiu first (${JSON.stringify(w.coil.lost)})`);
+        endCoil(w, 'shen', 'rt_taken');
+        assert(/^\*\*Short of:\*\* the nearest way past Shen Qiu, the (duel|parley|truth): /.test(shortOf(w, 'shen')), `U TG4: a row after the lost duel (${shortOf(w, 'shen')})`);
+    }
+    {   // the row by parts, from made-up states
+        const w = game(); w.inventory.beast_core = 1; endCoil(w, 'tribute', w.scene);
+        assert(shortOf(w, 'tribute') === '', 'U M2-d: an old save (no coil.lost): no tribute row');
+        w.coil.lost = { id: 'collectors', foes: [['Lu Han', 7, 20], ['Gao Feng', 0, 8]] };
+        assert(shortOf(w, 'tribute') === '**Short of:** the fight: Lu Han 7 of 20 HP, Gao Feng down.', 'U: the fight part');
+        w.coil.lost = { id: 'elder', foes: [['Outer Elder Shen Qiu', 9, 28]] };
+        assert(shortOf(w, 'tribute') === '', 'U: a fight of the other deadline is not this one');
+        assert(shortOf(w, 'beast') === '' && shortOf(w, 'choice') === '' && shortOf(w, 'clear') === '', 'U: no row after other endings');
+        // RV-A (TG2): the numbers against the real check, as the game rolls it
+        const s = game(); G.startActCoil(s, 1); Object.assign(s.flags, { grove: 'strong', a1_palisade: true }); s.james.qi = 5; endCoil(s, 'shen', s.scene);
+        const pc = SCENES.rt_parley.choices.find((c) => c.check).check, tc = SCENES.rt_truth.choices.find((c) => c.check).check;
+        const rp = G.rollCheck(s, pc.skill, pc.dc, pc.bonus(s)), rt = G.rollCheck(s, tc.skill, tc.dc, tc.bonus(s));
+        const p = wayNow(s, 'rt_parley'), t = wayNow(s, 'rt_truth');
+        assert(p.v === rp.value && p.dc === rp.dc && p.skill === rp.skill && t.v === rt.value && t.dc === rt.dc && t.skill === rt.skill && t.need === 12, `U TG2: the parley's and the truth's numbers are the real checks' (${p.skill} ${p.v}/${p.dc} = ${rp.skill} ${rp.value}/${rp.dc}; ${t.skill} ${t.v}/${t.dc})`);
+        const row = shortOf(s, 'shen'), rP = p.v / p.dc, rT = Math.min(t.v / t.dc, 5 / 12);
+        assert(rP > rT ? row === `**Short of:** the nearest way past Shen Qiu, the parley: ${p.skill} ${p.v} against ${p.dc}.` : row === `**Short of:** the nearest way past Shen Qiu, the truth: Qi 5 of 12; ${t.skill} ${t.v} against ${t.dc}.`, `U TG2: the ranking with the truth's Qi (${row})`);
+        // RV-A (M1-r): the truth as tried (Qi 14 when its screen opened), not as the Coil ends (Qi spent)
+        s.coil.tried = { truth: [5, 6, 14] }; s.james.qi = 3;
+        assert(5 / 6 > p.v / p.dc && shortOf(s, 'shen') === `**Short of:** the nearest way past Shen Qiu, the truth: ${t.skill} 5 against 6.`, `U M1-r: the tried truth, its kept numbers (${shortOf(s, 'shen')}; parley ${p.v}/${p.dc})`);
+        assert(!/Qi 3 of 12/.test(shortOf(s, 'shen')), 'U M1-r: never the Qi left after the attempt');
+        // RV-A (TG2, planted C1/C2): the truth named with its Qi, and ranked by it
+        s.coil.tried = { truth: [6, 6, 5], parley: [1, 7] };
+        assert(shortOf(s, 'shen') === `**Short of:** the nearest way past Shen Qiu, the truth: Qi 5 of 12; ${t.skill} 6 against 6.`, `U TG2: the truth with its Qi part (${shortOf(s, 'shen')})`);
+        s.coil.tried = { truth: [6, 6, 5], parley: [3.5, 7] };
+        assert(/the parley: /.test(shortOf(s, 'shen')), `U TG2: the truth's Qi 5 of 12 ranks it below a parley at 0.5 (${shortOf(s, 'shen')})`);
+        {   // L5 (planted C12): the label the game rolls with, GU when James has no Convergence Use
+            const n = game(); G.startActCoil(n, 1); delete n.james.skills['Convergence Use']; endCoil(n, 'shen', n.scene);
+            assert(wayNow(n, 'rt_truth').skill === 'GU' && G.rollCheck(n, 'Convergence Use', 8).skill === 'GU', `U L5: the truth's label as the game's own check (${wayNow(n, 'rt_truth').skill})`);
+        }
+        // L1: the nearest would have passed
+        s.coil.tried = { parley: [29.5, 7] };
+        assert(shortOf(s, 'shen') === `**Short of:** nothing on the nearest way: the parley would have passed, ${p.skill} 29.5 against 7.`, `U L1: (${shortOf(s, 'shen')})`);
+        s.coil.tried = {}; s.coil.lost = { id: 'elder', foes: [['Outer Elder Shen Qiu', 1, 28], ['Lu Han', 1, 10]] };
+        assert(shortOf(s, 'shen') === '**Short of:** the nearest way past Shen Qiu, the duel: Outer Elder Shen Qiu 1 of 28 HP, Lu Han 1 of 10 HP.' || /the (parley|truth)/.test(shortOf(s, 'shen')), `U: a duel that nearly won (${shortOf(s, 'shen')})`);
+        s.coil.lost = { id: 'elder', foes: [['Outer Elder Shen Qiu', 0, 28], ['Lu Han', 10, 10]] };
+        assert(!/would have passed/.test(shortOf(s, 'shen')) || !/duel/.test(shortOf(s, 'shen')), 'U RV-A: a lost duel never reads as passed (all foes counted)');
+        assert(Object.keys(LOST_FIGHTS).join() === 'collectors,elder' && Object.values(TRIED_AT).join() === 'parley,truth', 'U: only the two deadline fights and the two ways are kept');
+    }
+    {   // RV-A (M1-r): entering the parley's and the truth's screens keeps their numbers, before any Qi is spent
+        const w = game(); G.startActCoil(w, 1); w.james.qi = 14; Object.assign(w.flags, { grove: 'strong' });
+        goTo(w, SCENES, 'rt_truth');
+        const k = w.coil.tried?.truth;
+        assert(Array.isArray(k) && k[2] === 14 && k[1] === wayNow(w, 'rt_truth').dc, `U M1-r: rt_truth's screen keeps [value, DC, Qi 14] (${JSON.stringify(w.coil.tried)})`);
+        goTo(w, SCENES, 'rt_parley');
+        assert(Array.isArray(w.coil.tried?.parley) && w.coil.tried.parley.length === 2 && Array.isArray(w.coil.tried.truth), `U M1-r: rt_parley's too, the truth's kept (${JSON.stringify(w.coil.tried)})`);
+    }
 }
 
 console.log(`\n${pass} passed, ${fail} failed`);

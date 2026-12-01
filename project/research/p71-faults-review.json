@@ -1,0 +1,19 @@
+[
+ {"id":"R1","file":"js/story/coil_texts.js","find":"export const SHORT_FROM = 4;","replace":"export const SHORT_FROM = 5;","note":"short endings one Coil late (the test reads the constant)"},
+ {"id":"R2","file":"js/story/coil_texts.js","find":"new Set([9, 10, 11])","replace":"new Set([9, 10])","note":"lesson 11 (Shen Qiu's truth) shows in the prologue (the test reads the constant)"},
+ {"id":"R3","file":"js/story/coil_scenes.js","find":"(LESSON_ACT1.has(n) && actOf(g) !== 1)","replace":"(LESSON_ACT1.has(n) && false)","note":"D1 dropped: lessons 9-11 in the prologue"},
+ {"id":"R4","file":"js/story/coil_scenes.js","find":"byForm(g, `*${t}*`, `*${t}*`, `\"${t}\"`)","replace":"byForm(g, `*${t}*`, `\"${t}\"`, `\"${t}\"`)","note":"the great root-kin speaks aloud"},
+ {"id":"R5","file":"js/core/coil.js","find":"    delete base.coil.lost; //","replace":"    //","note":"the rewind keeps a stale coil.lost"},
+ {"id":"R6","file":"js/story/coil_scenes.js","find":"if (LOST_FIGHTS[c.id] && coilActive(g) && g.coil)","replace":"if (LOST_FIGHTS[c.id] && !coilActive(g) && g.coil)","note":"the hook never writes coil.lost"},
+ {"id":"R7","file":"js/core/game.js","find":"        combatHooks.before = null; combatHooks.lose = null;","replace":"        combatHooks.before = null;","note":"dry runs (plainFight) keep the Coil's lose hook: a threat preview writes coil.lost and ends the Coil on the copy"},
+ {"id":"R8","file":"js/story/coil_scenes.js","find":"qi = Math.floor(g.james?.qi || 0);","replace":"qi = 99;","note":"the truth's Qi part never shows"},
+ {"id":"R9","file":"js/story/coil_scenes.js","find":"ways.push({ r: max ? 1 - hp / max : 0,","replace":"ways.push({ r: max ? hp / max : 0,","note":"the duel's nearness inverted (HP left, not taken)"},
+ {"id":"R10","file":"js/story/coil_scenes.js","find":"(hp > 0 ? `${name} ${hp} of ${max} HP` : `${name} down`)","replace":"(hp >= 0 ? `${name} ${hp} of ${max} HP` : `${name} down`)","note":"a downed foe reads 0 of N HP"},
+ {"id":"R11","file":"js/story/coil_scenes.js","find":"[2, 1, 0].find(","replace":"[1, 0].find(","note":"the cores capped at 1 of 2"},
+ {"id":"R12","file":"js/story/coil_scenes.js","find":"dc: noDiceDc(typeof ck.dc === 'function' ? ck.dc(g) : ck.dc) });","replace":"dc: typeof ck.dc === 'function' ? ck.dc(g) : ck.dc });","note":"Short of shows the raw DC, not the no-dice DC the check uses"},
+ {"id":"R13","file":"js/story/coil_scenes.js","find":"v: checkValue(g, ck.skill, ck.bonus ? ck.bonus(g) : 0),","replace":"v: checkValue(g, ck.skill, 0),","note":"Short of drops the check's bonus (grove, palisade...)"},
+ {"id":"R14","file":"js/story/coil_scenes.js","find":"const best = ways.reduce((a, w) => (w.r > a.r ? w : a));","replace":"const best = ways.reduce((a, w) => (w.r < a.r ? w : a));","note":"the farthest way, not the nearest"},
+ {"id":"R15","file":"js/story/coil_scenes.js","find":"return (g.coil?.n || 1) >= SHORT_FROM && COIL_SHORT[k]","replace":"return (g.coil?.n || 1) > SHORT_FROM && COIL_SHORT[k]","note":"short from the fifth screen"},
+ {"id":"R16","file":"js/story/coil_scenes.js","find":"Math.min(c.v / c.dc, need ? qi / need : 1)","replace":"c.v / c.dc","note":"the truth ranked without its Qi"},
+ {"id":"R17","file":"js/story/coil_scenes.js","find":"const parley = cardScenes.rt_parley?.choices?.find((c) => c.check)?.check;","replace":"const parley = null;","note":"the parley never offered as a way"}
+]

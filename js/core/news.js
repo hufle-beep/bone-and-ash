@@ -126,6 +126,7 @@ export const NOTES = [
     ['0.11.299', 'Two new folds at the top of the Archive. What James knows: the places and people he can visit, by part of the story, each with a line in his own words once he has been there, and a "?" with what he has heard while he has not. The roads taken: the story\'s forks, with the Coil each road was first taken and a "?" for the roads not taken yet. Both remember every Coil.'],
     ['0.11.300', 'A few of the world\'s words (Qi, the tribute, face, Heaven and others) are dotted the first time they come up in the story: tap one for James\'s note on it. Every word met is kept in the FAQ, under Words. And What James knows in the Archive now has the Long Forest\'s places.'],
     ['0.11.302', 'Four of James\'s notes in the Journal (the Clearing, the Wilds, the Fallout, the Root Road) now say only what he has seen when they first appear. The fights at the split and the pass open as Ya taught you, loose, and at the pass her plan comes last, just above the choice that takes it.'],
+    ['0.11.303', 'The Coil screen: Yuki now gives one numbered lesson each Coil, never the same twice. From the fourth Coil on, the ending that sent you back reads short. After a lost tribute or Shen Qiu, a "Short of:" line says what you were missing.'],
 ];
 
 const parts = (v) => (/^\d+(\.\d+)*$/.test(String(v ?? '')) ? String(v).split('.').map(Number) : null);

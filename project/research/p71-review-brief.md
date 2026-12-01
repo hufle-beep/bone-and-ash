@@ -1,0 +1,19 @@
+# P71 cold review brief (Opus): v0.11.303, G7's second push (the Coil screen, A1)
+
+You have not seen this build. Review it cold, from `project/review-checklist.md` (how to read, the text lists), `project/review-checklist-code.md` (code and tests) and `project/review-checklist-3.md`. Report high / medium / low findings and test gaps (TG), each with file:line, a reproduction where you can, and a fix proposal in your own words. Do not edit the working copy (`/home/claude/bone-and-ash`); scratch copies under /tmp only (copy it to /tmp/p71r first, without `node_modules` if any). Planted faults: write them as a faults file and run `node tools/mutate.mjs <file> --cmd "node tests/archive.test.mjs" --jobs 2` (the format in `tools/mutate.mjs`); never plant by hand. Read excerpts (grep, line ranges), not whole story files. Write your report to `/tmp/p71/review.md` (under 12 KB), with your faults file at `/tmp/p71/faults-review.json`. Note: a `bash tools/check.sh quick` may be running in the working copy; don't start another check there.
+
+## What the owner picked (fixed; review the build against it)
+
+- **P71-A, the build part (A1, the Coil screen `coil_end`, `js/story/coil_scenes.js`):**
+  - **#105 + #109:** the fixed line "Yuki remembers all of it, through the bond, as she always has. Expect to hear it quoted." is replaced by **Yuki's lesson N** on the screen ending Coil N (`g.coil.n`), Fable's 12 lines (`js/story/coil_texts.js` LESSONS), never twice in a save (the Coil number only goes up, across act and whole-game rewinds); past 12 the line drops. Italics through the bond (cat, great root-kin), quotes in human form (she speaks aloud).
+  - **#51's rest:** each ending's paragraph (`WHY`: collapse, tribute, beast, shen, clear, choice) in Fable's short version (COIL_SHORT) from the fourth Coil screen on.
+  - **#131:** a "**Short of:**" row after a lost tribute (the beast cores held of the 2 the price takes; the collectors left standing) and after Shen Qiu taken (the nearest of the three ways past him: the duel, the parley, the truth, with what it lacked). Claude's status row, like Targets.
+- **D1** (drafts): all 18 of Fable's lines as written; lessons 9–11 (Shen Qiu, Day 21) only when that Coil screen is in Act 1; a Coil 9–11 ending in the prologue shows no lesson.
+- **SF-a** (a save change, picked): one new optional save field `coil.lost` = `{ id, foes: [[name, hp left, hp max], …] }`, written when the collectors' or Shen Qiu's fight is lost (the Coil's `combatHooks.lose`), deleted by the rewind; an old save without it shows the row without the fight part. No balance change; the bots read nothing new.
+- Also: What's new 0.11.303 (`js/core/news.js`), `sw.js` FILES. The docs part of the push (roadmap placement, the canon card's face-slap rules) is not in this build yet. Not in scope: the other G7 areas.
+
+## Where to look
+
+`git -C /home/claude/bone-and-ash diff` and the new `js/story/coil_texts.js`; `js/core/coil.js` (rewind's delete); `tests/archive.test.mjs` (block U at the end). The screen as drawn: `/tmp/p71/coil_end-new.txt` (the packet). The story checks it reads: `js/story/act1_return.js` `rt_parley`, `rt_truth`, `elderFight`; `js/story/prologue.js` `collectorsFight`, `collectors_lost`; `js/core/game.js` `combatStep`, `combatFlee`, `loseTo`, `plainFight` (dry runs null the hook), `checkValue`, `noDiceDc`.
+
+Questions worth your time: can a stale `coil.lost` show on the wrong screen (a won fight after a lost one, the Act 1 crossing, "Not yet", a dry run or the bots' clones)? Are the "Short of" numbers the ones the real checks use (bonus, DC as a function, the truth's Qi)? Does "nearest" compare fairly? Do the lessons read true at the Coils they show on, by form, in Act 1 after a whole-game rewind? Do the short texts keep each ending's facts (the shen choice open; tribute has no Axiom line)? Old saves load and the Coil screen renders.

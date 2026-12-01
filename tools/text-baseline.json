@@ -2,8 +2,8 @@
  "saved": "2026-11-30",
  "totals": {
   "scenes": 335,
-  "words": 38521,
-  "variantWords": 166967,
+  "words": 38524,
+  "variantWords": 166987,
   "labels": 878,
   "labelWords": 6015,
   "sharedChunks": 780,
@@ -18,8 +18,8 @@
  "areas": {
   "prologue+shared": {
    "scenes": 82,
-   "words": 11401,
-   "variantWords": 42238,
+   "words": 11404,
+   "variantWords": 42258,
    "labels": 172,
    "labelWords": 1264,
    "sharedScenes": 32,

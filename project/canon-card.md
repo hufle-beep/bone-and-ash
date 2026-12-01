@@ -6,6 +6,7 @@
 - **James and Yuki:** deadpan, sarcastic; serious when it matters. The humour comes from James reacting to grave people.
 - **Locals:** overly serious: formal, grave about face, rank, Heaven and the Sect. They don't joke. **Mei Lin** is looser (teases, laughs); **Ya** is the other exception (jokes, flirts hard, picks fights).
 - Dark xianxia, tongue in cheek. Romance is frank up to the door, then fades to black. Adults only. No lyrics from real songs (titles, artists and how the music sounds only).
+- **Face-slap beats** (when a local who looked down on James finds out; v0.11.303, owner pick P71-A, DC; `research-2.md` #130): every reveal has witnesses, and their reaction is written (the crowd matters more than the loser); the long stretch of being taken for a mortal is where most of the fun is, so no local ever senses James; escalate by sending someone bigger, never by repeating a humiliation; James stays understated against their grandeur; their contempt can be grand, the player's humiliation never oppressive; a later Coil varies the beat, because James already knows the speech.
 - **Tics to avoid:** "something like", "for a moment", "in a way that", "the way a", "a long moment", "for a long moment", "a long time", "the first time", "a thousand years", "four hundred pounds", "a great deal", "a good deal", "the far side", "sits down beside", "a black dress" (prose), "since the lab", "light comes down", "gold eyes level". No five-word run reused from elsewhere in the game (Claude's scripts check it; the run doesn't need to).
 
 ## James

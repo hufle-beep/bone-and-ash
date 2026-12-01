@@ -252,6 +252,8 @@ export function rewind(g, { to = 'act', xpOut = null } = {}) { // xpOut: v0.11.2
     if (base.coil.mrl == null && ((c.peak?.['Mei Lin']?.a || 0) >= RL_BAR || (g.rel?.['Mei Lin']?.a || 0) >= RL_BAR || g.flags?.romance)) base.coil.mrl = c.n;
     if (free) base.coil.free = free;
     delete base.coil.played; delete base.coil.replay; // v0.11.26: "same days again" is gone (older saves keep the fields; nothing reads them)
+    delete base.coil.lost; // v0.11.303 (owner picks P71-A + SF-a, #131): the lost deadline fight's foes, read by the Coil screen only; RV-A (M1-r): and the ways tried
+    delete base.coil.tried;
     for (const k of Object.keys(g)) delete g[k];
     Object.assign(g, base);
     g.coil.kept = liftKept(g, xpOut); // v0.11.227 (KA1 + XW-a): the kept realm, on every rewind (the act's and the whole game's)
